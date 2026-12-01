@@ -74,6 +74,14 @@
     .dashboard-metrics dd{margin:0;color:var(--action);font-size:clamp(1.15rem,2.1vw,1.55rem);font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
     @media(max-width:800px){.dashboard{grid-template-columns:1fr}}
     @media(max-width:380px){.dashboard-metrics{grid-template-columns:1fr}}
+    .metric-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:32px}
+    .metric-link{display:grid;align-content:start;gap:4px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--paper);text-decoration:none}
+    .metric-link strong{color:var(--action);font-size:clamp(1.15rem,2.4vw,1.55rem);line-height:1.2}
+    .metric-link span{color:var(--muted);font-size:.875rem}
+    .metric-link:hover{border-color:var(--action);background:var(--accent)}
+    .metric-link:focus-visible{outline:2px solid var(--action);outline-offset:3px}
+    .dashboard h3{scroll-margin-top:24px}
+    @media(max-width:600px){.metric-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
   </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","name":"Кейсы: контент, AI и маркетинговые воронки","url":"https://srumyantsev.ru/cases/","mainEntity":{"@type":"Person","name":"Сергей Румянцев","jobTitle":"Senior контент-маркетолог / AI-контент-продюсер","url":"https://srumyantsev.ru/"}}</script>
 </head>
@@ -90,6 +98,14 @@
       <p class="lead">Не делаю контент ради контента. Строю систему: аудитория → контент → действие → конверсия → деньги.</p>
         <p class="lead">Результаты шести проектов о контенте, продажах и работе с заявками.</p>
       </div><img class="hero-portrait" src="/sergey-author.png" alt="Портрет Сергея Румянцева" width="230" height="288"></div>
+      <nav class="metric-links" aria-label="Показатели проектов">
+        <a class="metric-link" href="#dashboard-1"><strong>412 000 ₽</strong><span>GPT-продавец на Авито</span></a>
+        <a class="metric-link" href="#dashboard-2"><strong>−60%</strong><span>Время на производство контента</span></a>
+        <a class="metric-link" href="#dashboard-3"><strong>+312%</strong><span>Автоворонка нутрициолога</span></a>
+        <a class="metric-link" href="#dashboard-4"><strong>+918</strong><span>Подписчики канала юриста</span></a>
+        <a class="metric-link" href="#dashboard-5"><strong>8 500+</strong><span>Миграционное сообщество</span></a>
+        <a class="metric-link" href="#dashboard-6"><strong>1,36 ₽</strong><span>Приглашение в юридический чат</span></a>
+      </nav>
     </section>
 
     <section class="section shell">
