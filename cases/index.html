@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Кейсы: контент, AI и маркетинговые воронки — Сергей Румянцев</title>
-  <meta name="description" content="7 кейсов Сергея Румянцева: GPT-ассистенты, AI-контент-системы, Telegram-воронки, рост охватов и продажи через контент.">
+  <meta name="description" content="6 кейсов Сергея Румянцева: GPT-ассистенты, AI-контент-системы, Telegram-воронки, рост охватов и продажи через контент.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://srumyantsev.ru/cases/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
   <meta property="og:title" content="Кейсы: контент, AI и маркетинговые воронки — Сергей Румянцев">
-  <meta property="og:description" content="Контент, AI, Telegram и воронки — 7 кейсов о контенте, продажах и работе с заявками.">
+  <meta property="og:description" content="Контент, AI, Telegram и воронки — 6 кейсов о контенте, продажах и работе с заявками.">
   <meta property="og:url" content="https://srumyantsev.ru/cases/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
@@ -67,6 +67,21 @@
     @media (max-width:900px){.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
     @media (max-width:800px){.hero-layout{grid-template-columns:1fr 150px;gap:22px}.metrics{grid-template-columns:1fr 1fr}.case-grid{grid-template-columns:1fr}.section-title,.card-top,.cta,footer{display:block}.section-title p{margin-top:12px}.cta .button{margin-top:22px}.hero{padding-top:54px}}
     @media (max-width:520px){.hero-layout{grid-template-columns:1fr}.hero-portrait{width:170px;max-width:100%}.shell{width:min(calc(100% - 24px),var(--max))}.metrics{grid-template-columns:1fr}.card{padding:22px}.method,.cta{padding:26px}.contact{display:none}}
+    .dashboard{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .dashboard-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
+    .dashboard-metrics .metric{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;background:var(--bg);padding:12px}
+    .dashboard-metrics dt{order:1;color:var(--muted);font-size:.875rem}
+    .dashboard-metrics dd{margin:0;color:var(--action);font-size:clamp(1.15rem,2.1vw,1.55rem);font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+    @media(max-width:800px){.dashboard{grid-template-columns:1fr}}
+    @media(max-width:380px){.dashboard-metrics{grid-template-columns:1fr}}
+    .metric-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:32px}
+    .metric-link{display:grid;align-content:start;gap:4px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--paper);text-decoration:none}
+    .metric-link strong{color:var(--action);font-size:clamp(1.15rem,2.4vw,1.55rem);line-height:1.2}
+    .metric-link span{color:var(--muted);font-size:.875rem}
+    .metric-link:hover{border-color:var(--action);background:var(--accent)}
+    .metric-link:focus-visible{outline:2px solid var(--action);outline-offset:3px}
+    .dashboard h3{scroll-margin-top:24px}
+    @media(max-width:600px){.metric-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
   </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","name":"Кейсы: контент, AI и маркетинговые воронки","url":"https://srumyantsev.ru/cases/","mainEntity":{"@type":"Person","name":"Сергей Румянцев","jobTitle":"Senior контент-маркетолог / AI-контент-продюсер","url":"https://srumyantsev.ru/"}}</script>
 </head>
@@ -81,92 +96,77 @@
       <div class="hero-layout"><div><span class="eyebrow">Senior контент-маркетолог · AI-контент-продюсер</span>
       <h1>Контент, AI и маркетинговые воронки — в цифрах</h1>
       <p class="lead">Не делаю контент ради контента. Строю систему: аудитория → контент → действие → конверсия → деньги.</p>
-        <p class="lead">Семь примеров с цифрами о контенте, продажах и работе с заявками.</p>
+        <p class="lead">Результаты шести проектов о контенте, продажах и работе с заявками.</p>
       </div><img class="hero-portrait" src="/sergey-author.png" alt="Портрет Сергея Румянцева" width="230" height="288"></div>
-      <div class="metrics">
-        <div class="metric"><strong>−60%</strong><span>затрат времени на контент-производство за счет контент-завода</span></div>
-        <div class="metric"><strong>+312%</strong><span>прибыли к затратам на рекламу в кейсе LeadRush</span></div>
-        <div class="metric"><strong>412 000 ₽</strong><span>дополнительной выручки за месяц с GPT-продавцом на Авито</span></div>
-        <div class="metric"><strong>+918</strong><span>целевых подписчиков за 6 месяцев</span></div>
-        <div class="metric"><strong>8 500+</strong><span>участников экспертного Telegram-сообщества</span></div>
-        <div class="metric"><strong>Единая воронка</strong><span>для любых обращений и всех каналов трафика</span></div>
-        <div class="metric"><strong>1,36 ₽</strong><span>расходы на одно приглашение в юридический чат</span></div>
-      </div>
+      <nav class="metric-links" aria-label="Показатели проектов">
+        <a class="metric-link" href="#dashboard-1"><strong>412 000 ₽</strong><span>GPT-продавец на Авито</span></a>
+        <a class="metric-link" href="#dashboard-2"><strong>−60%</strong><span>Время на производство контента</span></a>
+        <a class="metric-link" href="#dashboard-3"><strong>+312%</strong><span>Автоворонка нутрициолога</span></a>
+        <a class="metric-link" href="#dashboard-4"><strong>+918</strong><span>Подписчики канала юриста</span></a>
+        <a class="metric-link" href="#dashboard-5"><strong>8 500+</strong><span>Миграционное сообщество</span></a>
+        <a class="metric-link" href="#dashboard-6"><strong>1,36 ₽</strong><span>Приглашение в юридический чат</span></a>
+      </nav>
     </section>
 
     <section class="section shell">
-      <div class="section-title"><p>AI как рабочий инструмент производства, автоматизации и коммерческого результата.</p></div>
-      <div class="cards">
-
-        <article class="card">
-          <div class="card-top"><div><h3>GPT-продавец на Авито — 412 000 ₽ дополнительной выручки за месяц</h3></div><span class="num">01</span></div>
-          <div class="case-grid">
-            <div><h4>Задача</h4><p>Оптимизировать работу отдела продаж магазина отопительного оборудования на Авито, в том числе ускорить ответы клиентам и обеспечить консультирование клиента в любое время суток.</p></div>
-            <div><h4>Что сделал</h4><p>Внедрил GPT-продавца, который опирается на прайсы, технические инструкции и скрипты продаж. Он уточняет параметры и бюджет, подбирает оборудование и ведёт покупателя к оплате. Когда требуется участие менеджера, ассистент передаёт ему контакт на этапе оплаты.</p></div>
-          </div>
-          <div class="result"><strong>Результат за месяц</strong><ul><li>328 обработанных диалогов</li><li>время ответа сократилось с 40 минут до 4 секунд</li><li>39 продаж без участия менеджера</li><li>412 000 ₽ дополнительной выручки</li></ul></div>
-          <p class="proof">Например, продажа от 19.01.2026. В 03:42 покупатель попросил подобрать котёл, а в 03:55 поступила оплата на 48 000 ₽. Источник показателей и отзыва — публикации LeadRush от 19 января 2026 года.</p>
+      <div class="section-title"><h2>AI как рабочий инструмент производства, автоматизации и коммерческого результата.</h2></div>
+      <div class="cards dashboard">
+        <article class="card" aria-labelledby="dashboard-1">
+          <h3 id="dashboard-1">GPT-продавец на Авито</h3>
+          <dl class="dashboard-metrics">
+            <div class="metric"><dt>дополнительной выручки за месяц</dt><dd>412 000 ₽</dd></div>
+            <div class="metric"><dt>диалогов за месяц</dt><dd>328</dd></div>
+            <div class="metric"><dt>время ответа</dt><dd>40 мин → 4 с</dd></div>
+            <div class="metric"><dt>продаж без менеджера</dt><dd>39</dd></div>
+            <div class="metric"><dt>ночная продажа за 13 минут, 19.01.2026</dt><dd>48 000 ₽</dd></div>
+          </dl>
         </article>
-
-        <article class="card">
-          <div class="card-top"><div><h3>10 роликов для двух площадок и 8 Telegram-постов за 4 часа</h3></div><span class="num">02</span></div>
-          <div class="case-grid">
-            <div><h4>Задача</h4><p>Ускорить подготовку контента для проекта по строительству каркасных и модульных домов в Подмосковье.</p><p>Дневной пакет — 10 роликов в версиях для Reels и YouTube Shorts и 8 Telegram-постов.</p></div>
-            <div><h4>Что сделал</h4><p>Собрал единый AI-workflow: исследование тем, идеи, тексты, сценарии, визуалы, обложки, промпты, адаптация под площадки, Tone of Voice и дистрибуция.</p></div>
-          </div>
-          <div class="result"><strong>Результат</strong><ul><li>мои трудозатраты на пакет сократились с 10 до 4 часов</li><li>сравнил 5 пакетов до внедрения ИИ и 5 после</li><li>период замера — март–апрель 2026 года</li></ul></div>
-          <a class="button" href="/cases/ai-content/">Читать кейс AI-контент-системы →</a>
+        <article class="card" aria-labelledby="dashboard-2">
+          <h3 id="dashboard-2">Контент-производство</h3>
+          <dl class="dashboard-metrics">
+            <div class="metric"><dt>затрат времени на контент-производство за счет контент-завода</dt><dd>−60%</dd></div>
+            <div class="metric"><dt>личное время на пакет</dt><dd>10 → 4 ч</dd></div>
+            <div class="metric"><dt>в версиях для двух площадок</dt><dd>10 роликов</dd></div>
+            <div class="metric"><dt>для Telegram в одном пакете</dt><dd>8 постов</dd></div>
+            <div class="metric"><dt>до и после, март–апрель 2026 года</dt><dd>5 + 5 пакетов</dd></div>
+          </dl>
         </article>
-
-        <article class="card">
-          <div class="card-top"><div><h3>96 продаж через Telegram-автоворонку нутрициолога</h3></div><span class="num">03</span></div>
-          <div class="case-grid">
-            <div><h4>Задача</h4><p>Организовать продажи мини-продукта — меню-конструктора за 1 290 ₽ — через Telegram без ежедневных сторис и постоянного участия эксперта.</p></div>
-            <div><h4>Что сделал</h4><p>Спроектировали и собрали воронку: рекламные посевы в каналах о семье, рецептах и фитнесе → закрытый Telegram-канал → автоматическая покупка. В канале разместили три поста: разбор мифа, объяснение метода нутрициолога и предложение купить меню-конструктор. Продажный пост вел в бота, который продавал меню-конструктор.</p></div>
-          </div>
-          <div class="result"><strong>Результат</strong><ul><li>30 000 ₽ рекламного бюджета</li><li>1 120 человек вошли в воронку, около 27 ₽ на человека</li><li>96 автоматических покупок по 1 290 ₽, конверсия в покупку — 8,6%</li><li>123 840 ₽ выручки за месяц</li><li>выручка на 312% выше рекламных расходов</li></ul></div>
-          <p class="proof">Расчёт: (123 840 ₽ − 30 000 ₽) / 30 000 ₽ ≈ 312%. <em>В расчете учтены только расходы на рекламу.</em></p>
+        <article class="card" aria-labelledby="dashboard-3">
+          <h3 id="dashboard-3">Telegram-автоворонка нутрициолога</h3>
+          <dl class="dashboard-metrics">
+            <div class="metric"><dt>выручки за месяц</dt><dd>123 840 ₽</dd></div>
+            <div class="metric"><dt>рекламного бюджета</dt><dd>30 000 ₽</dd></div>
+            <div class="metric"><dt>вошли в воронку, около 27 ₽ на человека</dt><dd>1 120</dd></div>
+            <div class="metric"><dt>покупок по 1&nbsp;290&nbsp;₽</dt><dd>96</dd></div>
+            <div class="metric"><dt>конверсия в покупку</dt><dd>8,6%</dd></div>
+            <div class="metric"><dt>выручка сверх рекламных расходов относительно бюджета</dt><dd>+312%</dd></div>
+          </dl>
         </article>
-
-        <article class="card">
-          <div class="card-top"><div><h3>Охваты 350 → 2 800 и +918 целевых подписчиков в Телеграм-канале юриста</h3></div><span class="num">04</span></div>
-          <div class="case-grid">
-            <div><h4>Задача</h4><p>Перезапустить контент в проекте юридических услуг, где канал плохо привлекал новую аудиторию и слабо конвертировал внимание в обращения.</p></div>
-            <div><h4>Что сделал</h4><p>За 6 месяцев пересобрал позиционирование, контентную структуру, темы и формат подачи. Связал органический контент с платным продвижением. Отслеживал плановую стоимость привлечения.</p></div>
-          </div>
-          <div class="result"><strong>Результат за 6 месяцев</strong><ul><li>средний охват: 350 → 2 800</li><li>+918 целевых подписчиков</li><li>87 ₽ за подписчика</li><li>3 заключённых договора</li></ul></div>
-          <p class="proof">Компетенция: анализ → планирование → позиционирование → контент → привлечение → конверсия.</p>
+        <article class="card" aria-labelledby="dashboard-4">
+          <h3 id="dashboard-4">Telegram-канал юриста</h3>
+          <dl class="dashboard-metrics">
+            <div class="metric"><dt>средний охват за 6 месяцев</dt><dd>350 → 2 800</dd></div>
+            <div class="metric"><dt>целевых подписчиков за 6 месяцев</dt><dd>+918</dd></div>
+            <div class="metric"><dt>за подписчика</dt><dd>87 ₽</dd></div>
+            <div class="metric"><dt>заключённых договора</dt><dd>3</dd></div>
+          </dl>
         </article>
-
-        <article class="card">
-          <div class="card-top"><div><h3>Telegram как самостоятельный канал продаж в сложной нише миграции</h3></div><span class="num">05</span></div>
-          <div class="case-grid">
-            <div><h4>Задача</h4><p>Развивать экспертное Telegram-сообщество в миграционной нише как единственный канал продвижения проекта.</p></div>
-            <div><h4>Что сделал</h4><p>Выстроил контентную систему: мониторинг вопросов аудитории, редакционное планирование, экспертные публикации, новости, разборы законодательства, кейсы клиентов и анализ продаж.</p></div>
-          </div>
-          <div class="result"><strong>Результат</strong><ul><li>8 500+ участников сообщества</li><li>Telegram — единственный канал продвижения</li><li>в период 2023–2024 — от 18 до 51 продажи в месяц</li><li>около 6 800 участников чата по Аргентине в ноябре 2026 года</li></ul></div>
-          <p class="proof">Компетенция: Telegram как самостоятельный маркетинговый и продающий канал в экспертной нише.</p>
-          <a class="button" href="/cases/relotera/">Читать кейс →</a>
+        <article class="card" aria-labelledby="dashboard-5">
+          <h3 id="dashboard-5">Миграционные услуги в Telegram</h3>
+          <dl class="dashboard-metrics">
+            <div class="metric"><dt>продажа в месяц в 2023–2024 годах</dt><dd>18–51</dd></div>
+            <div class="metric"><dt>участников экспертного сообщества</dt><dd>8 500+</dd></div>
+            <div class="metric"><dt>участников чата по Аргентине в ноябре 2026 года</dt><dd>≈ 6 800</dd></div>
+          </dl>
         </article>
-
-        <article class="card">
-          <div class="card-top"><div><h3>Воронка по пути клиента — от контента до продажи</h3></div><span class="num">06</span></div>
-          <div class="case-grid">
-            <div><h4>Задача</h4><p>Дать читателям RELOTERA понятный путь от публикации о миграции до обращения за услугой.</p></div>
-            <div><h4>Что сделал</h4><p>Связал экспертный контент с посадочной и анкетой. Спроектировал этапы обработки заявки в CRM до первого платежа.</p></div>
-          </div>
-          <div class="result"><strong>Что получилось</strong><p>Единая анкета для пяти тем обращений и правила учёта источника заявки. Следующий шаг — подключить ботов в Telegram, MAX и VK как точки входа.</p></div>
-          <a class="button" href="/cases/customer-journey/">Читать кейс о пути клиента →</a>
-        </article>
-
-        <article class="card">
-          <div class="card-top"><div><h3>8 500+ участников юридического Telegram-чата за 1,36 ₽ за приглашение</h3></div><span class="num">07</span></div>
-          <div class="case-grid">
-            <div><h4>Задача</h4><p>Собрать аудиторию для юридической компании, которая консультирует по банкротству физических лиц.</p></div>
-            <div><h4>Что сделал</h4><p>Отобрал пользователей, которые недавно участвовали в обсуждениях юридических вопросов, и привлёк их в чат клиента через инвайтинг. В чате юристы отвечали на вопросы и приглашали на консультации.</p></div>
-          </div>
-          <div class="result"><strong>Результат</strong><ul><li>8 500+ участников чата, 412 пользователей онлайн на момент замера</li><li>1,36 ₽ за приглашение</li><li>Через два дня после запуска — две сделки на 300 000 ₽+ за один день</li></ul></div>
-          <p class="proof">Данные о сделках — из отзыва клиента.</p>
+        <article class="card" aria-labelledby="dashboard-6">
+          <h3 id="dashboard-6">Юридический Telegram-чат</h3>
+          <dl class="dashboard-metrics">
+            <div class="metric"><dt>участников</dt><dd>8 500+</dd></div>
+            <div class="metric"><dt>пользователей онлайн на момент замера</dt><dd>412</dd></div>
+            <div class="metric"><dt>за приглашение</dt><dd>1,36 ₽</dd></div>
+            <div class="metric"><dt>две сделки за один день через два дня после запуска, по отзыву клиента</dt><dd>300 000 ₽+</dd></div>
+          </dl>
         </article>
       </div>
     </section>
