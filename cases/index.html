@@ -25,16 +25,17 @@
     header{display:flex;align-items:center;justify-content:space-between;padding:24px 0;border-bottom:1px solid var(--line)}
     .name{font-weight:800;letter-spacing:-.02em;text-decoration:none}
     .contact{font-size:14px;color:var(--muted);text-decoration:none}
-    .hero{padding:80px 0 54px}
+    .hero{padding:80px 0 0}
     .eyebrow{display:inline-block;background:var(--accent);padding:7px 11px;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
     h1{font-size:clamp(46px,7.6vw,90px);line-height:.97;letter-spacing:-.055em;margin:22px 0 24px;max-width:980px}
     .lead + .lead{margin-top:14px}
     .lead{max-width:780px;font-size:clamp(18px,2.2vw,24px);color:var(--muted);margin:0}
-    .hero-layout{display:grid;grid-template-columns:minmax(0,1fr) 230px;align-items:center;gap:38px}.hero-portrait{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px;border:5px solid var(--paper);box-shadow:0 12px 28px #13233b20;background:var(--paper)}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:48px 0 0}
+    .hero-layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(210px,29vw,320px);align-items:center;gap:38px}.hero-portrait{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px;border:5px solid var(--paper);box-shadow:0 12px 28px #13233b20;background:var(--paper)}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:48px 0 0}
     .metric{background:var(--paper);border:1px solid var(--line);padding:18px;border-radius:14px}
     .metric strong{display:block;color:var(--action);font-size:clamp(22px,2.4vw,28px);line-height:1.2;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin-bottom:6px}
     .metric span{display:block;font-size:13px;color:var(--muted)}
     .section{padding:56px 0}
+    .dashboard-section{padding-top:24px}
     .section-title{display:flex;justify-content:space-between;gap:24px;align-items:end;margin-bottom:24px}
     .section-title h2{font-size:clamp(30px,4vw,50px);letter-spacing:-.04em;margin:0}
     .section-title p{max-width:540px;color:var(--muted);margin:0}
@@ -65,8 +66,8 @@
     .button:focus-visible{outline:2px solid var(--action);outline-offset:3px}
     footer{border-top:1px solid var(--line);padding:26px 0 42px;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:14px}
     @media (max-width:900px){.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
-    @media (max-width:800px){.hero-layout{grid-template-columns:1fr 150px;gap:22px}.metrics{grid-template-columns:1fr 1fr}.case-grid{grid-template-columns:1fr}.section-title,.card-top,.cta,footer{display:block}.section-title p{margin-top:12px}.cta .button{margin-top:22px}.hero{padding-top:54px}}
-    @media (max-width:520px){.hero-layout{grid-template-columns:1fr}.hero-portrait{width:170px;max-width:100%}.shell{width:min(calc(100% - 24px),var(--max))}.metrics{grid-template-columns:1fr}.card{padding:22px}.method,.cta{padding:26px}.contact{display:none}}
+    @media (max-width:800px){.hero-layout{grid-template-columns:minmax(0,1fr) 190px;gap:22px}.metrics{grid-template-columns:1fr 1fr}.case-grid{grid-template-columns:1fr}.section-title,.card-top,.cta,footer{display:block}.section-title p{margin-top:12px}.cta .button{margin-top:22px}.hero{padding-top:54px}}
+    @media (max-width:520px){.hero-layout{grid-template-columns:1fr}.hero-portrait{width:min(100%,240px)}.shell{width:min(calc(100% - 24px),var(--max))}.metrics{grid-template-columns:1fr}.card{padding:22px}.method,.cta{padding:26px}.contact{display:none}}
     .dashboard{grid-template-columns:repeat(2,minmax(0,1fr))}
     .dashboard-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
     .dashboard-metrics .metric{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;background:var(--bg);padding:12px}
@@ -91,11 +92,11 @@
       <h1>Контент, AI и маркетинговые воронки — в цифрах</h1>
         <h2 class="hero-subtitle">AI как рабочий инструмент производства, автоматизации и коммерческого результата.</h2>
       <p class="lead">Не делаю контент ради контента.</p>
-        <p class="lead">Результаты шести проектов о контенте, продажах и работе с заявками.</p>
-      </div><img class="hero-portrait" src="/sergey-author.png" alt="Портрет Сергея Румянцева" width="230" height="288"></div>
+        <p class="lead">Пример шести проектов о контенте, продажах и работе с заявками.</p>
+      </div><img class="hero-portrait" src="/cases/portrait.webp" alt="Портрет Сергея Румянцева" width="840" height="1050"></div>
     </section>
 
-    <section class="section shell">
+    <section class="section shell dashboard-section">
       <div class="cards dashboard">
         <article class="card" aria-labelledby="dashboard-1">
           <h3 id="dashboard-1">GPT-продавец на Авито</h3>
