@@ -31,12 +31,26 @@
     .panel { margin-top:22px; padding:clamp(18px,4vw,32px); background:var(--paper); border:1px solid var(--line); border-radius:18px; }
     .panel p:last-child { margin-bottom:0; }
     .result { background:var(--ink); color:white; border-color:var(--ink); }
-    .metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 180px),1fr)); gap:16px 24px; margin:0; }
-    .metrics div { display:flex; flex-direction:column; }
-    .metrics dt { order:1; color:#e5e0d7; }
-    .metrics dd { margin:0; color:var(--accent); font-size:clamp(1.6rem,5vw,2.4rem); font-weight:800; }
-    .flow { font-size:1.2rem; font-weight:750; }
-    .actions { display:flex; flex-wrap:wrap; align-items:center; gap:16px 22px; }
+    .comparison { margin:22px 0 0; }
+    .comparison-layout { display:grid; grid-template-columns:minmax(0, 3fr) minmax(0, 2fr); align-items:center; gap:24px; }
+    .bar-chart { display:grid; gap:14px; }
+    .bar-caption { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 12px; margin-bottom:5px; }
+    .bar-caption strong { font-variant-numeric:tabular-nums; }
+    .bar-track { height:14px; background:#393733; border-radius:4px; overflow:hidden; }
+    .bar-fill { display:block; height:100%; border-radius:inherit; }
+    .bar-before { width:100%; background:#cec8bb; }
+    .bar-after { width:40%; background:var(--accent); }
+    .savings { display:grid; gap:4px; padding:16px; border:1px solid #625b48; border-radius:12px; }
+    .savings strong { color:var(--accent); font-size:clamp(2rem,5vw,3rem); line-height:1; letter-spacing:-.04em; }
+    .comparison figcaption { margin-top:16px; color:#e5e0d7; font-size:.875rem; }
+    .metrics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 24px; margin:20px 0 0; padding-top:16px; border-top:1px solid #625b48; }
+    .metrics div { display:grid; gap:2px; }
+    .metrics dt { font-weight:750; }
+    .metrics dd { margin:0; color:#e5e0d7; font-size:.9rem; }
+    @media (max-width:560px) {
+      .comparison-layout, .metrics { grid-template-columns:1fr; }
+      .comparison-layout { gap:16px; }
+    }
     .button { display:inline-block; border-radius:10px; padding:10px 16px; background:var(--accent); color:var(--ink); font-weight:750; }
   </style>
 </head>
@@ -50,13 +64,30 @@
       <h1>10 роликов для двух площадок и 8 Telegram-постов за 4 часа</h1>
       <p class="lead">Я выстроил процесс подготовки контента с помощью ИИ для проекта по строительству каркасных и модульных домов в Подмосковье. На тот же дневной пакет стало уходить около 4 часов вместо 10.</p>
 
-      <section class="panel result">
-        <h2>Результаты</h2>
+      <section class="panel result" aria-labelledby="results-title">
+        <h2 id="results-title">Моё рабочее время на один пакет</h2>
+        <figure class="comparison" aria-labelledby="results-title" aria-describedby="comparison-note">
+          <div class="comparison-layout">
+            <div class="bar-chart">
+              <div>
+                <div class="bar-caption"><span>До внедрения ИИ</span><strong>≈ 10 ч</strong></div>
+                <div class="bar-track" aria-hidden="true"><span class="bar-fill bar-before"></span></div>
+              </div>
+              <div>
+                <div class="bar-caption"><span>После внедрения ИИ</span><strong>≈ 4 ч</strong></div>
+                <div class="bar-track" aria-hidden="true"><span class="bar-fill bar-after"></span></div>
+              </div>
+            </div>
+            <div class="savings">
+              <strong>≈ 6 ч</strong>
+              <span>экономии на пакет (около 60%)</span>
+            </div>
+          </div>
+          <figcaption id="comparison-note">Март–апрель 2026 года · 5 пакетов до внедрения ИИ и 5 после</figcaption>
+        </figure>
         <dl class="metrics">
-          <div><dt>роликов с адаптацией для Reels и YouTube Shorts</dt><dd>10</dd></div>
-          <div><dt>готовых постов для Telegram</dt><dd>8</dd></div>
-          <div><dt>часа моей работы на пакет вместо 10</dt><dd>4</dd></div>
-          <div><dt>моих трудозатрат на тот же объём</dt><dd>−60%</dd></div>
+          <div><dt>10 роликов</dt><dd>Те же ролики в версиях для Reels и YouTube Shorts</dd></div>
+          <div><dt>8 постов</dt><dd>Готовые публикации для Telegram</dd></div>
         </dl>
       </section>
 
