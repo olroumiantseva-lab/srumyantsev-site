@@ -74,14 +74,8 @@
     .dashboard-metrics dd{margin:0;color:var(--action);font-size:clamp(1.15rem,2.1vw,1.55rem);font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
     @media(max-width:800px){.dashboard{grid-template-columns:1fr}}
     @media(max-width:380px){.dashboard-metrics{grid-template-columns:1fr}}
-    .metric-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:32px}
-    .metric-link{display:grid;align-content:start;gap:4px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--paper);text-decoration:none}
-    .metric-link strong{color:var(--action);font-size:clamp(1.15rem,2.4vw,1.55rem);line-height:1.2}
-    .metric-link span{color:var(--muted);font-size:.875rem}
-    .metric-link:hover{border-color:var(--action);background:var(--accent)}
-    .metric-link:focus-visible{outline:2px solid var(--action);outline-offset:3px}
     .dashboard h3{scroll-margin-top:24px}
-    @media(max-width:600px){.metric-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    .hero-subtitle{font-size:clamp(20px,3vw,30px);line-height:1.2;letter-spacing:-.02em;margin:0 0 20px}
   </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","name":"Кейсы: контент, AI и маркетинговые воронки","url":"https://srumyantsev.ru/cases/","mainEntity":{"@type":"Person","name":"Сергей Румянцев","jobTitle":"Senior контент-маркетолог / AI-контент-продюсер","url":"https://srumyantsev.ru/"}}</script>
 </head>
@@ -95,27 +89,19 @@
     <section class="hero shell">
       <div class="hero-layout"><div><span class="eyebrow">Senior контент-маркетолог · AI-контент-продюсер</span>
       <h1>Контент, AI и маркетинговые воронки — в цифрах</h1>
-      <p class="lead">Не делаю контент ради контента. Строю систему: аудитория → контент → действие → конверсия → деньги.</p>
+        <h2 class="hero-subtitle">AI как рабочий инструмент производства, автоматизации и коммерческого результата.</h2>
+      <p class="lead">Не делаю контент ради контента.</p>
         <p class="lead">Результаты шести проектов о контенте, продажах и работе с заявками.</p>
       </div><img class="hero-portrait" src="/sergey-author.png" alt="Портрет Сергея Румянцева" width="230" height="288"></div>
-      <nav class="metric-links" aria-label="Показатели проектов">
-        <a class="metric-link" href="#dashboard-1"><strong>412 000 ₽</strong><span>GPT-продавец на Авито</span></a>
-        <a class="metric-link" href="#dashboard-2"><strong>−60%</strong><span>Время на производство контента</span></a>
-        <a class="metric-link" href="#dashboard-3"><strong>+312%</strong><span>Автоворонка нутрициолога</span></a>
-        <a class="metric-link" href="#dashboard-4"><strong>+918</strong><span>Подписчики канала юриста</span></a>
-        <a class="metric-link" href="#dashboard-5"><strong>8 500+</strong><span>Миграционное сообщество</span></a>
-        <a class="metric-link" href="#dashboard-6"><strong>1,36 ₽</strong><span>Приглашение в юридический чат</span></a>
-      </nav>
     </section>
 
     <section class="section shell">
-      <div class="section-title"><h2>AI как рабочий инструмент производства, автоматизации и коммерческого результата.</h2></div>
       <div class="cards dashboard">
         <article class="card" aria-labelledby="dashboard-1">
           <h3 id="dashboard-1">GPT-продавец на Авито</h3>
           <dl class="dashboard-metrics">
             <div class="metric"><dt>дополнительной выручки за месяц</dt><dd>412 000 ₽</dd></div>
-            <div class="metric"><dt>диалогов за месяц</dt><dd>328</dd></div>
+            <div class="metric"><dt>диалогов с AI-ассистентом за месяц</dt><dd>328</dd></div>
             <div class="metric"><dt>время ответа</dt><dd>40 мин → 4 с</dd></div>
             <div class="metric"><dt>продаж без менеджера</dt><dd>39</dd></div>
             <div class="metric"><dt>ночная продажа за 13 минут, 19.01.2026</dt><dd>48 000 ₽</dd></div>
@@ -125,10 +111,10 @@
           <h3 id="dashboard-2">Контент-производство</h3>
           <dl class="dashboard-metrics">
             <div class="metric"><dt>затрат времени на контент-производство за счет контент-завода</dt><dd>−60%</dd></div>
-            <div class="metric"><dt>личное время на пакет</dt><dd>10 → 4 ч</dd></div>
+            <div class="metric"><dt>сократил личное время на производство</dt><dd>10 → 4 ч</dd></div>
             <div class="metric"><dt>в версиях для двух площадок</dt><dd>10 роликов</dd></div>
             <div class="metric"><dt>для Telegram в одном пакете</dt><dd>8 постов</dd></div>
-            <div class="metric"><dt>до и после, март–апрель 2026 года</dt><dd>5 + 5 пакетов</dd></div>
+            <div class="metric"><dt>замеры времени на производство пакетов контента до и после внедрения ИИ, март–апрель 2026 года</dt><dd>5 + 5 пакетов</dd></div>
           </dl>
         </article>
         <article class="card" aria-labelledby="dashboard-3">
@@ -136,7 +122,7 @@
           <dl class="dashboard-metrics">
             <div class="metric"><dt>выручки за месяц</dt><dd>123 840 ₽</dd></div>
             <div class="metric"><dt>рекламного бюджета</dt><dd>30 000 ₽</dd></div>
-            <div class="metric"><dt>вошли в воронку, около 27 ₽ на человека</dt><dd>1 120</dd></div>
+            <div class="metric"><dt>вошли в воронку, стоимость лида 27 ₽</dt><dd>1 120</dd></div>
             <div class="metric"><dt>покупок по 1&nbsp;290&nbsp;₽</dt><dd>96</dd></div>
             <div class="metric"><dt>конверсия в покупку</dt><dd>8,6%</dd></div>
             <div class="metric"><dt>выручка сверх рекламных расходов относительно бюджета</dt><dd>+312%</dd></div>
@@ -149,21 +135,22 @@
             <div class="metric"><dt>целевых подписчиков за 6 месяцев</dt><dd>+918</dd></div>
             <div class="metric"><dt>за подписчика</dt><dd>87 ₽</dd></div>
             <div class="metric"><dt>заключённых договора</dt><dd>3</dd></div>
+            <div class="metric"><dt>консультации чат-бота в день</dt><dd>11–34</dd></div>
           </dl>
         </article>
         <article class="card" aria-labelledby="dashboard-5">
           <h3 id="dashboard-5">Миграционные услуги в Telegram</h3>
           <dl class="dashboard-metrics">
             <div class="metric"><dt>продажа в месяц в 2023–2024 годах</dt><dd>18–51</dd></div>
-            <div class="metric"><dt>участников экспертного сообщества</dt><dd>8 500+</dd></div>
-            <div class="metric"><dt>участников чата по Аргентине в ноябре 2026 года</dt><dd>≈ 6 800</dd></div>
+            <div class="metric"><dt>участников чата</dt><dd>9&nbsp;500+</dd></div>
+            <div class="metric"><dt>активных участников чата по Аргентине в ноябре 2026 года</dt><dd>≈ 6 800</dd></div>
+            <div class="metric"><dt>средний чек</dt><dd>$1&nbsp;900+</dd></div>
           </dl>
         </article>
         <article class="card" aria-labelledby="dashboard-6">
           <h3 id="dashboard-6">Юридический Telegram-чат</h3>
           <dl class="dashboard-metrics">
-            <div class="metric"><dt>участников</dt><dd>8 500+</dd></div>
-            <div class="metric"><dt>пользователей онлайн на момент замера</dt><dd>412</dd></div>
+            <div class="metric"><dt>участников чата, 412 пользователей онлайн на момент замера</dt><dd>9 500+</dd></div>
             <div class="metric"><dt>за приглашение</dt><dd>1,36 ₽</dd></div>
             <div class="metric"><dt>две сделки за один день через два дня после запуска, по отзыву клиента</dt><dd>300 000 ₽+</dd></div>
           </dl>
@@ -179,9 +166,9 @@
     <section class="section shell">
       <div class="method">
         <h2>Как я подхожу к контенту</h2>
-        <p>Сначала определяю бизнес-задачу. Потом собираю путь клиента. И только после этого решаю, какие публикации, видео, автоматизация и каналы действительно нужны.</p>
+        <p>Сначала получаю и декомпозирую бизнес-задачу. Потом собираю путь клиента. И только после этого решаю, какие публикации, видео, автоматизация и каналы действительно нужны.</p>
         <div class="flow">аудитория → контент → действие → конверсия → деньги</div>
-        <p>Контент ради регулярности мне не интересен. Интересен контент, который выполняет функцию внутри бизнеса.</p>
+        <p>Контент ради контента мне не интересен. Я делаю контент, который выполняет бизнес-функции заказчика.</p>
       </div>
     </section>
 
@@ -191,7 +178,7 @@
     </section>
 
     <section class="shell cta">
-      <div><h2>Сергей Румянцев</h2><p>Senior контент-маркетолог / AI-контент-продюсер. Рассматриваю работу в офисе в Калуге, гибридный и удалённый форматы, проектное сотрудничество и долгосрочные контракты.</p></div>
+      <div><h2>Сергей Румянцев</h2><p>Senior контент-маркетолог / AI-контент-продюсер.</p></div>
       <a class="button" href="https://t.me/Svroum">Написать в Telegram ↗</a>
     </section>
   </main>
