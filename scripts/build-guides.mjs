@@ -135,7 +135,7 @@ function buildCatalog() {
   const body = `<main>${siteHeader}
 <section class="catalog-hero shell">
   <p class="section-kicker">Без кода и зауми</p>
-  <h1>Гайды по нейросетям</h1>
+  <h1>Гайды по нейросетям для начинающих после 45</h1>
   <p>Не нужно изучать всё подряд. Выберите, где вы сейчас — или сразу найдите нужную задачу.</p>
   <div class="catalog-hero-actions"><a class="button" href="#levels">Пройти по ступеням</a><a class="button button-light" href="#tasks">Найти гайд по задаче</a></div>
 </section>
