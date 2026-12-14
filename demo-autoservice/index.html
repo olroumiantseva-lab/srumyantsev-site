@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
@@ -774,6 +774,155 @@
         font-size: 14px;
       }
     }
+
+    /* Калькулятор сметы без звонка (ветка Б воронки) */
+    .calc-section {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .calc-box {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      align-items: start;
+    }
+
+    .calc-steps {
+      display: grid;
+      gap: 20px;
+    }
+
+    .calc-label {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--dark);
+      margin-bottom: 10px;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip-btn {
+      padding: 9px 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--dark);
+    }
+
+    .chip-btn.active {
+      background: var(--dark);
+      color: #ffffff;
+      border-color: var(--dark);
+    }
+
+    .calc-result {
+      background: var(--dark);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 24px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .calc-result-tag {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .calc-price {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .calc-meta {
+      font-size: 14px;
+      color: #c6ccd6;
+      display: grid;
+      gap: 6px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .calc-actions {
+      display: grid;
+      gap: 10px;
+    }
+
+    .channel-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .channel-btn {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .channel-btn.active {
+      background: var(--dark);
+      color: #ffffff;
+      border-color: var(--dark);
+    }
+
+    .tg-preview {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 4px;
+      background: #16191e;
+      color: #e4e8ef;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.5;
+      white-space: pre-line;
+    }
+
+    @media (max-width: 920px) {
+      .calc-box {
+        grid-template-columns: 1fr;
+        padding: 18px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .channel-group {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
@@ -817,7 +966,7 @@
         </p>
         <div class="hero-actions">
           <a href="#booking" class="btn btn-gold">Записаться онлайн</a>
-          <a href="#services" class="btn btn-outline-white">Посмотреть цены</a>
+          <a href="#calc" class="btn btn-outline-white">Рассчитать смету без звонка</a>
         </div>
       </div>
     </div>
@@ -907,6 +1056,63 @@
               <a href="#booking" class="btn btn-outline-dark btn-sm" data-service="Компьютерная диагностика">Выбрать</a>
             </div>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2.5. Мини-калькулятор сметы без звонка (ветка Б воронки) -->
+    <section id="calc" class="calc-section">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Шаг без звонка</div>
+          <h2>Прикиньте смету за 30 секунд</h2>
+          <p class="section-sub">
+            Если пока неудобно разговаривать по телефону — выберите параметры, получите ориентир стоимости и передайте расчёт в Telegram.
+          </p>
+        </div>
+
+        <div class="calc-box">
+          <div class="calc-steps">
+            <div>
+              <div class="calc-label">1. Какая задача</div>
+              <div class="chip-group" data-calc-group="service">
+                <button type="button" class="chip-btn active" data-val="Плановое ТО" data-min="1200" data-max="2800" data-time="40–60 минут">Плановое ТО</button>
+                <button type="button" class="chip-btn" data-val="Ходовая и тормоза" data-min="900" data-max="4500" data-time="1–3 часа">Ходовая и тормоза</button>
+                <button type="button" class="chip-btn" data-val="Компьютерная диагностика" data-min="1500" data-max="3500" data-time="40–90 минут">Компьютерная диагностика</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="calc-label">2. Класс автомобиля</div>
+              <div class="chip-group" data-calc-group="carClass">
+                <button type="button" class="chip-btn active" data-val="Легковой седан / хэтчбек" data-mult="1">Седан / хэтчбек</button>
+                <button type="button" class="chip-btn" data-val="Кроссовер / внедорожник" data-mult="1.25">Кроссовер / 4×4</button>
+                <button type="button" class="chip-btn" data-val="Коммерческий транспорт" data-mult="1.4">Коммерческий</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="calc-label">3. Запчасти и расходники</div>
+              <div class="chip-group" data-calc-group="parts">
+                <button type="button" class="chip-btn active" data-val="Подберёт сервис с гарантией" data-note="Подберём со склада в Калуге за 2–4 часа, гарантия на деталь и работу.">Подберёт сервис</button>
+                <button type="button" class="chip-btn" data-val="Привезу свои запчасти" data-note="Поставим ваши детали, дадим гарантию на выполненные работы.">Привезу свои</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-result" aria-live="polite">
+            <div class="calc-result-tag">Ориентир по работам</div>
+            <div class="calc-price" id="calcPrice">1 200 – 2 800 ₽</div>
+            <div class="calc-meta">
+              <div><strong>Задача:</strong> <span id="calcSummaryService">Плановое ТО</span></div>
+              <div><strong>Время в боксе:</strong> <span id="calcTime">40–60 минут</span></div>
+              <div id="calcPartsNote">Подберём со склада в Калуге за 2–4 часа, гарантия на деталь и работу.</div>
+            </div>
+            <div class="calc-actions">
+              <a href="#booking" class="btn btn-gold" id="calcToTg">Получить расчёт в Telegram без звонка</a>
+              <a href="#booking" class="btn btn-outline-white" id="calcToCall">Записаться на осмотр по телефону</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -1043,8 +1249,16 @@
                 <label for="car">Марка авто и задача (необязательно)</label>
                 <input id="car" name="car" type="text" placeholder="Kia Rio, стук справа спереди">
               </div>
-              <button type="submit" class="btn btn-gold">Записаться в сервис</button>
-              <div class="form-note">Никакого спама. Номер нужен только для согласования времени.</div>
+              <div class="field">
+                <label>Как удобнее получить ответ</label>
+                <div class="channel-group" id="channelGroup">
+                  <button type="button" class="channel-btn active" data-channel="Позвонить за 10 мин">Перезвонить за 10 мин</button>
+                  <button type="button" class="channel-btn" data-channel="Написать в Telegram (без звонка)">Написать в Telegram (без звонка)</button>
+                </div>
+                <input id="channelInput" name="channel" type="hidden" value="Позвонить за 10 мин">
+              </div>
+              <button type="submit" class="btn btn-gold">Отправить заявку</button>
+              <div class="form-note">Никакого спама. Контакт нужен только для расчёта и согласования времени.</div>
               <div id="formStatus" class="form-status" role="status"></div>
             </form>
           </div>
@@ -1070,6 +1284,96 @@
       const carInput = document.getElementById("car");
       const form = document.getElementById("leadForm");
       const statusBox = document.getElementById("formStatus");
+      const channelInput = document.getElementById("channelInput");
+      const channelBtns = document.querySelectorAll("#channelGroup .channel-btn");
+
+      const calcState = {
+        service: "Плановое ТО",
+        min: 1200,
+        max: 2800,
+        time: "40–60 минут",
+        carClass: "Легковой седан / хэтчбек",
+        mult: 1,
+        parts: "Подберёт сервис с гарантией",
+        note: "Подберём со склада в Калуге за 2–4 часа, гарантия на деталь и работу."
+      };
+
+      const calcPriceEl = document.getElementById("calcPrice");
+      const calcServiceEl = document.getElementById("calcSummaryService");
+      const calcTimeEl = document.getElementById("calcTime");
+      const calcPartsEl = document.getElementById("calcPartsNote");
+
+      function formatRub(val) {
+        return Math.round(val / 100) * 100;
+      }
+
+      function renderCalc() {
+        const minVal = formatRub(calcState.min * calcState.mult).toLocaleString("ru-RU");
+        const maxVal = formatRub(calcState.max * calcState.mult).toLocaleString("ru-RU");
+        calcPriceEl.textContent = minVal + " – " + maxVal + " ₽";
+        calcServiceEl.textContent = calcState.service + " · " + calcState.carClass;
+        calcTimeEl.textContent = calcState.time;
+        calcPartsEl.textContent = calcState.note;
+      }
+
+      document.querySelectorAll(".chip-group").forEach(function (group) {
+        const groupName = group.getAttribute("data-calc-group");
+        group.querySelectorAll(".chip-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            group.querySelectorAll(".chip-btn").forEach(function (b) { b.classList.remove("active"); });
+            btn.classList.add("active");
+
+            if (groupName === "service") {
+              calcState.service = btn.getAttribute("data-val");
+              calcState.min = Number(btn.getAttribute("data-min"));
+              calcState.max = Number(btn.getAttribute("data-max"));
+              calcState.time = btn.getAttribute("data-time");
+            } else if (groupName === "carClass") {
+              calcState.carClass = btn.getAttribute("data-val");
+              calcState.mult = Number(btn.getAttribute("data-mult"));
+            } else if (groupName === "parts") {
+              calcState.parts = btn.getAttribute("data-val");
+              calcState.note = btn.getAttribute("data-note");
+            }
+            renderCalc();
+          });
+        });
+      });
+
+      function setChannel(channelName) {
+        if (channelInput) {
+          channelInput.value = channelName;
+        }
+        channelBtns.forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-channel") === channelName);
+        });
+      }
+
+      channelBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setChannel(btn.getAttribute("data-channel"));
+        });
+      });
+
+      function fillBookingFromCalc(channelName) {
+        if (carInput) {
+          carInput.value = calcState.service + " (" + calcState.carClass + ", " + calcState.parts.toLowerCase() + ")";
+        }
+        setChannel(channelName);
+      }
+
+      const calcToTg = document.getElementById("calcToTg");
+      const calcToCall = document.getElementById("calcToCall");
+      if (calcToTg) {
+        calcToTg.addEventListener("click", function () {
+          fillBookingFromCalc("Написать в Telegram (без звонка)");
+        });
+      }
+      if (calcToCall) {
+        calcToCall.addEventListener("click", function () {
+          fillBookingFromCalc("Позвонить за 10 мин");
+        });
+      }
 
       document.querySelectorAll("[data-service]").forEach(function (btn) {
         btn.addEventListener("click", function () {
@@ -1084,9 +1388,27 @@
         e.preventDefault();
         const name = document.getElementById("name").value.trim();
         const phone = document.getElementById("phone").value.trim();
-        statusBox.textContent = "Заявка принята (демо): " + name + ", " + phone + ". В рабочем сайте она сразу уйдёт мастеру в Telegram.";
+        const car = carInput.value.trim() || "Не указано";
+        const channel = channelInput ? channelInput.value : "Позвонить за 10 мин";
+
+        statusBox.innerHTML = "";
+        const msg = document.createElement("div");
+        msg.textContent = "Заявка принята (демо): " + name + ". Ниже — карточка, которая в рабочем сайте улетает мастеру в Telegram:";
+
+        const preview = document.createElement("div");
+        preview.className = "tg-preview";
+        preview.textContent =
+          "Новая заявка · АвтоСервис 40\n" +
+          "Клиент: " + name + "\n" +
+          "Контакт: " + phone + "\n" +
+          "Задача: " + car + "\n" +
+          "Способ связи: " + channel;
+
+        statusBox.appendChild(msg);
+        statusBox.appendChild(preview);
         statusBox.classList.add("visible");
         form.reset();
+        setChannel("Позвонить за 10 мин");
       });
     })();
   </script>
