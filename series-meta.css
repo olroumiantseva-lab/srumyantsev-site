@@ -21,9 +21,9 @@
 .guide-question-compact{margin:22px 0 26px;box-shadow:3px 3px 0 #8a5b3033}.guide-question-compact>summary{padding:16px 48px 16px 18px;font-size:18px}.guide-question-compact>summary:after{font-size:25px}.guide-question-compact .guide-question-answer{padding:0 18px 18px}
 
 /* 2026-08-27: readability fixes for prompts and follow-up links. */
-html:has(link[rel="canonical"][href*="/10-zadach-dlya-chatgpt-na-kazhdyy-den/"]) .seo-body .prompt-box blockquote,
-html:has(link[rel="canonical"][href*="/10-zadach-dlya-chatgpt-na-kazhdyy-den/"]) .seo-body .prompt-box blockquote p,
-html:has(link[rel="canonical"][href*="/10-zadach-dlya-chatgpt-na-kazhdyy-den/"]) .seo-body .prompt-box blockquote li{font-family:Georgia,serif!important;font-weight:400!important;font-style:normal;letter-spacing:0}
+.seo-body .prompt-box blockquote,
+.seo-body .prompt-box blockquote p,
+.seo-body .prompt-box blockquote li{font-family:Georgia,serif;font-weight:400;font-style:normal;letter-spacing:0}
 .guide-followup-links{display:grid!important;grid-template-columns:1fr!important;gap:18px!important}
 .guide-followup-links>a{display:block!important;background:var(--paper-2);border:2px solid var(--ink);box-shadow:4px 5px 0 #8a5b3038;padding:20px 22px;transition:transform .15s,box-shadow .15s,background .15s}
 .guide-followup-links>a:hover{background:#f5bd4c;box-shadow:6px 7px 0 #8a5b3048;transform:translateY(-2px)}

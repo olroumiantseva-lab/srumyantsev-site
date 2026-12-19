@@ -1,0 +1,86 @@
+/* site-footer.css - Unified shared footer design system */
+.site-shared-footer {
+  background-color: var(--paper, #f6f1e7);
+  color: var(--ink, #171614);
+  border-top: 3px solid var(--ink, #171614);
+  padding: 40px 24px 48px;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.5;
+  margin-top: 60px;
+}
+
+.site-shared-footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.site-shared-footer-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.site-shared-footer-brand {
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--ink, #171614);
+  text-decoration: none;
+}
+
+.site-shared-footer-brand:hover {
+  text-decoration: underline;
+}
+
+.site-shared-footer-meta p {
+  margin: 0;
+  color: var(--muted, #595550);
+  font-size: 14px;
+}
+
+.site-shared-footer-meta a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.site-shared-footer-meta a:hover {
+  color: var(--ink, #171614);
+}
+
+.site-shared-footer-nav {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 24px;
+}
+
+.site-shared-footer-nav a {
+  color: var(--ink, #171614);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.site-shared-footer-nav a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .site-shared-footer {
+    padding: 32px 16px 40px;
+    margin-top: 40px;
+  }
+  .site-shared-footer-inner {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .site-shared-footer-nav {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
