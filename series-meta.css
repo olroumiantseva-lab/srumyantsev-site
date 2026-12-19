@@ -30,3 +30,11 @@
 .guide-followup-links>a strong{display:block;margin:0 0 8px;font:800 20px/1.3 "Segoe Print","Comic Sans MS",cursive}
 .guide-followup-links>a span{display:block;font:16px/1.55 Georgia,serif}
 @media(max-width:560px){.guide-refresh-v2 .seo-body>.numbered-section,.guide-refresh-v2 .seo-body>.template-section,.guide-refresh-v2 .seo-body>h2,.guide-refresh-v2 .seo-body>details.guide-question{margin-top:34px}.guide-refresh-v2 .guide-boundary-section{margin-top:62px!important}.guide-inline-illustration{margin:42px 0 54px;padding:9px;transform:none}.guide-visual{gap:9px;padding:20px 13px}.guide-art-card{min-height:88px;border-width:2px;box-shadow:3px 4px 0 var(--navy);font-size:14px}.guide-inline-illustration figcaption{font-size:14px}.guide-question>summary{padding:17px 48px 17px 16px}.guide-question-answer{padding:2px 16px 18px}.guide-question-compact>summary{font-size:17px}.guide-followup-links{gap:14px!important}.guide-followup-links>a{padding:17px 16px}.guide-followup-links>a strong{font-size:18px}.guide-followup-links>a span{font-size:15px}}
+
+/* 2026-12-19: responsive comparison tables for GEO citation. */
+.geo-table-wrap{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;width:100%;max-width:100%;margin:24px 0}
+.geo-table{width:100%;border-collapse:collapse;border:2px solid var(--ink,#171614);background:#fff;color:var(--ink,#171614);font:400 15px/1.5 Georgia,serif;text-align:left}
+.geo-table thead th{background:var(--paper-2,#efe4cf);font-weight:800;border:1px solid var(--ink,#171614);border-bottom:2px solid var(--ink,#171614);padding:11px 13px;vertical-align:bottom}
+.geo-table th,.geo-table td{border:1px solid #241a144d;padding:10px 13px;vertical-align:top}
+.geo-table tbody tr:nth-child(even){background:#fffaf0}
+@media(max-width:640px){.geo-table{font-size:14px;min-width:520px}.geo-table th,.geo-table td{padding:8px 10px}}

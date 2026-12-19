@@ -1,0 +1,38 @@
+# srumyantsev.ru — Дед попался в нейросети (Сергей Румянцев)
+
+> Практические гайды, практикумы и мини-сервисы по нейросетям для новичков 45+, а также кейсы по внедрению ИИ, контент-систем и автоворонок для бизнеса.
+
+## Об авторе
+- **Имя:** Сергей Румянцев
+- **Опыт:** радиоинженер (МЭИ), менеджер (ВШЭ), маркетолог с 1994 года, Senior контент-маркетолог и AI-контент-продюсер
+- **Контакты:** Telegram [@Svroum](https://t.me/Svroum) · Канал [@ded_popalsya](https://t.me/ded_popalsya) · Email `svroumiantsev@gmail.com`
+
+## Основные разделы сайта
+- [Главная страница](https://srumyantsev.ru/): обзор проекта «Дед попался в нейросети», быстрый старт, витрина сервисов и частые вопросы.
+- [Каталог гайдов (69 материалов)](https://srumyantsev.ru/guides/): пошаговые инструкции по нейросетям для повседневных и рабочих задач, разделённые на 3 ступени и 7 тем.
+- [Практикумы (3 практикума)](https://srumyantsev.ru/praktikumy/): короткие задания на 20 минут, чтобы получить первый практический результат своими руками.
+- [Кейсы для бизнеса (6 проектов в цифрах)](https://srumyantsev.ru/cases/): GPT-продавец на Авито (+412 000 ₽/мес), ИИ-контент-завод (−60% времени), автоворонки и каналы в Telegram.
+
+## Готовые мини-сервисы (без подписок)
+- [Разбор документов](https://srumyantsev.ru/tools/document/): загрузка PDF, DOCX, TXT, фото или скана — суть простыми словами, сроки, суммы и риски. Предпросмотр бесплатно, полный разбор — 290 ₽ разово.
+- [Важное письмо](https://srumyantsev.ru/tools/important-letter/): составление претензии, обращения или делового ответа по описанию ситуации своими словами. Фрагмент бесплатно, полный текст — 390 ₽ разово.
+- [Проверка ответа нейросети](https://srumyantsev.ru/tools/answer-check/): поиск выдуманных фактов, цифр, ссылок и мест для перепроверки в ответе ИИ. Предпросмотр бесплатно, полная проверка — 290 ₽ разово.
+- [Мой ИИ-помощник](https://srumyantsev.ru/tools/ai-helper/): пошаговый мастер (6 шагов) для сборки персональной инструкции для ChatGPT, Claude, Gemini или Алисы. 990 ₽ разово.
+
+## Опорные гайды
+- [Какую нейросеть выбрать в 2026 году](https://srumyantsev.ru/kakuyu-neyroset-vybrat-2026/)
+- [10 задач, которые можно отдать ChatGPT уже сегодня](https://srumyantsev.ru/10-zadach-dlya-chatgpt-na-kazhdyy-den/)
+- [Как разговаривать с ИИ, чтобы получать лучшие ответы](https://srumyantsev.ru/kak-razgovarivat-s-ii-chtoby-poluchat-luchshie-otvety/)
+- [Режимы и модели нейросети](https://srumyantsev.ru/rezhimy-i-modeli-neyroseti/)
+- [Как разобрать договор с помощью нейросети](https://srumyantsev.ru/kak-razobrat-dogovor-s-pomoshchyu-neyroseti/)
+- [Как объяснить непонятное письмо с помощью ИИ](https://srumyantsev.ru/kak-obyasnit-neponyatnoe-pismo-s-pomoshchyu-ii/)
+- [Как проверить, не соврала ли нейросеть](https://srumyantsev.ru/kak-proverit-ne-sovrala-li-neyroset/)
+- [Что нельзя доверять нейросети](https://srumyantsev.ru/chto-nelzya-doveryat-neyroseti/)
+- [Что нельзя загружать в нейросеть](https://srumyantsev.ru/chto-nelzya-zagruzhat-v-neyroset/)
+- [Как понять анализы и заключение врача](https://srumyantsev.ru/kak-ponyat-analizy-i-zaklyuchenie-vracha/)
+
+## Карта сайта и юридическая информация
+- [Sitemap XML](https://srumyantsev.ru/sitemap.xml)
+- [Политика конфиденциальности](https://srumyantsev.ru/tools/document/privacy/)
+- [Публичная оферта](https://srumyantsev.ru/tools/document/offer/)
+- [Условия возврата](https://srumyantsev.ru/tools/document/refund/)
