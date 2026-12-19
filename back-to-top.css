@@ -85,7 +85,66 @@
 .back-to-top:hover { background: var(--paper-2); transform: translateY(-2px) rotate(.5deg); }
 .back-to-top:focus-visible { outline: 3px solid var(--navy); outline-offset: 4px; }
 
+@media (max-width: 640px) {
+  .practice,
+  .paths,
+  .guides,
+  .author {
+    overflow-x: clip;
+  }
+
+  .practice > div,
+  .practice-board,
+  .path-card,
+  .guide-card {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .practice-board {
+    width: calc(100% - 10px);
+    margin-inline: auto;
+    padding: 26px 22px;
+    box-shadow: 7px 8px 0 var(--navy);
+    transform: rotate(.6deg);
+  }
+
+  .practice-board strong {
+    margin-top: 44px;
+    font-size: clamp(28px, 8.5vw, 37px);
+  }
+
+  .practice-board i {
+    font-size: clamp(26px, 8vw, 43px);
+    overflow-wrap: break-word;
+  }
+
+  .back-to-top {
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border-width: 2px;
+    box-shadow: 2px 2px 0 var(--ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0;
+  }
+
+  .back-to-top .back-to-top-label {
+    display: none;
+  }
+
+  .back-to-top .back-to-top-arrow {
+    font-size: 20px;
+    line-height: 1;
+  }
+}
+
 @media (max-width: 480px) {
-  .back-to-top { right: 14px; bottom: 14px; width: 46px; height: 46px; padding: 0; font-size: 0; }
-  .back-to-top .back-to-top-arrow { font-size: 24px; }
+  .hero h1 {
+    font-size: clamp(32px, 10.5vw, 42px);
+  }
 }

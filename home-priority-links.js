@@ -22,14 +22,15 @@
       <article class="guide-card guide-white"><h3>Понять анализы и заключение врача</h3><p>Расшифровать термины простыми словами и подготовить вопросы врачу.</p><a href="/kak-ponyat-analizy-i-zaklyuchenie-vracha/">Понять заключение →</a></article>
       <article class="guide-card guide-yellow"><h3>Разобраться с тарифами, кредитами и коммуналкой</h3><p>Сравнить цифры и условия, найти различия и проверить расчёты.</p><a href="/kak-razobratsya-s-dengami-tarify-kredity-kommunalka/">Разобраться с деньгами →</a></article>
       <article class="guide-card guide-dark"><h3>Понять, что нельзя доверять нейросети</h3><p>Отделить полезную помощь от ситуаций, где решение должен принимать человек.</p><a href="/chto-nelzya-doveryat-neyroseti/">Где нельзя доверять ИИ →</a></article>
+      <article class="guide-card guide-white"><h3>Какую нейросеть выбрать в 2026 году</h3><p>Алиса AI, GigaChat или DeepSeek: что открывается сегодня и как начать за 10 минут.</p><a href="/kakuyu-neyroset-vybrat-2026/">Выбрать нейросеть →</a></article>
     </div>`;
 
   const style = document.createElement('style');
   style.textContent = `
     .home-priority-guides{padding-top:24px;padding-bottom:72px}
-    .home-priority-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+    .home-priority-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
     .home-priority-grid .guide-card{min-height:100%;display:flex;flex-direction:column}
-    .home-priority-grid .guide-card h3{font-size:22px;line-height:1.15}
+    .home-priority-grid .guide-card h3{font-size:22px;line-height:1.18}
     .home-priority-grid .guide-card p{flex:1}
     @media(max-width:1100px){.home-priority-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:640px){.home-priority-guides{padding-bottom:48px}.home-priority-grid{grid-template-columns:1fr}}
