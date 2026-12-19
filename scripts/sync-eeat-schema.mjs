@@ -11,7 +11,7 @@ for (const arg of args) {
   }
 }
 
-const workDir = 'D:\\ClaudeProject\\srumyantsev-site.worktrees\\stage1-p0-2026-12-19';
+const workDir = path.resolve(import.meta.dirname, '..');
 
 // Find all index.html files under guides/ or root that contain schema.org/Article
 // Let's check how guides are structured or search all index.html files across the repo.

@@ -233,12 +233,18 @@
 
 footer {
   gap: 24px;
-  padding: 36px 0;
+  padding: 36px 0 76px;
 }
 
-footer .brand,
-footer > p {
+footer .brand {
   flex-shrink: 0;
+}
+
+footer p {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  max-width: 100%;
 }
 
 footer > div {
@@ -254,6 +260,19 @@ footer > div a {
 @media (max-width: 1100px) {
   .home-priority-guides .home-priority-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1080px) {
+  footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  footer > div {
+    justify-content: flex-start;
+    width: 100%;
   }
 }
 

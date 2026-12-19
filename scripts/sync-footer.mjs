@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 
-const WORKTREE_DIR = 'D:\\ClaudeProject\\srumyantsev-site.worktrees\\stage1-p0-2026-12-19';
+const WORKTREE_DIR = path.resolve(import.meta.dirname, '..');
 
 // Parse CLI args for --skip
 const args = process.argv.slice(2);
