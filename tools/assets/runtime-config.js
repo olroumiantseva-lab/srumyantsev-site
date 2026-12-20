@@ -1,13 +1,16 @@
 // Safe browser configuration only. Never put a private server key here.
-window.__SUPABASE_CONFIG__ = {
-  url: "https://vhssshjcrirsuiijolwq.supabase.co",
-  publishableKey: "sb_publishable_YJZy8yVjqxm_94zW1uowig_j29qeCMT",
-  analysisFunction: "analyze-document",
-  previewFunction: "document-preview",
-  paymentFunction: "create-payment",
-  paymentProductId: "document_explain_290",
+window.__API_CONFIG__ = {
+  workerUrl: "https://ded-pomogi-api.olroumiantseva.workers.dev",
   sourceSite: "ded",
-  contractScanFunction: "contract-scan",
-  contractPaymentFunction: "create-payment",
-  contractResultFunction: "contract-result",
+};
+
+// Compatibility alias for existing scripts during transition.
+window.__SUPABASE_CONFIG__ = {
+  url: "https://ded-pomogi-api.olroumiantseva.workers.dev",
+  publishableKey: "",
+  analysisFunction: "api/preview",
+  previewFunction: "api/preview",
+  paymentFunction: "api/checkout",
+  paymentProductId: "doc_explain_299",
+  sourceSite: "ded",
 };
