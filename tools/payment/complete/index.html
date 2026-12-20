@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Результат оплаты — Дед, помоги</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/tools/assets/document.css">
+  <style>
+    .result-list { padding-left: 20px; line-height: 1.6; }
+    .result-list li + li { margin-top: 6px; }
+    .access-code-box { font-size: 32px; font-weight: 800; letter-spacing: 0.14em; padding: 14px 20px; background: #fffdf7; border: 2px solid #58432f; border-radius: 14px; display: inline-block; margin: 10px 0; }
+    .upsell-box { border: 2px solid #a66000; background: #fff1c7; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="На главную"><img class="brand-logo" src="/logo.png" alt="Дед попался в нейросети" width="36" height="36"><span>ДЕД ПОПАЛСЯ<br>В НЕЙРОСЕТИ</span></a>
+      <div class="header-actions">
+        <nav class="header-nav" aria-label="Навигация">
+          <a class="header-link" href="/tools/document/">Документы</a>
+          <a class="header-link" href="/tools/important-letter/">Письма</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="narrow" style="padding:36px 0 64px">
+      <section class="panel" id="status-box">
+        <p class="section-kicker">Обработка оплаты</p>
+        <h1 id="status-title">Проверяем платёж…</h1>
+        <p class="muted" id="status-text">Обычно это занимает 2–3 секунды. Не закрывайте страницу.</p>
+        <p class="error hidden" id="status-error" role="alert"></p>
+      </section>
+
+      <section class="result-stack hidden" id="result-box" style="margin-top:24px"></section>
+
+      <section class="panel upsell-box hidden" id="upsell-box" style="margin-top:24px">
+        <p class="section-kicker">Нужно ответить по этому документу?</p>
+        <h2>Подготовим готовое письмо или претензию за 99 ₽</h2>
+        <p>Документ уже разобран — повторно загружать фото не нужно. Опишите в двух словах, что хотите ответить, и получите готовый текст.</p>
+        <form id="upsell-form" novalidate style="display:grid;gap:12px;margin-top:14px">
+          <label class="field-label" for="upsell-context">Что хотите в письме? (необязательно)</label>
+          <input class="input" id="upsell-context" maxlength="400" placeholder="Например: прошу пересчитать сумму и ответить в течение 10 дней">
+          <label class="field-label" for="upsell-email">Электронная почта для чека</label>
+          <input class="input" id="upsell-email" type="email" required maxlength="320" placeholder="name@example.com">
+          <label class="payment-consent"><input type="checkbox" required> <span>Принимаю <a href="/tools/document/offer/">оферту</a>, <a href="/tools/document/privacy/">политику конфиденциальности</a> и <a href="/tools/document/refund/">условия возврата</a>.</span></label>
+          <button class="button button-full" id="upsell-submit" type="submit">Подготовить письмо — 99 ₽</button>
+          <p class="error hidden" id="upsell-error" role="alert"></p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="shell footer-inner"><div><p>© 2026 ИП Румянцев Сергей Сергеевич</p><p class="small">ИНН 402807838797 · ОГРНИП 325400000062800 · НПД, без НДС</p><p class="small"><a href="mailto:svroumiantsev@gmail.com">svroumiantsev@gmail.com</a> · <a href="tel:+79950572545">+7 995 057-25-45</a> · <a href="https://t.me/Svroum">@Svroum</a></p></div><div><a href="/tools/document/offer/">Оферта</a> · <a href="/tools/document/privacy/">Конфиденциальность</a> · <a href="/tools/document/refund/">Возвраты</a><br><a href="/">Вернуться на основной сайт</a></div></div></footer>
+
+  <script src="/tools/assets/runtime-config.js"></script>
+  <script>
+    (async function () {
+      const apiUrl = (window.__API_CONFIG__ && window.__API_CONFIG__.workerUrl) || "";
+      const params = new URLSearchParams(location.search);
+      const orderId = params.get("InvId") || params.get("order_id") || "";
+      const runId = localStorage.getItem(`ded_order_run_${orderId}`) || localStorage.getItem("ded_active_run_id") || "";
+      const clientToken = runId ? (localStorage.getItem(`ded_client_token_${runId}`) || "") : "";
+
+      const statusTitle = document.getElementById("status-title");
+      const statusText = document.getElementById("status-text");
+      const statusError = document.getElementById("status-error");
+      const resultBox = document.getElementById("result-box");
+      const upsellBox = document.getElementById("upsell-box");
+
+      if (!orderId || !apiUrl) {
+        statusTitle.textContent = "Не найден номер заказа";
+        statusText.textContent = "Если вы уже оплатили услугу, напишите на svroumiantsev@gmail.com или в Telegram @Svroum.";
+        return;
+      }
+
+      const card = (title, items) => {
+        if (!items || !items.length) return "";
+        const li = items.map((x) => `<li>${String(x).replace(/</g, "&lt;")}</li>`).join("");
+        return `<section class="result-card"><h2>${title}</h2><ul class="result-list">${li}</ul></section>`;
+      };
+
+      const renderDoc = (r) => {
+        return [
+          `<section class="result-card"><h2>${(r.title || "Разбор документа").replace(/</g, "&lt;")}</h2><p>${(r.summary || "").replace(/</g, "&lt;")}</p></section>`,
+          card("Главное простыми словами", r.plain_points),
+          card("Сроки", r.deadlines),
+          card("Суммы", r.amounts),
+          card("Риски и спорные места", r.risks),
+          card("Что делать дальше", r.next_steps),
+          card("Что нужно перепроверить", r.uncertainties),
+        ].join("");
+      };
+
+      const renderLetter = (l) => {
+        return [
+          `<section class="result-card"><h2>${(l.subject || "Готовое письмо").replace(/</g, "&lt;")}</h2><pre style="white-space:pre-wrap;font:inherit;line-height:1.6;background:#fffdf7;padding:16px;border-radius:12px;border:1px solid #d9cbb8">${(l.body || "").replace(/</g, "&lt;")}</pre></section>`,
+          card("Что приложить", l.attachments),
+          card("Проверить перед отправкой", l.checks_before_send),
+          card("Как отправить и зафиксировать", l.sending_steps),
+        ].join("");
+      };
+
+      for (let attempt = 0; attempt < 5; attempt++) {
+        try {
+          const qs = new URLSearchParams({ order_id: orderId });
+          if (clientToken) qs.set("client_token", clientToken);
+          const res = await fetch(`${apiUrl}/api/result?${qs.toString()}`, { cache: "no-store" });
+          const data = await res.json().catch(() => ({}));
+
+          if (res.ok && data.ready) {
+            statusTitle.textContent = "Оплата прошла, результат готов";
+            statusText.textContent = "Ничего повторно загружать не нужно — всё открыто ниже.";
+            resultBox.classList.remove("hidden");
+
+            if (data.access_code) {
+              localStorage.setItem("ded_access_code", data.access_code);
+              resultBox.innerHTML = `<section class="result-card"><h2>Доступ активирован на 30 дней</h2><p>Ваш код доступа для входа с любого устройства и в Telegram-боте:</p><div class="access-code-box">${data.access_code}</div><p class="small muted">Сохраните этот код. Он даёт доступ к сервису на 30 дней.</p></section>`;
+            } else if (data.kind === "letter" && data.result) {
+              resultBox.innerHTML = renderLetter(data.result);
+            } else if (data.result) {
+              resultBox.innerHTML = renderDoc(data.result);
+              if (data.upsell_paid && data.upsell_letter) {
+                resultBox.innerHTML += renderLetter(data.upsell_letter);
+              } else if (data.upsell_paid && !data.upsell_letter) {
+                const upRes = await fetch(`${apiUrl}/api/upsell-letter`, {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ run_id: data.run_id, client_token: clientToken }),
+                });
+                const upData = await upRes.json().catch(() => ({}));
+                if (upRes.ok && upData.letter) resultBox.innerHTML += renderLetter(upData.letter);
+              } else {
+                upsellBox.classList.remove("hidden");
+                document.getElementById("upsell-form")?.addEventListener("submit", async (e) => {
+                  e.preventDefault();
+                  const err = document.getElementById("upsell-error");
+                  const btn = document.getElementById("upsell-submit");
+                  err.classList.add("hidden");
+                  const email = document.getElementById("upsell-email").value.trim().toLowerCase();
+                  const ctx = document.getElementById("upsell-context").value.trim();
+                  if (ctx) localStorage.setItem(`ded_upsell_ctx_${data.run_id}`, ctx);
+                  btn.disabled = true;
+                  btn.textContent = "Создаём платёж…";
+                  try {
+                    const r = await fetch(`${apiUrl}/api/checkout`, {
+                      method: "POST",
+                      headers: { "Content-Type": "application/json" },
+                      body: JSON.stringify({ email, product_id: "letter_upsell_99", run_id: data.run_id }),
+                    });
+                    const d = await r.json().catch(() => ({}));
+                    if (!r.ok || !d.payment_url) throw new Error(d.message || "Не удалось создать платёж.");
+                    localStorage.setItem(`ded_order_run_${d.order_id}`, data.run_id);
+                    location.assign(d.payment_url);
+                  } catch (ex) {
+                    err.textContent = ex.message || "Ошибка создания платежа.";
+                    err.classList.remove("hidden");
+                    btn.disabled = false;
+                    btn.textContent = "Подготовить письмо — 99 ₽";
+                  }
+                });
+              }
+            }
+            return;
+          }
+        } catch (e) {}
+        await new Promise((r) => setTimeout(r, 1500));
+      }
+
+      statusTitle.textContent = "Платёж ещё подтверждается";
+      statusText.textContent = "Обновите страницу через несколько секунд. Если результат не открылся, напишите на svroumiantsev@gmail.com.";
+    })();
+  </script>
+</body>
+</html>
