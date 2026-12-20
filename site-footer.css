@@ -1,48 +1,46 @@
-/* site-footer.css - Unified shared footer design system */
+/* site-footer.css - Unified Calm Tech shared footer */
 .site-shared-footer {
   display: block;
   min-height: 0;
-  background-color: var(--paper, #f6f1e7);
-  color: var(--ink, #171614);
-  border-top: 3px solid var(--ink, #171614);
-  padding: 40px 24px 72px;
-  font-family: inherit;
+  background-color: var(--surface-alt, #f3f1ec);
+  color: var(--ink, #18181b);
+  border-top: 1px solid var(--border, #e4e4e7);
+  padding: 44px 24px 72px;
+  font-family: var(--font-sans, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif);
   font-size: 15px;
-  line-height: 1.5;
-  margin-top: 60px;
+  line-height: 1.55;
+  margin-top: 64px;
 }
 
 .site-shared-footer-inner {
-  max-width: 1100px;
+  max-width: 1120px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
+  grid-template-columns: 1.3fr 1fr;
   gap: 32px;
   align-items: start;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-  font-weight: 400;
 }
 
 .site-shared-footer-meta {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .site-shared-footer-brand {
   font-weight: 700;
-  font-size: 18px;
-  color: var(--ink, #171614);
+  font-size: 17px;
+  color: var(--ink, #18181b);
   text-decoration: none;
 }
 
 .site-shared-footer-brand:hover {
-  text-decoration: underline;
+  color: var(--accent, #c2590a);
 }
 
 .site-shared-footer-meta p {
   margin: 0;
-  color: var(--muted, #595550);
+  color: var(--muted, #52525b);
   font-size: 14px;
 }
 
@@ -54,7 +52,7 @@
 }
 
 .site-shared-footer-meta a:hover {
-  color: var(--ink, #171614);
+  color: var(--ink, #18181b);
 }
 
 .site-shared-footer-nav {
@@ -64,27 +62,31 @@
 }
 
 .site-shared-footer-nav a {
-  color: var(--ink, #171614);
+  color: var(--ink, #18181b);
   text-decoration: none;
   font-weight: 500;
-  font-size: 14px;
+  font-size: 15px;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
 }
 
 .site-shared-footer-nav a:hover {
+  color: var(--accent, #c2590a);
   text-decoration: underline;
 }
 
 @media (max-width: 640px) {
   .site-shared-footer {
-    padding: 32px 16px 72px;
-    margin-top: 40px;
+    padding: 36px 16px 76px;
+    margin-top: 44px;
   }
   .site-shared-footer-inner {
     grid-template-columns: 1fr;
     gap: 24px;
   }
   .site-shared-footer-nav {
-    grid-template-columns: 1fr;
-    gap: 12px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px 16px;
   }
 }
