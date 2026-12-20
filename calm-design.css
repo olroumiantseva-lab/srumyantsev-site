@@ -662,10 +662,10 @@ p {
     linear-gradient(
       90deg,
       #11241e 0%,
-      #11241e 38%,
-      rgba(17, 36, 30, 0.9) 54%,
-      rgba(17, 36, 30, 0.48) 74%,
-      rgba(17, 36, 30, 0.16) 100%
+      #11241e max(36%, calc(100% - 780px)),
+      rgba(17, 36, 30, 0.86) max(48%, calc(100% - 600px)),
+      rgba(17, 36, 30, 0.4) max(62%, calc(100% - 400px)),
+      rgba(17, 36, 30, 0.14) 100%
     ),
     radial-gradient(circle at 18% 24%, rgba(217, 98, 24, 0.18) 0%, transparent 48%),
     var(--guide-cover, none);
