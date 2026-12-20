@@ -20,9 +20,11 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Разобрать документ","url":"https://srumyantsev.ru/tools/document/","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"ru-RU","description":"Сервис помогает объяснить содержание документа простыми словами, выделить сроки, суммы, требования, важные условия и следующие шаги.","offers":{"@type":"Offer","price":"299","priceCurrency":"RUB","availability":"https://schema.org/InStock","description":"Полный разбор одного документа"},"author":{"@type":"Person","@id":"https://srumyantsev.ru/#author","name":"Сергей Румянцев"},"provider":{"@type":"Person","@id":"https://srumyantsev.ru/#author","name":"Сергей Румянцев","url":"https://srumyantsev.ru/#author"}}</script>
 
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Какие файлы можно загрузить?","acceptedAnswer":{"@type":"Answer","text":"PDF, DOC, DOCX, TXT, JPG, PNG, WEBP, HEIC и HEIF. Можно загрузить до 10 фотографий страниц. Ограничение — до 8 МБ на файл."}},{"@type":"Question","name":"Нужно ли регистрироваться?","acceptedAnswer":{"@type":"Answer","text":"Регистрация не нужна. После оплаты полный разбор открывается сразу на странице результата — повторно загружать файл не требуется."}},{"@type":"Question","name":"Чем бесплатный фрагмент отличается от полного разбора?","acceptedAnswer":{"@type":"Answer","text":"Бесплатно показываются первые 2–3 абзаца. В полном разборе раскрываются требования, сроки, суммы, важные условия, риски, следующие шаги и вопросы специалистам."}},{"@type":"Question","name":"Можно ли загружать договор перед подписанием?","acceptedAnswer":{"@type":"Answer","text":"Да. Сервис может собрать платежи, сроки, обязанности, штрафы и условия расторжения. Значимые выводы нужно сверять с оригиналом документа и при необходимости со специалистом."}},{"@type":"Question","name":"Сколько стоит полный разбор?","acceptedAnswer":{"@type":"Answer","text":"Полный разбор одного документа стоит 299 рублей. После разбора можно добавить проект ответного письма за 99 рублей или оформить месячный абонемент за 999 рублей на 30 дней."}}]}</script>
-  <link rel="stylesheet" href="/tools/assets/document.css?v=2">
+  <link rel="stylesheet" href="/calm-design.css?v=4">
+  <link rel="stylesheet" href="/tools/assets/document.css?v=3">
   <link rel="stylesheet" href="/mobile-nav.css?v=2">
   <link rel="stylesheet" href="/site-footer.css?v=2">
+  <link rel="stylesheet" href="/back-to-top.css?v=2">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Разбор документов онлайн с ИИ: договоры, письма и сканы">
   <meta name="twitter:description" content="Загрузите договор, письмо, фото или скан и получите понятный разбор: что важно, какие есть риски, сроки и следующие действия. Первые 2–3 абзаца бесплатно.">
@@ -43,19 +45,20 @@
       </div>
     </div>
   </header>
-  <main>
-    <section class="hero shell">
-      <p class="eyebrow">Фрагмент бесплатно · полный разбор 299 ₽</p>
-      <h1>Разберите документ онлайн и поймите, что в нём действительно важно</h1>
-      <p class="lead">Загрузите PDF, Word, фото с телефона или вставьте текст. Сервис выделит смысл простыми словами, сроки, суммы, риски и следующие шаги. Первые 2–3 абзаца — бесплатно.</p>
-      <div class="hero-actions">
-        <a class="button" href="#free-preview">Загрузить документ бесплатно →</a>
-        <a class="button button-secondary" href="/tools/subscription/">Абонемент на 30 дней — 999 ₽</a>
+  <main class="has-hero">
+    <section class="subpage-hero">
+      <div class="shell">
+        <p class="eyebrow">Фрагмент бесплатно · полный разбор 299 ₽</p>
+        <h1>Разберите документ онлайн<span class="hero-h1-accent">и&nbsp;поймите, что в&nbsp;нём важно</span></h1>
+        <p class="lead">Загрузите PDF, Word, фото с&nbsp;телефона или&nbsp;вставьте текст. Сервис выделит смысл простыми словами, сроки, суммы, риски и&nbsp;следующие шаги. Первые 2–3&nbsp;абзаца&nbsp;— бесплатно.</p>
+        <div class="hero-actions">
+          <a class="button" href="#free-preview">Загрузить документ бесплатно →</a>
+          <a class="button button-ghost" href="/tools/subscription/">Абонемент на&nbsp;30&nbsp;дней — 999&nbsp;₽</a>
+        </div>
       </div>
     </section>
 
-
-    <section class="section">
+    <section class="band band-cream">
       <div class="shell">
         <p class="section-kicker">Что можно разобрать</p>
         <h2>Договор, письмо, уведомление, квитанцию или скан</h2>
@@ -69,7 +72,7 @@
       </div>
     </section>
 
-    <section class="section" id="free-preview">
+    <section class="band band-sand" id="free-preview">
       <div class="narrow">
         <form id="document-preview-form" class="panel" novalidate>
           <p class="section-kicker">Бесплатный предварительный разбор</p>
@@ -78,7 +81,7 @@
           <div class="file-drop" id="file-drop" tabindex="0" role="group" aria-labelledby="file-drop-title" aria-describedby="file-drop-help">
             <strong id="file-drop-title">Выберите документ или фотографии страниц</strong>
             <span id="file-drop-help">Обычные файлы, фото с телефона и сканы PDF</span>
-            <input id="document-file" type="file" multiple accept=".pdf,.doc,.docx,.txt,.jpg,.jpeg,.png,.webp,.heic,.heif,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,image/jpeg,image/png,image/webp,image/heic,image/heif" style="display:block;width:100%;max-width:430px;margin-top:10px;padding:10px;border:2px solid #58432f;border-radius:12px;background:#fffdf7;color:#241a14;font:inherit;">
+            <input id="document-file" class="file-input" type="file" multiple accept=".pdf,.doc,.docx,.txt,.jpg,.jpeg,.png,.webp,.heic,.heif,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,image/jpeg,image/png,image/webp,image/heic,image/heif">
           </div>
           <p class="file-status" id="file-status" aria-live="polite"></p>
           <p class="error" id="file-error" aria-live="assertive"></p>
@@ -132,7 +135,7 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="band band-cream">
       <div class="shell">
         <p class="section-kicker">Что получите за 299 ₽</p>
         <h2>Не пересказ, а понятный план</h2>
@@ -148,7 +151,7 @@
     </section>
 
 
-    <section class="section">
+    <section class="band band-sand">
       <div class="narrow">
         <p class="section-kicker">Как выглядит результат</p>
         <h2>Пример: вместо восьми абзацев — четыре понятных пункта</h2>
@@ -165,7 +168,7 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="band band-cream">
       <div class="shell">
         <p class="section-kicker">Безопасность и границы</p>
         <h2>Что сервис делает — и чего не делает</h2>
@@ -178,10 +181,11 @@
       </div>
     </section>
 
-    <section class="section" id="faq">
+    <section class="band band-sand faq-section" id="faq">
       <div class="narrow">
         <p class="section-kicker">Частые вопросы</p>
         <h2>Перед загрузкой документа</h2>
+        <div class="faq-list">
         <details>
           <summary>Какие файлы можно загрузить?</summary>
           <p>PDF, DOC, DOCX, TXT, JPG, PNG, WEBP, HEIC и HEIF. Можно загрузить до 10 фотографий страниц. Ограничение — до 8 МБ на файл.</p>
@@ -206,10 +210,11 @@
           <summary>Сколько стоит полный разбор?</summary>
           <p>Полный разбор одного документа стоит 299 ₽. К нему можно сразу добавить готовое письмо за 99 ₽ или выбрать <a href="/tools/subscription/">абонемент на 30 дней за 999 ₽</a>.</p>
         </details>
+        </div>
       </div>
     </section>
 
-    <section class="section">
+    <section class="band band-cream">
       <div class="narrow">
         <div class="panel">
           <p class="section-kicker">Если одного документа мало</p>
@@ -222,9 +227,20 @@
       </div>
     </section>
 
-    <section class="section"><div class="narrow"><div class="disclaimer"><strong>Важно.</strong> Сервис помогает понять содержание документа и подготовить следующие шаги, но не заменяет консультацию юриста, врача, бухгалтера или другого профильного специалиста.</div></div></section>
+    <section class="band band-cream"><div class="narrow"><div class="disclaimer"><strong>Важно.</strong> Сервис помогает понять содержание документа и подготовить следующие шаги, но не заменяет консультацию юриста, врача, бухгалтера или другого профильного специалиста.</div></div></section>
+    <section class="band band-dark">
+      <div class="shell final-cta-inner">
+        <span class="section-kicker">Поддержка и новые разборы</span>
+        <h2>Есть вопросы по&nbsp;работе с&nbsp;ИИ?</h2>
+        <p>Каждый день разбираем живые бытовые задачи в&nbsp;Telegram и&nbsp;MAX&nbsp;— без&nbsp;сложных терминов.</p>
+        <div class="social-buttons">
+          <a class="button" href="https://t.me/ded_popalsya">Перейти в&nbsp;Telegram ↗</a>
+          <a class="button button-ghost" href="https://max.ru/join/D6iTBUffMFp98WsB6lSodWuDk2LDzMGjj2C2SwNKSqg">Перейти в&nbsp;MAX ↗</a>
+        </div>
+      </div>
+    </section>
   </main>
-  <footer class="site-shared-footer">
+  <footer class="site-shared-footer" style="margin-top:0;">
     <div class="site-shared-footer-inner">
       <div class="site-shared-footer-meta">
         <a class="site-shared-footer-brand" href="/">Дед попался в нейросети</a>
@@ -242,6 +258,11 @@
       </nav>
     </div>
   </footer>
+  <button class="back-to-top" type="button" aria-label="Вернуться наверх" title="Наверх" tabindex="-1">
+    <span class="back-to-top-arrow" aria-hidden="true">↑</span>
+    <span class="back-to-top-label"> Наверх</span>
+  </button>
+  <script src="/back-to-top.js?v=20261220" defer></script>
   <script src="/mobile-nav.js?v=2" defer></script>
   <script src="/tools/assets/runtime-config.js"></script>
   <script src="/tools/vendor/mammoth.browser.min.js" defer></script>
