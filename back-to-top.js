@@ -222,10 +222,3 @@ document.addEventListener('DOMContentLoaded', () => {
   addToc();
   addPhoneFaq();
 });
-
-(() => {
-  const script = document.createElement('script');
-  script.src = '/ded-guide-blocks.js?v=2';
-  script.defer = true;
-  document.head.appendChild(script);
-})();
