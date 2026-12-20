@@ -8,9 +8,11 @@
   <meta name="description" content="Доступ к сервису на 30 дней (299 ₽) и месячный абонемент «Дед, помоги» на 30 дней (999 ₽) — разбор документов по фото, важные письма и помощник в одном месте.">
   <link rel="canonical" href="https://srumyantsev.ru/tools/subscription/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/tools/assets/document.css?v=2">
+  <link rel="stylesheet" href="/calm-design.css?v=4">
+  <link rel="stylesheet" href="/tools/assets/document.css?v=3">
   <link rel="stylesheet" href="/mobile-nav.css?v=2">
   <link rel="stylesheet" href="/site-footer.css?v=2">
+  <link rel="stylesheet" href="/back-to-top.css?v=2">
   <style>
     .plans-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 24px; }
     .plan-card { display: flex; flex-direction: column; justify-content: space-between; max-width: none; }
@@ -37,39 +39,44 @@
     </div>
   </header>
 
-  <main>
-    <section class="hero shell">
-      <p class="eyebrow">Доступ на 30 дней без автосписаний</p>
-      <h1>Абонемент «Дед, помоги» для регулярных задач</h1>
-      <p class="lead">Если документы, квитанции, письма и бытовые вопросы появляются чаще одного раза — подключите доступ на 30 дней и пользуйтесь без доплат за каждый файл.</p>
-      <div class="hero-actions">
-        <a class="button" href="#plans">Выбрать тариф →</a>
-        <a class="button button-secondary" href="/tools/login/">Уже есть доступ? Войти</a>
-      </div>
-    </section>
-
-    <section class="section">
+  <main class="has-hero">
+    <section class="subpage-hero">
       <div class="shell">
-        <p class="section-kicker">Как это работает</p>
-        <h2>Три шага после оплаты</h2>
-        <div class="grid steps" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
-          <div class="step">
-            <h3>Оплачиваете удобный вариант</h3>
-            <p>Разовая оплата на 30 дней без привязки карты и скрытых продлений.</p>
-          </div>
-          <div class="step">
-            <h3>Получаете код доступа</h3>
-            <p>Единый код сразу появится на экране и придёт на вашу электронную почту.</p>
-          </div>
-          <div class="step">
-            <h3>Пользуетесь весь месяц</h3>
-            <p>Открываете разборы и письма на сайте или пишете помощнику в Telegram.</p>
-          </div>
+        <p class="eyebrow">Доступ на 30 дней без&nbsp;автосписаний</p>
+        <h1>Абонемент «Дед, помоги»<span class="hero-h1-accent">для&nbsp;регулярных задач</span></h1>
+        <p class="lead">Если документы, квитанции, письма и&nbsp;бытовые вопросы появляются чаще одного раза&nbsp;— подключите доступ на&nbsp;30&nbsp;дней и&nbsp;пользуйтесь без&nbsp;доплат за&nbsp;каждый файл.</p>
+        <div class="hero-actions">
+          <a class="button" href="#plans">Выбрать тариф →</a>
+          <a class="button button-ghost" href="/tools/login/">Уже есть доступ? Войти</a>
         </div>
       </div>
     </section>
 
-    <section class="section" id="plans">
+    <section class="band band-cream">
+      <div class="shell">
+        <p class="section-kicker">Как это работает</p>
+        <h2 class="screen-title">Три шага после оплаты</h2>
+        <div class="steps-timeline">
+          <article class="step-item">
+            <span class="step-num">01</span>
+            <h3>Оплачиваете удобный вариант</h3>
+            <p>Разовая оплата на&nbsp;30&nbsp;дней без&nbsp;привязки карты и&nbsp;скрытых продлений.</p>
+          </article>
+          <article class="step-item">
+            <span class="step-num">02</span>
+            <h3>Получаете код доступа</h3>
+            <p>Единый код сразу появится на&nbsp;экране и&nbsp;придёт на&nbsp;вашу электронную почту.</p>
+          </article>
+          <article class="step-item">
+            <span class="step-num">03</span>
+            <h3>Пользуетесь весь месяц</h3>
+            <p>Открываете разборы и&nbsp;письма на&nbsp;сайте или&nbsp;пишете помощнику в&nbsp;Telegram.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-sand" id="plans">
       <div class="shell">
         <p class="section-kicker">Тарифы</p>
         <h2>Выберите подходящий формат на 30 дней</h2>
@@ -121,23 +128,37 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="band band-cream faq-section">
       <div class="narrow">
         <p class="section-kicker">Частые вопросы</p>
         <h2>Перед подключением</h2>
-        <details>
-          <summary>Деньги будут списываться каждый месяц автоматически?</summary>
-          <p>Нет. Оплата разовая ровно на 30 дней. Если через месяц доступ снова понадобится, вы оплатите его сами.</p>
-        </details>
-        <details>
-          <summary>Как зайти в сервис после оплаты?</summary>
-          <p>Сразу после оплаты доступ откроется автоматически, а ссылка и код придут на указанную почту. Также всегда можно войти на странице <a href="/tools/login/">входа по email</a>.</p>
-        </details>
+        <div class="faq-list">
+          <details>
+            <summary>Деньги будут списываться каждый месяц автоматически?</summary>
+            <p>Нет. Оплата разовая ровно на&nbsp;30&nbsp;дней. Если через месяц доступ снова понадобится, вы&nbsp;оплатите его сами.</p>
+          </details>
+          <details>
+            <summary>Как зайти в&nbsp;сервис после оплаты?</summary>
+            <p>Сразу после оплаты доступ откроется автоматически, а&nbsp;ссылка и&nbsp;код придут на&nbsp;указанную почту. Также всегда можно войти на&nbsp;странице <a href="/tools/login/">входа по&nbsp;email</a>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-dark">
+      <div class="shell final-cta-inner">
+        <span class="section-kicker">Новые решения каждый день</span>
+        <h2>Без&nbsp;новостей про&nbsp;роботов.<span class="break-line">С&nbsp;решениями для&nbsp;жизни и&nbsp;быта.</span></h2>
+        <p>Как экономить время с&nbsp;ИИ в&nbsp;быту и&nbsp;делах&nbsp;— каждый день в&nbsp;Telegram и&nbsp;MAX.</p>
+        <div class="social-buttons">
+          <a class="button" href="https://t.me/ded_popalsya">Перейти в&nbsp;Telegram ↗</a>
+          <a class="button button-ghost" href="https://max.ru/join/D6iTBUffMFp98WsB6lSodWuDk2LDzMGjj2C2SwNKSqg">Перейти в&nbsp;MAX ↗</a>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-shared-footer">
+  <footer class="site-shared-footer" style="margin-top:0;">
     <div class="site-shared-footer-inner">
       <div class="site-shared-footer-meta">
         <a class="site-shared-footer-brand" href="/">Дед попался в нейросети</a>
@@ -158,6 +179,11 @@
 
   <script src="/tools/assets/runtime-config.js"></script>
   <script src="/tools/assets/payment.js" defer></script>
+  <button class="back-to-top" type="button" aria-label="Вернуться наверх" title="Наверх" tabindex="-1">
+    <span class="back-to-top-arrow" aria-hidden="true">↑</span>
+    <span class="back-to-top-label"> Наверх</span>
+  </button>
+  <script src="/back-to-top.js?v=20261220" defer></script>
   <script src="/mobile-nav.js?v=2" defer></script>
 </body>
 </html>
