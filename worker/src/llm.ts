@@ -119,12 +119,17 @@ export async function runDocumentAnalysis(
     apiKey,
     model,
     instructions,
-    buildUserContent(input, "Разбери этот документ / фотографии документа."),
+    buildUserContent(input, "Разбери этот документ / фотографии документа. Верни ответ в формате json."),
   );
+
+  const summaryText = Array.isArray(full.summary)
+    ? full.summary.join(" ")
+    : String(full.summary || "Документ обработан.");
+  full.summary = summaryText;
 
   const preview: DocumentPreview = {
     title: full.title || "Разбор документа",
-    summary: full.summary || "Документ обработан.",
+    summary: summaryText,
     risks_count: Array.isArray(full.risks) ? full.risks.length : 0,
     actions_count: Array.isArray(full.next_steps) ? full.next_steps.length : 0,
   };
@@ -149,7 +154,7 @@ export async function runLetterDraft(
     apiKey,
     model,
     instructions,
-    buildUserContent(input, "Подготовь проект письма по этим материалам и описанию."),
+    buildUserContent(input, "Подготовь проект письма по этим материалам и описанию. Верни ответ в формате json."),
   );
 
   const body = raw.body || "";
