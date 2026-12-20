@@ -41,7 +41,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   -webkit-backdrop-filter: blur(14px);
 }
 .header-inner { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 16px; position: relative; }
-.brand { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 12px; font-weight: 700; font-size: 15px; color: var(--ink); text-decoration: none; line-height: 1.2; }
+.brand { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 12px; font-weight: 800; font-size: 13px; color: var(--ink); text-decoration: none; line-height: 1.08; letter-spacing: 0.04em; text-transform: uppercase; }
 .brand-logo { display: block; flex: 0 0 auto; width: 42px; height: 42px; object-fit: contain; border-radius: 10px; }
 .prototype-label { color: var(--muted); font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
 .header-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px 18px; min-width: 0; }

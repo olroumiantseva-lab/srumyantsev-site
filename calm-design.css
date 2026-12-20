@@ -143,9 +143,11 @@ p {
   gap: 12px;
   color: var(--ink);
   text-decoration: none;
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 1.2;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   flex-shrink: 0;
 }
 
@@ -273,7 +275,11 @@ p {
 .subpage-hero {
   position: relative;
   overflow: hidden;
-  padding: 56px 0 52px;
+  min-height: calc(100vh - 74px);
+  min-height: calc(100dvh - 74px);
+  display: flex;
+  align-items: center;
+  padding: 56px 0;
   background-color: #11241e;
   background-image:
     radial-gradient(circle at 18% 24%, rgba(217, 98, 24, 0.18) 0%, transparent 48%),
@@ -655,17 +661,21 @@ p {
 .guide-hero {
   position: relative;
   overflow: hidden;
-  padding: 44px 0 48px;
+  min-height: calc(100vh - 74px);
+  min-height: calc(100dvh - 74px);
+  display: flex;
+  align-items: center;
+  padding: 56px 0;
   margin-bottom: 32px;
   background-color: #11241e;
   background-image:
     linear-gradient(
       90deg,
       #11241e 0%,
-      #11241e max(36%, calc(100% - 780px)),
-      rgba(17, 36, 30, 0.86) max(48%, calc(100% - 600px)),
-      rgba(17, 36, 30, 0.4) max(62%, calc(100% - 400px)),
-      rgba(17, 36, 30, 0.14) 100%
+      #11241e max(26%, calc(100% - 1350px)),
+      rgba(17, 36, 30, 0.88) max(40%, calc(100% - 1100px)),
+      rgba(17, 36, 30, 0.42) max(54%, calc(100% - 820px)),
+      rgba(17, 36, 30, 0) max(68%, calc(100% - 560px))
     ),
     radial-gradient(circle at 18% 24%, rgba(217, 98, 24, 0.18) 0%, transparent 48%),
     var(--guide-cover, none);
@@ -1052,7 +1062,15 @@ pre {
 }
 
 @media (max-width: 900px) {
+  .subpage-hero {
+    min-height: auto;
+    display: block;
+    padding: 40px 0 38px;
+  }
+
   .guide-hero {
+    min-height: auto;
+    display: block;
     padding: 0 0 36px;
     background-image: none;
     background-color: #11241e;
