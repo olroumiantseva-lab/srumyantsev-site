@@ -3,7 +3,7 @@ main = "src/index.ts"
 compatibility_date = "2026-12-01"
 
 [vars]
-APP_ENV = "test"
+APP_ENV = "production"
 OPENAI_MODEL = "gpt-4.1-mini"
 ALLOWED_ORIGINS = "https://srumyantsev.ru,http://localhost:8787,http://127.0.0.1:8787,http://localhost:4173"
 
