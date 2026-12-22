@@ -9,6 +9,7 @@ import {
   normalizeOutSum,
   paymentSignature,
   resultSignature,
+  successSignature,
 } from "../src/robokassa.ts";
 
 const PRODUCTS = {
@@ -106,7 +107,12 @@ function createMockDb() {
             const ord = orders.get(Number(bound[0]));
             if (!ord) return null;
             const prod = PRODUCTS[ord.product_id];
-            return { ...ord, entitlement_type: prod.entitlement_type, duration_days: prod.duration_days };
+            return {
+              ...ord,
+              is_test: ord.is_test ?? 1,
+              entitlement_type: prod.entitlement_type,
+              duration_days: prod.duration_days,
+            };
           }
           if (sql.includes("FROM runs WHERE id = ?")) {
             return runs.get(bound[0]) || null;
@@ -342,4 +348,69 @@ test("End-to-end checkout -> Robokassa webhook -> instant result without email l
   const subData = await subRes.json();
   assert.equal(subData.ready, true);
   assert.match(subData.access_code, /^\d{6}$/);
+
+  // 8. Unlock another preview run using 999 subscription access_code
+  runsSetForUnlock: {
+    db.runs.set("run-doc-2", {
+      id: "run-doc-2",
+      kind: "document",
+      client_token: "token-doc-2",
+      source_text: "Квитанция ЖКХ",
+      full_json: JSON.stringify({ title: "Разбор квитанции", summary: "Итог", plain_points: ["Пункт 1"] }),
+      upsell_letter_json: null,
+      status: "preview",
+      upsell_paid: 0,
+    });
+    const unlockRes = await worker.fetch(
+      new Request("https://api.test/api/unlock-with-code", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          access_code: subData.access_code,
+          run_id: "run-doc-2",
+          client_token: "token-doc-2",
+        }),
+      }),
+      env,
+    );
+    assert.equal(unlockRes.status, 200);
+    const unlockData = await unlockRes.json();
+    assert.equal(unlockData.ready, true);
+    assert.equal(unlockData.upsell_paid, true);
+    assert.equal(unlockData.result.title, "Разбор квитанции");
+  }
+});
+
+test("SuccessURL fallback verifies Password #1 signature if ResultURL has not arrived", async () => {
+  const db = createMockDb();
+  const env = {
+    DB: db,
+    APP_ENV: "test",
+    ALLOWED_ORIGINS: "https://srumyantsev.ru",
+    ROBOKASSA_MERCHANT_LOGIN: "ded_test",
+    ROBOKASSA_TEST_PASSWORD_1: "test_pass_1",
+    ROBOKASSA_TEST_PASSWORD_2: "test_pass_2",
+  };
+
+  const checkoutRes = await worker.fetch(
+    new Request("https://api.test/api/checkout", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: "user@example.ru", product_id: "doc_explain_299", run_id: "run-doc-1" }),
+    }),
+    env,
+  );
+  const checkout = await checkoutRes.json();
+  const sig1 = await successSignature("299.00", checkout.order_id, "test_pass_1", { Shp_run: "run-doc-1" });
+
+  const resultRes = await worker.fetch(
+    new Request(
+      `https://api.test/api/result?order_id=${checkout.order_id}&client_token=token-doc-1&OutSum=299.00&SignatureValue=${sig1}&Shp_run=run-doc-1`,
+    ),
+    env,
+  );
+  assert.equal(resultRes.status, 200);
+  const data = await resultRes.json();
+  assert.equal(data.ready, true);
+  assert.equal(data.status, "succeeded");
 });

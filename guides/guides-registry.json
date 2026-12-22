@@ -946,5 +946,162 @@
       "/kak-razobrat-dogovor-s-pomoshchyu-neyroseti/",
       "/kak-proverit-sovet-neyroseti-pered-vazhnym-resheniem/"
     ]
+  },
+  {
+    "originalOrder": 61,
+    "duration": "10 минут",
+    "title": "Как расшифровать заключение врача по фото простыми словами",
+    "description": "Как сфотографировать заключение, убрать личные данные, распознать текст и подготовить вопросы врачу.",
+    "url": "/kak-rasshifrovat-zaklyuchenie-vracha-po-foto/",
+    "cta": "Расшифровать заключение",
+    "LEVEL": 0,
+    "TYPE": "practical",
+    "CATEGORY": "Для жизни",
+    "META_LABEL": "Ступень 0 · Для жизни",
+    "RELATED_GUIDES": [
+      "/kak-ponyat-analizy-i-zaklyuchenie-vracha/",
+      "/kak-rasshifrovat-analizy-po-foto-s-pomoshchyu-ii/",
+      "/kak-rasshifrovat-retsept-ili-naznachenie-vracha-po-foto/",
+      "/chto-nelzya-zagruzhat-v-neyroset/"
+    ]
+  },
+  {
+    "originalOrder": 62,
+    "duration": "9 минут",
+    "title": "Как расшифровать рецепт или назначение врача по фото",
+    "description": "Как прочитать название препарата, дозировку и схему без угадывания и самостоятельной замены лечения.",
+    "url": "/kak-rasshifrovat-retsept-ili-naznachenie-vracha-po-foto/",
+    "cta": "Разобрать назначение",
+    "LEVEL": 0,
+    "TYPE": "practical",
+    "CATEGORY": "Для жизни",
+    "META_LABEL": "Ступень 0 · Для жизни",
+    "RELATED_GUIDES": [
+      "/kak-rasshifrovat-instruktsiyu-k-lekarstvu-s-pomoshchyu-ii/",
+      "/kak-ponyat-analizy-i-zaklyuchenie-vracha/",
+      "/kak-rasshifrovat-zaklyuchenie-vracha-po-foto/",
+      "/chto-nelzya-zagruzhat-v-neyroset/"
+    ]
+  },
+  {
+    "originalOrder": 63,
+    "duration": "10 минут",
+    "title": "Как расшифровать анализы по фото с помощью ИИ",
+    "description": "Как превратить фото бланка в проверенную таблицу показателей и подготовить вопросы врачу без самодиагностики.",
+    "url": "/kak-rasshifrovat-analizy-po-foto-s-pomoshchyu-ii/",
+    "cta": "Разобрать анализы",
+    "LEVEL": 0,
+    "TYPE": "practical",
+    "CATEGORY": "Для жизни",
+    "META_LABEL": "Ступень 0 · Для жизни",
+    "RELATED_GUIDES": [
+      "/kak-ponyat-analizy-i-zaklyuchenie-vracha/",
+      "/kak-rasshifrovat-zaklyuchenie-vracha-po-foto/",
+      "/kak-rasshifrovat-instruktsiyu-k-lekarstvu-s-pomoshchyu-ii/",
+      "/chto-nelzya-zagruzhat-v-neyroset/"
+    ]
+  },
+  {
+    "originalOrder": 64,
+    "duration": "11 минут",
+    "title": "Как расшифровать инструкцию к лекарству с помощью нейросети",
+    "description": "Как разобрать показания, противопоказания, побочные эффекты и взаимодействия по официальной инструкции.",
+    "url": "/kak-rasshifrovat-instruktsiyu-k-lekarstvu-s-pomoshchyu-ii/",
+    "cta": "Разобрать инструкцию",
+    "LEVEL": 0,
+    "TYPE": "practical",
+    "CATEGORY": "Для жизни",
+    "META_LABEL": "Ступень 0 · Для жизни",
+    "RELATED_GUIDES": [
+      "/kak-rasshifrovat-retsept-ili-naznachenie-vracha-po-foto/",
+      "/kak-ponyat-analizy-i-zaklyuchenie-vracha/",
+      "/kak-rasshifrovat-analizy-po-foto-s-pomoshchyu-ii/",
+      "/chto-nelzya-doveryat-neyroseti/"
+    ]
+  },
+  {
+    "originalOrder": 65,
+    "duration": "9 минут",
+    "title": "Как проверить, не подделано ли голосовое сообщение",
+    "description": "Что делать с подозрительным голосовым: отдельный звонок, личный вопрос и проверка личности через другой канал.",
+    "url": "/kak-proverit-ne-poddelano-li-golosovoe-soobshchenie/",
+    "cta": "Проверить голосовое",
+    "LEVEL": 0,
+    "TYPE": "practical",
+    "CATEGORY": "Проверка и безопасность",
+    "META_LABEL": "Ступень 0 · Проверка и безопасность",
+    "RELATED_GUIDES": [
+      "/moshenniki-dipfeyki-golos-rodstvennika/",
+      "/chto-nelzya-doveryat-neyroseti/",
+      "/kak-proverit-ne-sovrala-li-neyroset/"
+    ]
+  },
+  {
+    "originalOrder": 66,
+    "duration": "10 минут",
+    "title": "Как перенести историю ChatGPT из одного чата в другой",
+    "description": "Переносим в новый чат факты, решения и следующий шаг без копирования всей переписки.",
+    "url": "/kak-perenesti-istoriyu-chatgpt-iz-odnogo-chata-v-drugoy/",
+    "cta": "Перенести контекст",
+    "LEVEL": 1,
+    "TYPE": "practical",
+    "CATEGORY": "Система работы",
+    "META_LABEL": "Ступень 1 · Система работы",
+    "RELATED_GUIDES": [
+      "/kak-ne-poteryat-perepiski-s-ii/",
+      "/gde-arhiv-v-chatgpt-kak-nayti-arhivirovannye-chaty/",
+      "/svoya-biblioteka-promptov/"
+    ]
+  },
+  {
+    "originalOrder": 67,
+    "duration": "8 минут",
+    "title": "Где архив в ChatGPT и как найти архивированные чаты",
+    "description": "Где открыть архив, как вернуть чат в историю и чем архив отличается от удаления и экспорта.",
+    "url": "/gde-arhiv-v-chatgpt-kak-nayti-arhivirovannye-chaty/",
+    "cta": "Открыть архив ChatGPT",
+    "LEVEL": 1,
+    "TYPE": "practical",
+    "CATEGORY": "Система работы",
+    "META_LABEL": "Ступень 1 · Система работы",
+    "RELATED_GUIDES": [
+      "/kak-ne-poteryat-perepiski-s-ii/",
+      "/kak-perenesti-istoriyu-chatgpt-iz-odnogo-chata-v-drugoy/",
+      "/svoya-biblioteka-promptov/"
+    ]
+  },
+  {
+    "originalOrder": 68,
+    "duration": "9 минут",
+    "title": "Как расшифровать код ошибки техники по фото",
+    "description": "Фото дисплея, точная модель, проверка кода по инструкции и только безопасные действия пользователя.",
+    "url": "/kak-rasshifrovat-kod-oshibki-tehniki-po-foto/",
+    "cta": "Расшифровать код",
+    "LEVEL": 1,
+    "TYPE": "practical",
+    "CATEGORY": "Для жизни",
+    "META_LABEL": "Ступень 1 · Для жизни",
+    "RELATED_GUIDES": [
+      "/kak-nayti-prichinu-neispravnosti-po-fotografii-s-pomoshchyu-ii/",
+      "/kak-razobratsya-v-instruktsii-k-tehnike-s-pomoshchyu-ii/",
+      "/kak-opredelit-neispravnost-elektricheskih-komponentov-po-foto-s-ii/"
+    ]
+  },
+  {
+    "originalOrder": 69,
+    "duration": "10 минут",
+    "title": "Как определить неисправность электрического компонента по фото",
+    "description": "Видимые повреждения, маркировка и граница между визуальной проверкой и электрической диагностикой.",
+    "url": "/kak-opredelit-neispravnost-elektricheskih-komponentov-po-foto-s-ii/",
+    "cta": "Проверить по фото",
+    "LEVEL": 1,
+    "TYPE": "practical",
+    "CATEGORY": "Проверка и безопасность",
+    "META_LABEL": "Ступень 1 · Проверка и безопасность",
+    "RELATED_GUIDES": [
+      "/kak-nayti-prichinu-neispravnosti-po-fotografii-s-pomoshchyu-ii/",
+      "/kak-rasshifrovat-kod-oshibki-tehniki-po-foto/",
+      "/kak-razobratsya-v-instruktsii-k-tehnike-s-pomoshchyu-ii/"
+    ]
   }
 ]

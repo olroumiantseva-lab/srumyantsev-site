@@ -55,6 +55,7 @@
   };
 
   paste?.addEventListener('input', () => {
+    window.__DED_DOCUMENT_IMAGES__ = [];
     if (source) source.value = paste.value;
     document.getElementById('file-summary')?.classList.add('hidden');
     for (const id of ['file-error', 'file-status']) {
@@ -64,21 +65,43 @@
     setError('');
   });
 
-  const readImageAsDataUrl = (file) =>
+  const compressImage = (file) =>
     new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => resolve(String(reader.result || ''));
-      reader.onerror = () => reject(new Error('Не удалось прочитать фото.'));
-      reader.readAsDataURL(file);
+      const url = URL.createObjectURL(file);
+      const image = new Image();
+      image.onload = () => {
+        try {
+          const max = 1600;
+          const scale = Math.min(1, max / Math.max(image.naturalWidth || 1, image.naturalHeight || 1));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+          canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+          const ctx = canvas.getContext('2d', { alpha: false });
+          ctx.fillStyle = '#fff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL('image/jpeg', 0.82));
+        } finally {
+          URL.revokeObjectURL(url);
+        }
+      };
+      image.onerror = () => {
+        URL.revokeObjectURL(url);
+        reject(new Error('Не удалось прочитать фото.'));
+      };
+      image.src = url;
     });
 
   const collectImages = async () => {
+    if (Array.isArray(window.__DED_DOCUMENT_IMAGES__) && window.__DED_DOCUMENT_IMAGES__.length > 0) {
+      return window.__DED_DOCUMENT_IMAGES__.slice(0, 10);
+    }
     const files = Array.from(fileInput?.files || []);
     const imageFiles = files.filter((f) => /^image\/(jpeg|png|webp)$/i.test(f.type)).slice(0, 10);
     const urls = [];
     for (const f of imageFiles) {
       try {
-        urls.push(await readImageAsDataUrl(f));
+        urls.push(await compressImage(f));
       } catch {}
     }
     return urls;
@@ -163,5 +186,48 @@
 
   paid?.querySelector('[data-payment-submit]')?.addEventListener('click', () => {
     track('document_preview_pay_click');
+  });
+
+  const codeForm = document.getElementById('document-code-form');
+  const codeInput = document.getElementById('document-access-code');
+  const codeErr = document.getElementById('document-code-error');
+  const codeBox = document.getElementById('document-code-box');
+  if (codeInput) {
+    const saved = localStorage.getItem('ded_access_code') || '';
+    if (/^\d{6}$/.test(saved)) {
+      codeInput.value = saved;
+      if (codeBox) codeBox.open = true;
+    }
+  }
+  codeForm?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (codeErr) { codeErr.textContent = ''; codeErr.classList.add('hidden'); }
+    const code = String(codeInput?.value || '').trim();
+    const runId = localStorage.getItem('ded_active_run_id') || '';
+    const clientToken = runId ? (localStorage.getItem(`ded_client_token_${runId}`) || '') : '';
+    const apiUrl = (window.__API_CONFIG__ && window.__API_CONFIG__.workerUrl) || '';
+    if (!/^\d{6}$/.test(code)) {
+      if (codeErr) { codeErr.textContent = 'Введите 6-значный код абонемента.'; codeErr.classList.remove('hidden'); }
+      return;
+    }
+    const btn = codeForm.querySelector('button[type="submit"]');
+    if (btn) { btn.disabled = true; btn.textContent = 'Открываем…'; }
+    try {
+      const res = await fetch(`${apiUrl}/api/unlock-with-code`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ access_code: code, run_id: runId, client_token: clientToken }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ready) throw new Error(data.message || 'Не удалось открыть по коду.');
+      localStorage.setItem('ded_access_code', code);
+      location.assign(`/tools/payment/complete/?run_id=${encodeURIComponent(runId)}`);
+    } catch (err) {
+      if (codeErr) {
+        codeErr.textContent = err instanceof Error ? err.message : 'Ошибка проверки кода.';
+        codeErr.classList.remove('hidden');
+      }
+      if (btn) { btn.disabled = false; btn.textContent = 'Открыть по коду абонемента'; }
+    }
   });
 })();

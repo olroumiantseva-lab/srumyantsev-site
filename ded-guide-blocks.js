@@ -18,9 +18,6 @@
   add('/home-priority-links.js?v=3');
   add('/priority-interlinks.js?v=2');
   add('/metrika-goals.js?v=1');
-  add('/document-cluster-cta.js?v=6');
-  add('/answer-check-cluster-cta.js?v=1');
-  add('/answer-check-practical-cta.js?v=1');
-  add('/ai-helper-cluster-cta.js?v=3');
-  add('/important-letter-cluster-cta.js?v=1');
+  add('/document-cluster-cta.js?v=7');
+  add('/important-letter-cluster-cta.js?v=2');
 })();

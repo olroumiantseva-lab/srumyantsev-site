@@ -123,50 +123,21 @@ const levelSection = (level) => {
 
 function buildCatalog() {
   const catalogPath = path.join(root, "guides", "index.html");
-  const current = fs.readFileSync(catalogPath, "utf8");
-  let head = current.match(/^[\s\S]*?<body>/)?.[0];
-  const siteHeader = current.match(/<header class="site-header shell">[\s\S]*?<\/header>/)?.[0];
-  let suffix = current.match(/<\/main>[\s\S]*$/)?.[0];
-  if (!head || !siteHeader || !suffix) throw new Error("Cannot identify catalog shell");
-  if (!head.includes('/guides/guides.css')) head = head.replace("</head>", '<link rel="stylesheet" href="/guides/guides.css"></head>');
-  if (!suffix.includes('/guides/guides-filter.js')) suffix = suffix.replace("</body>", '<script src="/guides/guides-filter.js" defer></script></body>');
-
-  const intro = registry.find((guide) => guide.url === "/kakuyu-neyroset-vybrat-2026/");
-  const body = `<main>${siteHeader}
-<section class="catalog-hero shell">
-  <p class="section-kicker">Без кода и зауми</p>
-  <h1>Гайды по нейросетям для начинающих после 45</h1>
-  <p>Не нужно изучать всё подряд. Выберите, где вы сейчас — или сразу найдите нужную задачу.</p>
-  <div class="catalog-hero-actions"><a class="button" href="#levels">Пройти по ступеням</a><a class="button button-light" href="#tasks">Найти гайд по задаче</a></div>
-</section>
-<section class="level-picker shell" id="levels" aria-labelledby="level-picker-title">
-  <p class="section-kicker">Маршрут</p><h2 id="level-picker-title">Выберите ступень</h2>
-  <div class="level-picker-grid">
-    <article><span>0</span><h3>Ступень 0 — Начать</h3><p>Для тех, кто только осваивается с нейросетями.</p><a href="#level-0">Начать со ступени 0 →</a></article>
-    <article><span>1</span><h3>Ступень 1 — Расширить возможности</h3><p>Для тех, кто уже умеет задавать простые вопросы и хочет решать более сложные задачи.</p><a href="#level-1">Перейти к ступени 1 →</a></article>
-    <article><span>2</span><h3>Ступень 2 — Собрать систему</h3><p>Для тех, кто регулярно использует ИИ и хочет организовать работу с ним.</p><a href="#level-2">Перейти к ступени 2 →</a></article>
-  </div>
-</section>
-<aside class="start-here shell" aria-labelledby="start-here-title">
-  <div><p class="section-kicker">Быстрый старт</p><h2 id="start-here-title">Не знаете, с чего начать?</h2></div>
-  <ol><li>Какую нейросеть выбрать</li><li>10 задач для ChatGPT</li><li>Как разговаривать с ИИ</li></ol>
-  <a class="button" href="${intro.url}">Начать с первого гайда</a>
-</aside>
-<section class="task-picker shell" id="tasks" aria-labelledby="task-picker-title">
-  <p class="section-kicker">По задаче</p><h2 id="task-picker-title">Или выберите, что хотите сделать</h2>
-  <div class="guide-filters" role="group" aria-label="Фильтр гайдов по категории">
-    <button type="button" data-filter="all" aria-pressed="true">Все</button>
-    ${categories.map((category) => `<button type="button" data-filter="${escapeHtml(category)}" aria-pressed="false">${category}</button>`).join("\n    ")}
-  </div>
-  <p class="filter-status" aria-live="polite">Показаны все ${registry.length} ${guideCountLabel(registry.length)}</p>
-</section>
-<div class="guide-catalog" data-guide-catalog>${[0, 1, 2].map(levelSection).join("\n")}</div>
-<section class="practicum-catalog shell" aria-labelledby="practicum-catalog-title">
-  <header><p class="section-kicker">Сделать самому</p><h2 id="practicum-catalog-title">Практикумы</h2><p>Короткие занятия с конкретным результатом. Выберите задачу и пройдите её по шагам.</p></header>
-  <div class="practicum-grid">${practicums.map((item) => `<article><h3><a href="${item.url}">${item.title}</a></h3><p>${item.description}</p><a class="text-link" href="${item.url}">Открыть практикум →</a></article>`).join("\n")}</div>
-</section>
-${suffix}`;
-  fs.writeFileSync(catalogPath, (head + body).replace(/[ \t]+$/gm, ""));
+  let current = fs.readFileSync(catalogPath, "utf8");
+  const catalogBlock = `<div class="guide-catalog" data-guide-catalog>${[0, 1, 2].map(levelSection).join("\n")}</div>`;
+  if (/<div class="guide-catalog" data-guide-catalog>[\s\S]*?<\/div>\s*(?=<section class="band|<section class="practicum-catalog)/.test(current)) {
+    current = current.replace(
+      /<div class="guide-catalog" data-guide-catalog>[\s\S]*?<\/div>\s*(?=<section class="band|<section class="practicum-catalog)/,
+      `${catalogBlock}\n`,
+    );
+    current = current.replace(
+      /<p class="filter-status"[^>]*>[^<]*<\/p>/,
+      `<p class="filter-status" aria-live="polite">Показаны все ${registry.length} ${guideCountLabel(registry.length)}</p>`,
+    );
+    fs.writeFileSync(catalogPath, current.replace(/[ \t]+$/gm, ""));
+    return;
+  }
+  throw new Error("Cannot locate guide-catalog container in guides/index.html");
 }
 
 function metaLabel(guide) {
@@ -232,6 +203,10 @@ function updateGuidePages() {
       html = html.replace('<aside class="seo-cta">', `${indexationLinkBlock(guide)}${followup(guide)}<aside class="seo-cta">`);
     } else if (html.includes('<footer class="article-footer">')) {
       html = html.replace('<footer class="article-footer">', `${indexationLinkBlock(guide)}${followup(guide)}<footer class="article-footer">`);
+    } else if (html.includes('</div></article>')) {
+      html = html.replace('</div></article>', `${indexationLinkBlock(guide)}${followup(guide)}</div></article>`);
+    } else if (html.includes('</article>')) {
+      html = html.replace('</article>', `${indexationLinkBlock(guide)}${followup(guide)}</article>`);
     } else {
       throw new Error(`Follow-up insertion point not found in ${guide.url}`);
     }
