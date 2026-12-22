@@ -31,7 +31,7 @@
       <div class="login-card">
         <p class="section-kicker">Абонемент и доступ на 30 дней</p>
         <h1>Войдите по коду доступа</h1>
-        <p>Введите 6-значный код, который появился после оплаты абонемента за 999 ₽ или 299 ₽.</p>
+        <p>Введите 6-значный код, который появился после оплаты абонемента за 999 ₽ или 399 ₽.</p>
         <form id="code-login-form" novalidate>
           <label class="field-label" for="access-code">Код доступа (6 цифр)</label>
           <input class="input" id="access-code" name="access_code" inputmode="numeric" maxlength="6" pattern="\d{6}" required placeholder="123456">
@@ -43,9 +43,16 @@
         <div class="success hidden" id="login-success" tabindex="-1">
           <h2 style="font-size:26px">Доступ активен</h2>
           <p id="login-status-text"></p>
-          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px">
+          <div id="login-web-actions" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px">
             <a class="button" href="/tools/document/">Разобрать документ</a>
-            <a class="button button-ghost" href="/tools/important-letter/">Написать письмо</a>
+            <a class="button button-secondary" href="/tools/important-letter/">Написать письмо</a>
+          </div>
+          <div id="login-tg-actions" class="hidden" style="margin-top:12px">
+            <p class="small muted" style="margin:0 0 10px">Этот код открывает помощника в Telegram. Для сервисов на сайте нужен разовый платёж или абонемент за 999 ₽.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px">
+              <a class="button" id="login-tg-btn" href="https://t.me/ded_popalsya" rel="noopener">Открыть помощника в Telegram</a>
+              <a class="button button-secondary" href="/tools/subscription/">Перейти на абонемент 999 ₽</a>
+            </div>
           </div>
           <p style="margin-top:14px"><button class="text-link" id="login-logout" type="button" style="background:none;border:0;padding:0;cursor:pointer">Выйти и ввести другой код</button></p>
         </div>

@@ -4,14 +4,14 @@
     '/kak-podgotovitsya-k-obrashcheniyu-v-bank-ili-vedomstvo-s-pomoshchyu-ii/': {
       source: 'guide-bank-agency-letter',
       title: 'Факты собраны? Превратите их в готовое письмо',
-      text: 'Укажите, кому пишете, что произошло и чего хотите добиться. Сервис бесплатно покажет начало письма. Полный готовый текст — 299 ₽ (или 99 ₽ к разобранному документу).',
+      text: 'Укажите, кому пишете, что произошло и чего хотите добиться. Первое полное письмо бесплатно, каждое следующее — 99 ₽.',
       button: 'Написать важное письмо',
       mode: 'primary'
     },
     '/kak-obyasnit-neponyatnoe-pismo-s-pomoshchyu-ii/': {
       source: 'guide-incoming-letter-reply',
       title: 'Поняли, что вам написали? Теперь можно подготовить ответ',
-      text: 'Передайте сервису факты, документы и желаемый результат. Он бесплатно покажет начало ответа, а полный готовый текст можно открыть за 299 ₽ (или за 99 ₽, если уже разобрали документ).',
+      text: 'Передайте сервису факты, документы и желаемый результат. Первое полное письмо бесплатно, каждое следующее — 99 ₽.',
       button: 'Подготовить ответное письмо',
       mode: 'primary'
     },
@@ -124,7 +124,7 @@
     const box = document.createElement('aside');
     box.className = `important-letter-cta${contextual ? ' contextual' : ''}`;
     box.dataset.importantLetterCta = placement;
-    box.innerHTML = `<h2>${config.title}</h2><p>${config.text}</p><p class="important-letter-price">Начало — бесплатно · полный текст — 299 ₽ (99 ₽ к документу) · без подписки</p><a class="button" href="/tools/important-letter/?from=${encodeURIComponent(config.source)}&placement=${encodeURIComponent(placement)}">${config.button}</a><small>Сервис пишет только по фактам и документам, которые вы предоставили. Даты, суммы и реквизиты перед отправкой нужно проверить.</small>`;
+    box.innerHTML = `<h2>${config.title}</h2><p>${config.text}</p><p class="important-letter-price">Первое письмо — бесплатно · дальше — 99 ₽ · без подписки</p><a class="button" href="/tools/important-letter/?from=${encodeURIComponent(config.source)}&placement=${encodeURIComponent(placement)}">${config.button}</a><small>Сервис пишет только по фактам и документам, которые вы предоставили. Даты, суммы и реквизиты перед отправкой нужно проверить.</small>`;
     trackLink(box.querySelector('a'), config.source, placement);
     return box;
   };

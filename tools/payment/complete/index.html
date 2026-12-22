@@ -12,7 +12,14 @@
     .result-list li + li { margin-top: 6px; }
     .access-code-box { font-size: 32px; font-weight: 800; letter-spacing: 0.14em; padding: 14px 20px; background: #fffdf7; border: 2px solid #58432f; border-radius: 14px; display: inline-block; margin: 10px 0; }
     .upsell-box { border: 2px solid #a66000; background: #fff1c7; }
+    .result-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .upsell-loading { background: #fffdf7; border: 1px dashed #a66000; }
     .hidden { display: none !important; }
+    @media print {
+      .site-header, .site-shared-footer, #upsell-box, .result-actions, #status-box { display: none !important; }
+      body, main { background: #ffffff !important; }
+      .result-card { break-inside: avoid; box-shadow: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -31,13 +38,17 @@
   <main>
     <div class="narrow" style="padding:36px 0 64px">
       <section class="panel" id="status-box">
-        <p class="section-kicker">Обработка оплаты</p>
+        <p class="section-kicker" id="status-kicker">Обработка оплаты</p>
         <h1 id="status-title">Проверяем платёж…</h1>
         <p class="muted" id="status-text">Обычно это занимает 2–3 секунды. Не закрывайте страницу.</p>
         <p class="error hidden" id="status-error" role="alert"></p>
       </section>
 
-      <section class="result-stack hidden" id="result-box" style="margin-top:24px"></section>
+      <div class="result-actions hidden" id="result-actions" style="margin-top:20px">
+        <button class="button button-secondary" id="copy-result-btn" type="button">Скопировать всё</button>
+        <button class="button button-secondary" id="print-result-btn" type="button">Сохранить как PDF / Печать</button>
+      </div>
+      <section class="result-stack hidden" id="result-box" style="margin-top:16px"></section>
 
       <section class="panel upsell-box hidden" id="upsell-box" style="margin-top:24px">
         <p class="section-kicker">Нужно ответить по этому документу?</p>
@@ -82,14 +93,26 @@
       const params = new URLSearchParams(location.search);
       const orderId = params.get("InvId") || params.get("order_id") || "";
       const queryRunId = params.get("run_id") || "";
+      const mode = params.get("mode") || "";
       const runId = queryRunId || localStorage.getItem(`ded_order_run_${orderId}`) || localStorage.getItem("ded_active_run_id") || "";
       const clientToken = runId ? (localStorage.getItem(`ded_client_token_${runId}`) || "") : "";
 
+      const statusKicker = document.getElementById("status-kicker");
       const statusTitle = document.getElementById("status-title");
       const statusText = document.getElementById("status-text");
       const statusError = document.getElementById("status-error");
       const resultBox = document.getElementById("result-box");
+      const resultActions = document.getElementById("result-actions");
+      const copyBtn = document.getElementById("copy-result-btn");
+      const printBtn = document.getElementById("print-result-btn");
       const upsellBox = document.getElementById("upsell-box");
+
+      if (queryRunId && !orderId) {
+        document.title = "Готовый результат — Дед, помоги";
+        if (statusKicker) statusKicker.textContent = mode === "free" ? "Первый бесплатный разбор" : "Доступ по абонементу";
+        statusTitle.textContent = "Открываем результат…";
+        statusText.textContent = "Секунду, подгружаем готовый разбор.";
+      }
 
       if ((!orderId && !queryRunId) || !apiUrl) {
         statusTitle.textContent = "Не найден номер заказа";
@@ -97,15 +120,16 @@
         return;
       }
 
+      const esc = (v) => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
       const card = (title, items) => {
         if (!items || !items.length) return "";
-        const li = items.map((x) => `<li>${String(x).replace(/</g, "&lt;")}</li>`).join("");
-        return `<section class="result-card"><h2>${title}</h2><ul class="result-list">${li}</ul></section>`;
+        const li = items.map((x) => `<li>${esc(x)}</li>`).join("");
+        return `<section class="result-card"><h2>${esc(title)}</h2><ul class="result-list">${li}</ul></section>`;
       };
 
       const renderDoc = (r) => {
         return [
-          `<section class="result-card"><h2>${(r.title || "Разбор документа").replace(/</g, "&lt;")}</h2><p>${(r.summary || "").replace(/</g, "&lt;")}</p></section>`,
+          `<section class="result-card"><h2>${esc(r.title || "Разбор документа")}</h2><p>${esc(r.summary || "")}</p></section>`,
           card("Главное простыми словами", r.plain_points),
           card("Сроки", r.deadlines),
           card("Суммы", r.amounts),
@@ -117,11 +141,31 @@
 
       const renderLetter = (l) => {
         return [
-          `<section class="result-card"><h2>${(l.subject || "Готовое письмо").replace(/</g, "&lt;")}</h2><pre style="white-space:pre-wrap;font:inherit;line-height:1.6;background:#fffdf7;padding:16px;border-radius:12px;border:1px solid #d9cbb8">${(l.body || "").replace(/</g, "&lt;")}</pre></section>`,
+          `<section class="result-card"><h2>${esc(l.subject || "Готовое письмо")}</h2><pre style="white-space:pre-wrap;font:inherit;line-height:1.6;background:#fffdf7;padding:16px;border-radius:12px;border:1px solid #d9cbb8">${esc(l.body || "")}</pre></section>`,
+          card("На чём держится позиция", l.key_points),
+          card("Что стоит уточнить и вписать перед отправкой", l.missing_info),
           card("Что приложить", l.attachments),
           card("Проверить перед отправкой", l.checks_before_send),
           card("Как отправить и зафиксировать", l.sending_steps),
         ].join("");
+      };
+
+      const setupExportToolbar = () => {
+        if (!resultActions || !resultBox) return;
+        resultActions.classList.remove("hidden");
+        copyBtn?.addEventListener("click", async () => {
+          const text = resultBox.innerText.trim();
+          if (!text) return;
+          try {
+            await navigator.clipboard.writeText(text);
+            const prev = copyBtn.textContent;
+            copyBtn.textContent = "Скопировано!";
+            setTimeout(() => { copyBtn.textContent = prev; }, 2000);
+          } catch {
+            copyBtn.textContent = "Выделите текст вручную";
+          }
+        });
+        printBtn?.addEventListener("click", () => window.print());
       };
 
       const maxAttempts = queryRunId && !orderId ? 1 : 12;
@@ -145,20 +189,33 @@
           const data = await res.json().catch(() => ({}));
 
           if (res.ok && data.ready) {
-            statusTitle.textContent = "Доступ открыт, результат готов";
-            statusText.textContent = "Ничего повторно загружать не нужно — всё открыто ниже.";
+            statusTitle.textContent = mode === "free" ? "Первый полный разбор открыт бесплатно" : "Доступ открыт, результат готов";
+            statusText.textContent = "Ничего повторно загружать не нужно: сохраните текст или распечатайте его как PDF.";
             resultBox.classList.remove("hidden");
 
             if (data.access_code) {
               localStorage.setItem("ded_access_code", data.access_code);
-              resultBox.innerHTML = `<section class="result-card"><h2>Доступ активирован на 30 дней</h2><p>Ваш код доступа для входа на сайте и в Telegram-боте:</p><div class="access-code-box">${data.access_code}</div><p class="small muted">Сохраните этот код. Он даёт доступ к сервису на 30 дней. <a href="/tools/document/">Перейти к разбору документа →</a></p></section>`;
+              const botBtn = data.bot_url
+                ? `<a class="button" href="${esc(data.bot_url)}" rel="noopener">Открыть помощника в Telegram →</a>`
+                : "";
+              const webBtn = data.product_id === "tg_bot_299"
+                ? ""
+                : `<a class="button ${botBtn ? "button-secondary" : ""}" href="/tools/document/">Перейти к разбору документа →</a>`;
+              resultBox.innerHTML = `<section class="result-card"><h2>Доступ активирован на 30 дней</h2><p>Ваш код доступа для входа на сайте и в Telegram-боте:</p><div class="access-code-box">${esc(data.access_code)}</div><p class="small muted">Сохраните этот код. При переходе по кнопке ниже он подставится в бота автоматически.</p><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px">${botBtn}${webBtn}</div></section>`;
             } else if (data.kind === "letter" && data.result) {
               resultBox.innerHTML = renderLetter(data.result);
+              setupExportToolbar();
             } else if (data.result) {
               resultBox.innerHTML = renderDoc(data.result);
+              setupExportToolbar();
               if (data.upsell_paid && data.upsell_letter) {
                 resultBox.innerHTML += renderLetter(data.upsell_letter);
               } else if (data.upsell_paid && !data.upsell_letter) {
+                const loadingEl = document.createElement("section");
+                loadingEl.id = "upsell-loading";
+                loadingEl.className = "result-card upsell-loading";
+                loadingEl.innerHTML = "<h2>Готовим проект ответного письма по абонементу…</h2><p class=\"muted\">Обычно это занимает 10–20 секунд. Пожалуйста, не закрывайте страницу.</p>";
+                resultBox.appendChild(loadingEl);
                 const savedCtx = localStorage.getItem(`ded_upsell_ctx_${data.run_id}`) || "";
                 const upRes = await fetch(`${apiUrl}/api/upsell-letter`, {
                   method: "POST",
@@ -166,7 +223,10 @@
                   body: JSON.stringify({ run_id: data.run_id, client_token: clientToken, user_context: savedCtx }),
                 });
                 const upData = await upRes.json().catch(() => ({}));
-                if (upRes.ok && upData.letter) resultBox.innerHTML += renderLetter(upData.letter);
+                loadingEl.remove();
+                if (upRes.ok && upData.letter) {
+                  resultBox.insertAdjacentHTML("beforeend", renderLetter(upData.letter));
+                }
               } else {
                 upsellBox.classList.remove("hidden");
                 const upsellForm = document.getElementById("upsell-form");

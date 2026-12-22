@@ -27,7 +27,7 @@ const PRODUCTS = {
     id: "doc_explain_299",
     name: "Разбор документа",
     receipt_name: "Разбор документа",
-    amount_kopecks: 29900,
+    amount_kopecks: 9900,
     currency: "RUB",
     entitlement_type: "run_unlock",
     duration_days: null,
@@ -37,7 +37,7 @@ const PRODUCTS = {
     id: "letter_full_299",
     name: "Подготовка проекта письма",
     receipt_name: "Подготовка проекта письма",
-    amount_kopecks: 29900,
+    amount_kopecks: 9900,
     currency: "RUB",
     entitlement_type: "run_unlock",
     duration_days: null,
@@ -47,7 +47,7 @@ const PRODUCTS = {
     id: "tg_bot_299",
     name: "Доступ к сервису на 30 дней",
     receipt_name: "Доступ к сервису на 30 дней",
-    amount_kopecks: 29900,
+    amount_kopecks: 39900,
     currency: "RUB",
     entitlement_type: "subscription",
     duration_days: 30,
@@ -184,14 +184,14 @@ test("schema.sql contains all 5 matrix products with exact SMZ receipt names", (
 });
 
 test("buildSmzReceipt formats valid NPhD/54-FZ JSON without extra wording", () => {
-  const raw = buildSmzReceipt("Разбор документа", 29900);
+  const raw = buildSmzReceipt("Разбор документа", 9900);
   const parsed = JSON.parse(raw);
   assert.deepEqual(parsed, {
     items: [
       {
         name: "Разбор документа",
         quantity: 1,
-        sum: 299,
+        sum: 99,
         payment_method: "full_payment",
         payment_object: "service",
         tax: "none",
@@ -243,10 +243,10 @@ test("End-to-end checkout -> Robokassa webhook -> instant result without email l
   );
   assert.equal(checkoutRes.status, 200);
   const checkout = await checkoutRes.json();
-  assert.equal(checkout.amount_kopecks, 29900);
+  assert.equal(checkout.amount_kopecks, 9900);
 
   const payUrl = new URL(checkout.payment_url);
-  assert.equal(payUrl.searchParams.get("OutSum"), "299.00");
+  assert.equal(payUrl.searchParams.get("OutSum"), "99.00");
   assert.equal(payUrl.searchParams.get("IsTest"), "1");
   const receiptJson = JSON.parse(decodeURIComponent(payUrl.searchParams.get("Receipt")));
   assert.equal(receiptJson.items[0].name, "Разбор документа");
@@ -256,7 +256,7 @@ test("End-to-end checkout -> Robokassa webhook -> instant result without email l
     new Request("https://api.test/api/robokassa/result", {
       method: "POST",
       body: new URLSearchParams({
-        OutSum: "299.00",
+        OutSum: "99.00",
         InvId: checkout.order_id,
         SignatureValue: "0".repeat(64),
         IsTest: "1",
@@ -268,14 +268,14 @@ test("End-to-end checkout -> Robokassa webhook -> instant result without email l
   assert.equal(forgedRes.status, 403);
 
   // 4. Reject amount tampering
-  const tamperedSig = await resultSignature("99.00", checkout.order_id, "test_pass_2", {
+  const tamperedSig = await resultSignature("49.00", checkout.order_id, "test_pass_2", {
     Shp_run: "run-doc-1",
   });
   const tamperedRes = await worker.fetch(
     new Request("https://api.test/api/robokassa/result", {
       method: "POST",
       body: new URLSearchParams({
-        OutSum: "99.00",
+        OutSum: "49.00",
         InvId: checkout.order_id,
         SignatureValue: tamperedSig,
         IsTest: "1",
@@ -287,14 +287,14 @@ test("End-to-end checkout -> Robokassa webhook -> instant result without email l
   assert.equal(tamperedRes.status, 409);
 
   // 5. Valid Robokassa callback -> OK<InvId>
-  const validSig = await resultSignature("299.00", checkout.order_id, "test_pass_2", {
+  const validSig = await resultSignature("99.00", checkout.order_id, "test_pass_2", {
     Shp_run: "run-doc-1",
   });
   const callbackRes = await worker.fetch(
     new Request("https://api.test/api/robokassa/result", {
       method: "POST",
       body: new URLSearchParams({
-        OutSum: "299.00",
+        OutSum: "99.00",
         InvId: checkout.order_id,
         SignatureValue: validSig,
         IsTest: "1",
@@ -401,11 +401,11 @@ test("SuccessURL fallback verifies Password #1 signature if ResultURL has not ar
     env,
   );
   const checkout = await checkoutRes.json();
-  const sig1 = await successSignature("299.00", checkout.order_id, "test_pass_1", { Shp_run: "run-doc-1" });
+  const sig1 = await successSignature("99.00", checkout.order_id, "test_pass_1", { Shp_run: "run-doc-1" });
 
   const resultRes = await worker.fetch(
     new Request(
-      `https://api.test/api/result?order_id=${checkout.order_id}&client_token=token-doc-1&OutSum=299.00&SignatureValue=${sig1}&Shp_run=run-doc-1`,
+      `https://api.test/api/result?order_id=${checkout.order_id}&client_token=token-doc-1&OutSum=99.00&SignatureValue=${sig1}&Shp_run=run-doc-1`,
     ),
     env,
   );

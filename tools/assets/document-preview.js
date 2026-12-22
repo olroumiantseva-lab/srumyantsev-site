@@ -159,8 +159,12 @@
       const teaserItems = [
         `Риски и спорные места (найдено: ${preview.risks_count ?? 'несколько'})`,
         `Конкретные следующие шаги (пунктов: ${preview.actions_count ?? 'несколько'})`,
-        'Сроки, суммы и список того, что важно перепроверить',
       ];
+      if ((preview.deadlines_count || 0) > 0 || (preview.amounts_count || 0) > 0) {
+        teaserItems.push(`Отдельный список сроков (${preview.deadlines_count || 0}) и сумм (${preview.amounts_count || 0}) + что перепроверить`);
+      } else {
+        teaserItems.push('Сроки, суммы и список того, что важно перепроверить');
+      }
       for (const item of teaserItems) {
         const li = document.createElement('li');
         li.textContent = item;
@@ -192,13 +196,75 @@
   const codeInput = document.getElementById('document-access-code');
   const codeErr = document.getElementById('document-code-error');
   const codeBox = document.getElementById('document-code-box');
-  if (codeInput) {
-    const saved = localStorage.getItem('ded_access_code') || '';
-    if (/^\d{6}$/.test(saved)) {
-      codeInput.value = saved;
-      if (codeBox) codeBox.open = true;
+  const freeBox = document.getElementById('document-free-box');
+  const freeForm = document.getElementById('document-free-form');
+  const freeEmail = document.getElementById('document-free-email');
+  const freeSubmit = document.getElementById('document-free-submit');
+  const freeErr = document.getElementById('document-free-error');
+  const savedCode = localStorage.getItem('ded_access_code') || '';
+  const hasSavedCode = /^\d{6}$/.test(savedCode);
+
+  const syncFreeAndSubUi = () => {
+    const trialUsed = localStorage.getItem('ded_trial_used_document') === '1';
+    if (freeBox) freeBox.classList.toggle('hidden', hasSavedCode || trialUsed);
+    if (hasSavedCode) {
+      const headerLogin = document.querySelector('a.header-action-link[href="/tools/login/"]');
+      if (headerLogin) headerLogin.textContent = 'Абонемент активен';
+      const banner = document.createElement('p');
+      banner.className = 'small';
+      banner.style.cssText = 'margin:0 0 14px;padding:10px 14px;border-radius:10px;background:#eaf4ee;border:1px solid #b8d8c4;color:#11241e;font-weight:600';
+      banner.textContent = 'Код абонемента уже сохранён в этом браузере. После фрагмента сразу откройте полный разбор без оплаты.';
+      form.prepend(banner);
     }
+  };
+  syncFreeAndSubUi();
+
+  if (codeInput && hasSavedCode) {
+    codeInput.value = savedCode;
+    if (codeBox) codeBox.open = true;
   }
+
+  freeForm?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (freeErr) { freeErr.textContent = ''; freeErr.classList.add('hidden'); }
+    if (!freeForm.reportValidity()) return;
+    const runId = localStorage.getItem('ded_active_run_id') || '';
+    const clientToken = runId ? (localStorage.getItem(`ded_client_token_${runId}`) || '') : '';
+    const email = String(freeEmail?.value || '').trim().toLowerCase();
+    const apiUrl = (window.__API_CONFIG__ && window.__API_CONFIG__.workerUrl) || '';
+    if (!runId || !clientToken || !apiUrl) {
+      if (freeErr) { freeErr.textContent = 'Сначала получите предварительный фрагмент.'; freeErr.classList.remove('hidden'); }
+      return;
+    }
+    if (freeSubmit) { freeSubmit.disabled = true; freeSubmit.textContent = 'Открываем бесплатный разбор…'; }
+    try {
+      const res = await fetch(`${apiUrl}/api/claim-free`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, run_id: runId, client_token: clientToken }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.status === 409) {
+        localStorage.setItem('ded_trial_used_document', '1');
+        if (freeBox) freeBox.classList.add('hidden');
+        const payErr = paid?.querySelector('[data-payment-error]');
+        if (payErr) { payErr.textContent = data.message || 'Бесплатный разбор для этой почты уже использовался.'; payErr.classList.remove('hidden'); }
+        const payEmail = paid?.querySelector('#payment-email');
+        if (payEmail && !payEmail.value) payEmail.value = email;
+        return;
+      }
+      if (!res.ok || !data.ready) throw new Error(data.message || 'Не удалось открыть бесплатный разбор.');
+      localStorage.setItem('ded_trial_used_document', '1');
+      track('document_free_claim', { run_id: runId });
+      location.assign(`/tools/payment/complete/?run_id=${encodeURIComponent(runId)}&mode=free`);
+    } catch (err) {
+      if (freeErr) {
+        freeErr.textContent = err instanceof Error ? err.message : 'Ошибка открытия бесплатного разбора.';
+        freeErr.classList.remove('hidden');
+      }
+      if (freeSubmit) { freeSubmit.disabled = false; freeSubmit.textContent = 'Открыть 1-й полный разбор бесплатно'; }
+    }
+  });
   codeForm?.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (codeErr) { codeErr.textContent = ''; codeErr.classList.add('hidden'); }

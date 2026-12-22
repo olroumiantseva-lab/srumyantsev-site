@@ -10,6 +10,7 @@ import {
   successSignature,
 } from "./robokassa.ts";
 import { runDocumentAnalysis, runLetterDraft } from "./llm.ts";
+import { handleTelegramWebhook } from "./telegram.ts";
 
 export interface Env {
   DB: D1Database;
@@ -17,11 +18,20 @@ export interface Env {
   OPENAI_API_KEY?: string;
   OPENAI_MODEL?: string;
   ALLOWED_ORIGINS?: string;
+  TELEGRAM_BOT_TOKEN?: string;
+  TELEGRAM_WEBHOOK_SECRET?: string;
+  TELEGRAM_BOT_USERNAME?: string;
   ROBOKASSA_MERCHANT_LOGIN?: string;
   ROBOKASSA_PASSWORD_1?: string;
   ROBOKASSA_PASSWORD_2?: string;
   ROBOKASSA_TEST_PASSWORD_1?: string;
   ROBOKASSA_TEST_PASSWORD_2?: string;
+}
+
+function buildBotUrl(env: Env, code?: string | null): string {
+  const username = (env.TELEGRAM_BOT_USERNAME || "").trim().replace(/^@/, "");
+  if (!username) return "";
+  return code ? `https://t.me/${username}?start=${encodeURIComponent(code)}` : `https://t.me/${username}`;
 }
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -62,6 +72,17 @@ function textResponse(body: string, status = 200): Response {
 function generateAccessCode(): string {
   const num = crypto.getRandomValues(new Uint32Array(1))[0] % 900000 + 100000;
   return String(num);
+}
+
+async function hashIp(request: Request): Promise<string> {
+  const ip =
+    request.headers.get("CF-Connecting-IP") ||
+    request.headers.get("X-Forwarded-For")?.split(",")[0]?.trim() ||
+    "unknown";
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`ded-trial:${ip}`));
+  return Array.from(new Uint8Array(digest))
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
 }
 
 type OrderFulfillRow = {
@@ -110,13 +131,17 @@ async function fulfillOrder(env: Env, order: OrderFulfillRow): Promise<string | 
 }
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: corsHeaders(request, env) });
     }
 
     const url = new URL(request.url);
     const path = url.pathname;
+
+    if (path === "/api/telegram/webhook" && request.method === "POST") {
+      return handleTelegramWebhook(request, env, ctx);
+    }
 
     try {
       if (path === "/api/health" && request.method === "GET") {
@@ -348,6 +373,7 @@ export default {
               status: "succeeded",
               product_id: order.product_id,
               access_code: order.access_code,
+              bot_url: buildBotUrl(env, order.access_code),
             });
           }
 
@@ -416,7 +442,11 @@ export default {
             .bind(accessCode.trim())
             .first<{ id: string; product_id: string; status: string; expires_at: string }>();
           if (!sub) return jsonResponse(request, env, { error: "INVALID_CODE" }, 404);
-          return jsonResponse(request, env, { ready: true, subscription: sub });
+          return jsonResponse(request, env, {
+            ready: true,
+            subscription: sub,
+            bot_url: buildBotUrl(env, accessCode.trim()),
+          });
         }
 
         return jsonResponse(request, env, { error: "BAD_REQUEST" }, 400);
@@ -482,6 +512,104 @@ export default {
           upsell_paid: true,
           upsell_letter: run.upsell_letter_json ? JSON.parse(run.upsell_letter_json) : null,
           subscription: sub,
+        });
+      }
+
+      if (path === "/api/claim-free" && request.method === "POST") {
+        const body = (await request.json().catch(() => ({}))) as {
+          email?: string;
+          run_id?: string;
+          client_token?: string;
+        };
+
+        const email = String(body.email || "").trim().toLowerCase();
+        const runId = String(body.run_id || "").trim();
+        const clientToken = String(body.client_token || "").trim();
+
+        if (!emailPattern.test(email) || email.length > 320) {
+          return jsonResponse(request, env, { error: "INVALID_EMAIL", message: "Введите корректный адрес электронной почты." }, 400);
+        }
+
+        const run = await env.DB.prepare(
+          "SELECT id, kind, full_json, upsell_letter_json, status, upsell_paid FROM runs WHERE id = ? AND client_token = ?",
+        )
+          .bind(runId, clientToken)
+          .first<{
+            id: string;
+            kind: string;
+            full_json: string;
+            upsell_letter_json: string | null;
+            status: string;
+            upsell_paid: number;
+          }>();
+
+        if (!run) {
+          return jsonResponse(request, env, { error: "NOT_FOUND", message: "Черновик не найден. Подготовьте бесплатный фрагмент ещё раз." }, 404);
+        }
+
+        if (run.status === "paid") {
+          return jsonResponse(request, env, {
+            ready: true,
+            free_trial: true,
+            run_id: run.id,
+            kind: run.kind,
+          });
+        }
+
+        const existingEmail = await env.DB.prepare(
+          "SELECT id FROM free_trials WHERE email = ? AND kind = ? LIMIT 1",
+        )
+          .bind(email, run.kind)
+          .first<{ id: number }>();
+
+        if (existingEmail) {
+          return jsonResponse(
+            request,
+            env,
+            {
+              error: "TRIAL_ALREADY_USED",
+              message: "На эту почту бесплатный разбор для этого сервиса уже открывался. Оплатите разовый разбор (99 ₽) или войдите по коду абонемента.",
+            },
+            409,
+          );
+        }
+
+        const ipHash = await hashIp(request);
+        const recentIp = await env.DB.prepare(
+          "SELECT COUNT(*) AS cnt FROM free_trials WHERE ip_hash = ? AND created_at > datetime('now', '-24 hours')",
+        )
+          .bind(ipHash)
+          .first<{ cnt: number }>();
+
+        if ((recentIp?.cnt ?? 0) >= 4) {
+          return jsonResponse(
+            request,
+            env,
+            {
+              error: "TRIAL_RATE_LIMIT",
+              message: "С этого подключения сегодня уже открывали бесплатные разборы. Вы можете оплатить разовый разбор (99 ₽) или открыть по коду абонемента.",
+            },
+            429,
+          );
+        }
+
+        await env.DB.prepare(
+          "INSERT INTO free_trials (email, kind, run_id, ip_hash) VALUES (?, ?, ?, ?)",
+        )
+          .bind(email, run.kind, run.id, ipHash)
+          .run();
+
+        await env.DB.prepare(
+          "UPDATE runs SET status = 'paid', paid_at = COALESCE(paid_at, datetime('now')) WHERE id = ?",
+        )
+          .bind(run.id)
+          .run();
+
+        return jsonResponse(request, env, {
+          ready: true,
+          free_trial: true,
+          run_id: run.id,
+          kind: run.kind,
         });
       }
 
