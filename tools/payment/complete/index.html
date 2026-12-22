@@ -67,7 +67,7 @@
       <a href="/tools/">Сервисы</a>
       <a href="/guides/">Гайды</a>
       <a href="/praktikumy/">Практикумы</a>
-      <a href="/tools/login/">Войти по&nbsp;email</a>
+      <a href="/tools/login/">Войти по&nbsp;коду</a>
       <a href="/tools/document/privacy/">Политика ПД</a>
       <a href="/tools/document/offer/">Оферта</a>
       <a href="/tools/document/refund/">Возврат</a>
@@ -81,7 +81,8 @@
       const apiUrl = (window.__API_CONFIG__ && window.__API_CONFIG__.workerUrl) || "";
       const params = new URLSearchParams(location.search);
       const orderId = params.get("InvId") || params.get("order_id") || "";
-      const runId = localStorage.getItem(`ded_order_run_${orderId}`) || localStorage.getItem("ded_active_run_id") || "";
+      const queryRunId = params.get("run_id") || "";
+      const runId = queryRunId || localStorage.getItem(`ded_order_run_${orderId}`) || localStorage.getItem("ded_active_run_id") || "";
       const clientToken = runId ? (localStorage.getItem(`ded_client_token_${runId}`) || "") : "";
 
       const statusTitle = document.getElementById("status-title");
@@ -90,7 +91,7 @@
       const resultBox = document.getElementById("result-box");
       const upsellBox = document.getElementById("upsell-box");
 
-      if (!orderId || !apiUrl) {
+      if ((!orderId && !queryRunId) || !apiUrl) {
         statusTitle.textContent = "Не найден номер заказа";
         statusText.textContent = "Если вы уже оплатили услугу, напишите на svroumiantsev@gmail.com или в Telegram @Svroum.";
         return;
@@ -123,21 +124,34 @@
         ].join("");
       };
 
-      for (let attempt = 0; attempt < 5; attempt++) {
+      const maxAttempts = queryRunId && !orderId ? 1 : 12;
+      for (let attempt = 0; attempt < maxAttempts; attempt++) {
         try {
-          const qs = new URLSearchParams({ order_id: orderId });
+          const qs = new URLSearchParams();
+          if (orderId) {
+            qs.set("order_id", orderId);
+            for (const key of ["OutSum", "SignatureValue", "out_sum", "signature_value"]) {
+              const val = params.get(key);
+              if (val) qs.set(key, val);
+            }
+            for (const [key, val] of params.entries()) {
+              if (key.startsWith("Shp_") && val) qs.set(key, val);
+            }
+          } else if (queryRunId) {
+            qs.set("run_id", queryRunId);
+          }
           if (clientToken) qs.set("client_token", clientToken);
           const res = await fetch(`${apiUrl}/api/result?${qs.toString()}`, { cache: "no-store" });
           const data = await res.json().catch(() => ({}));
 
           if (res.ok && data.ready) {
-            statusTitle.textContent = "Оплата прошла, результат готов";
+            statusTitle.textContent = "Доступ открыт, результат готов";
             statusText.textContent = "Ничего повторно загружать не нужно — всё открыто ниже.";
             resultBox.classList.remove("hidden");
 
             if (data.access_code) {
               localStorage.setItem("ded_access_code", data.access_code);
-              resultBox.innerHTML = `<section class="result-card"><h2>Доступ активирован на 30 дней</h2><p>Ваш код доступа для входа с любого устройства и в Telegram-боте:</p><div class="access-code-box">${data.access_code}</div><p class="small muted">Сохраните этот код. Он даёт доступ к сервису на 30 дней.</p></section>`;
+              resultBox.innerHTML = `<section class="result-card"><h2>Доступ активирован на 30 дней</h2><p>Ваш код доступа для входа на сайте и в Telegram-боте:</p><div class="access-code-box">${data.access_code}</div><p class="small muted">Сохраните этот код. Он даёт доступ к сервису на 30 дней. <a href="/tools/document/">Перейти к разбору документа →</a></p></section>`;
             } else if (data.kind === "letter" && data.result) {
               resultBox.innerHTML = renderLetter(data.result);
             } else if (data.result) {
@@ -145,20 +159,23 @@
               if (data.upsell_paid && data.upsell_letter) {
                 resultBox.innerHTML += renderLetter(data.upsell_letter);
               } else if (data.upsell_paid && !data.upsell_letter) {
+                const savedCtx = localStorage.getItem(`ded_upsell_ctx_${data.run_id}`) || "";
                 const upRes = await fetch(`${apiUrl}/api/upsell-letter`, {
                   method: "POST",
                   headers: { "Content-Type": "application/json" },
-                  body: JSON.stringify({ run_id: data.run_id, client_token: clientToken }),
+                  body: JSON.stringify({ run_id: data.run_id, client_token: clientToken, user_context: savedCtx }),
                 });
                 const upData = await upRes.json().catch(() => ({}));
                 if (upRes.ok && upData.letter) resultBox.innerHTML += renderLetter(upData.letter);
               } else {
                 upsellBox.classList.remove("hidden");
-                document.getElementById("upsell-form")?.addEventListener("submit", async (e) => {
+                const upsellForm = document.getElementById("upsell-form");
+                upsellForm?.addEventListener("submit", async (e) => {
                   e.preventDefault();
                   const err = document.getElementById("upsell-error");
                   const btn = document.getElementById("upsell-submit");
                   err.classList.add("hidden");
+                  if (!upsellForm.reportValidity()) return;
                   const email = document.getElementById("upsell-email").value.trim().toLowerCase();
                   const ctx = document.getElementById("upsell-context").value.trim();
                   if (ctx) localStorage.setItem(`ded_upsell_ctx_${data.run_id}`, ctx);

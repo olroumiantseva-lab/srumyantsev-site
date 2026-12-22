@@ -30,12 +30,31 @@
     else if (typeof window.ym === 'function') window.ym(111385663, 'reachGoal', goal, payload);
   };
 
-  const readImageAsDataUrl = (file) =>
+  const compressImage = (file) =>
     new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => resolve(String(reader.result || ''));
-      reader.onerror = () => reject(new Error('Не удалось прочитать фото.'));
-      reader.readAsDataURL(file);
+      const url = URL.createObjectURL(file);
+      const image = new Image();
+      image.onload = () => {
+        try {
+          const max = 1600;
+          const scale = Math.min(1, max / Math.max(image.naturalWidth || 1, image.naturalHeight || 1));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+          canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+          const ctx = canvas.getContext('2d', { alpha: false });
+          ctx.fillStyle = '#fff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL('image/jpeg', 0.82));
+        } finally {
+          URL.revokeObjectURL(url);
+        }
+      };
+      image.onerror = () => {
+        URL.revokeObjectURL(url);
+        reject(new Error('Не удалось прочитать фото.'));
+      };
+      image.src = url;
     });
 
   const collectImages = async () => {
@@ -44,7 +63,7 @@
     const urls = [];
     for (const f of imageFiles) {
       try {
-        urls.push(await readImageAsDataUrl(f));
+        urls.push(await compressImage(f));
       } catch {}
     }
     return urls;
@@ -157,6 +176,51 @@
       pe.textContent = x instanceof Error ? x.message : 'Не удалось создать платёж.';
       btn.disabled = false;
       btn.textContent = 'Открыть полный текст — 299 ₽';
+    }
+  });
+
+  const codeForm = document.getElementById('letter-code-form');
+  const codeInput = document.getElementById('letter-access-code');
+  const codeErr = document.getElementById('letter-code-error');
+  const codeBox = document.getElementById('letter-code-box');
+  if (codeInput) {
+    const saved = localStorage.getItem('ded_access_code') || '';
+    if (/^\d{6}$/.test(saved)) {
+      codeInput.value = saved;
+      if (codeBox) codeBox.open = true;
+    }
+  }
+  codeForm?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (codeErr) { codeErr.textContent = ''; codeErr.classList.add('hidden'); }
+    const code = String(codeInput?.value || '').trim();
+    const clientToken = runId ? (localStorage.getItem(`ded_client_token_${runId}`) || '') : '';
+    if (!runId) {
+      if (codeErr) { codeErr.textContent = 'Сначала подготовьте бесплатный фрагмент.'; codeErr.classList.remove('hidden'); }
+      return;
+    }
+    if (!/^\d{6}$/.test(code)) {
+      if (codeErr) { codeErr.textContent = 'Введите 6-значный код абонемента.'; codeErr.classList.remove('hidden'); }
+      return;
+    }
+    const btn = codeForm.querySelector('button[type="submit"]');
+    if (btn) { btn.disabled = true; btn.textContent = 'Открываем…'; }
+    try {
+      const r = await fetch(`${apiUrl}/api/unlock-with-code`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ access_code: code, run_id: runId, client_token: clientToken }),
+      });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok || !d.ready) throw new Error(d.message || 'Не удалось открыть по коду.');
+      localStorage.setItem('ded_access_code', code);
+      location.assign(`/tools/payment/complete/?run_id=${encodeURIComponent(runId)}`);
+    } catch (ex) {
+      if (codeErr) {
+        codeErr.textContent = ex instanceof Error ? ex.message : 'Ошибка проверки кода.';
+        codeErr.classList.remove('hidden');
+      }
+      if (btn) { btn.disabled = false; btn.textContent = 'Открыть по коду абонемента'; }
     }
   });
 })();

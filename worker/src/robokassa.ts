@@ -63,6 +63,15 @@ export async function resultSignature(
   return await sha256Hex([outSum, invId, password2, ...sortedShpParts(shp)].join(":"));
 }
 
+export async function successSignature(
+  outSum: string,
+  invId: string,
+  password1: string,
+  shp: Record<string, string> = {},
+): Promise<string> {
+  return await sha256Hex([outSum, invId, password1, ...sortedShpParts(shp)].join(":"));
+}
+
 export function collectShp(params: URLSearchParams): Record<string, string> {
   const result: Record<string, string> = {};
   for (const [key, value] of params.entries()) {

@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="no-referrer">
-  <meta name="description" content="Вход в сервис разбора документов по электронной почте.">
-  <title>Вход — Разобрать документ</title>
+  <meta name="description" content="Вход по 6-значному коду доступа от абонемента «Дед, помоги».">
+  <title>Вход по коду — Дед, помоги</title>
   <link rel="stylesheet" href="/calm-design.css?v=4">
   <link rel="stylesheet" href="/tools/assets/document.css?v=3">
   <link rel="stylesheet" href="/mobile-nav.css?v=2">
@@ -29,21 +29,25 @@
   <main class="tool-plain">
     <div class="narrow">
       <div class="login-card">
-        <p class="section-kicker">Вход без пароля</p>
-        <h1>Войдите по электронной почте</h1>
-        <p>Мы пришлём одноразовую ссылку. Пароль придумывать и запоминать не нужно.</p>
-        <form id="login-form" novalidate>
-          <label class="field-label" for="email">Введите email</label>
-          <input class="input" id="email" name="email" type="email" autocomplete="email" required placeholder="primer@mail.ru">
+        <p class="section-kicker">Абонемент и доступ на 30 дней</p>
+        <h1>Войдите по коду доступа</h1>
+        <p>Введите 6-значный код, который появился после оплаты абонемента за 999 ₽ или 299 ₽.</p>
+        <form id="code-login-form" novalidate>
+          <label class="field-label" for="access-code">Код доступа (6 цифр)</label>
+          <input class="input" id="access-code" name="access_code" inputmode="numeric" maxlength="6" pattern="\d{6}" required placeholder="123456">
           <p class="error" id="login-error" aria-live="polite"></p>
-          <button class="button button-full" type="submit">Получить ссылку для входа</button>
-          <p class="small muted" style="margin:16px 0 0">Одноразовая ссылка будет отправлена на указанный адрес.</p>
-          <p class="small muted" style="margin:8px 0 0">Вход работает по email, на который вы уже оформляли оплату. Если ещё не оплачивали — начните с <a href="/tools/document/">разбора документа</a>.</p>
+          <button class="button button-full" type="submit">Войти по коду</button>
+          <p class="small muted" style="margin:16px 0 0">После проверки кода разбор документов и составление писем будут открываться по абонементу без повторной оплаты.</p>
+          <p class="small muted" style="margin:8px 0 0">Если кода ещё нет — начните с <a href="/tools/document/">бесплатного разбора документа</a> или подключите <a href="/tools/subscription/">абонемент на 30 дней</a>.</p>
         </form>
         <div class="success hidden" id="login-success" tabindex="-1">
-          <h2 style="font-size:26px">Ссылка для входа отправлена</h2>
-          <p>Проверьте почту и откройте письмо — внутри кнопка для входа в сервис.</p>
-          <a class="button" href="/tools/document/app/">Продолжить к разбору</a>
+          <h2 style="font-size:26px">Доступ активен</h2>
+          <p id="login-status-text"></p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px">
+            <a class="button" href="/tools/document/">Разобрать документ</a>
+            <a class="button button-ghost" href="/tools/important-letter/">Написать письмо</a>
+          </div>
+          <p style="margin-top:14px"><button class="text-link" id="login-logout" type="button" style="background:none;border:0;padding:0;cursor:pointer">Выйти и ввести другой код</button></p>
         </div>
       </div>
       <a class="text-link" href="/tools/document/">← Вернуться к описанию</a>
@@ -67,8 +71,7 @@
     </div>
   </footer>
   <script src="/tools/assets/runtime-config.js"></script>
-  <script src="/tools/assets/document.js" defer></script>
-  <script src="/tools/assets/supabase-app.js" defer></script>
+  <script src="/tools/assets/login.js" defer></script>
   <script src="/mobile-nav.js?v=2" defer></script>
 </body>
 </html>

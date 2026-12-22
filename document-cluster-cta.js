@@ -1,6 +1,6 @@
 (() => {
   const path = location.pathname.replace(/\/+$/, '/') || '/';
-  const commonPrice = 'Разбор одного документа — 290 ₽. Не требуется регистрация и привязка карты к сервису.';
+  const commonPrice = 'Разбор одного документа — 299 ₽ (можно сразу добавить готовое письмо за 99 ₽). Не требуется регистрация и привязка карты.';
   const commonButton = 'Разобрать документ бесплатно';
   const commonDisclaimer = 'Сервис помогает понять документ, но не заменяет консультацию профильного специалиста.';
   const configs = {
@@ -133,7 +133,7 @@
           from: path,
           source,
           placement,
-          product: 'document_explain_290'
+          product: 'doc_explain_299'
         });
       }
     });
@@ -143,7 +143,7 @@
     const box = document.createElement('aside');
     box.className = 'document-soft-cta';
     box.dataset.documentSoftCta = softConfig.target;
-    box.innerHTML = `<h3>${softConfig.title}</h3><p>${softConfig.text}</p><a href="/tools/document/?from=${encodeURIComponent(softConfig.source)}&placement=contextual">${softConfig.button} →</a><small>Первые 2–3 абзаца разбора можно посмотреть бесплатно. Полный разбор одного документа — 290 ₽.</small>`;
+    box.innerHTML = `<h3>${softConfig.title}</h3><p>${softConfig.text}</p><a href="/tools/document/?from=${encodeURIComponent(softConfig.source)}&placement=contextual">${softConfig.button} →</a><small>Первые 2–3 абзаца разбора можно посмотреть бесплатно. Полный разбор одного документа — 299 ₽ (или абонемент 999 ₽/мес).</small>`;
     track(box.querySelector('a'), softConfig.source, 'contextual');
 
     let targetSection = null;

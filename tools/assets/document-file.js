@@ -34,21 +34,8 @@ const b64 = (bytes) => {
   return btoa(value);
 };
 
-async function remoteExtract(payload) {
-  const config = window.__SUPABASE_CONFIG__ || {};
-  if (!config.url) throw new InputError("BACKEND", "Сервис чтения документа пока недоступен.");
-  const response = await fetch(`${config.url}/functions/v1/document-input-extract`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", ...(config.publishableKey ? { apikey: config.publishableKey } : {}) },
-    body: JSON.stringify(payload),
-  });
-  const raw = await response.text();
-  let data = {};
-  try { data = raw ? JSON.parse(raw) : {}; } catch {}
-  if (!response.ok) throw new InputError(data.error || "EXTRACT_FAILED", data.message || "Не удалось прочитать документ.");
-  const text = norm(data.text);
-  if (!text) throw new InputError("EMPTY_TEXT", "В документе не удалось найти текст.");
-  return text;
+async function compressFileToJpeg(file) {
+  return jpegData(file);
 }
 
 async function openPdf(bytes) {
@@ -152,7 +139,20 @@ function init() {
   const error = document.getElementById("file-error");
   const summary = document.getElementById("file-summary");
 
-  const setSource = (text) => { source.value = text; source.dispatchEvent(new Event("input", { bubbles: true })); };
+  const setSource = (text) => {
+    window.__DED_DOCUMENT_IMAGES__ = [];
+    source.value = text;
+    source.dispatchEvent(new Event("input", { bubbles: true }));
+  };
+  const setImages = (name, images, detail) => {
+    if (paste) paste.value = "";
+    source.value = "";
+    source.dispatchEvent(new Event("input", { bubbles: true }));
+    window.__DED_DOCUMENT_IMAGES__ = images;
+    show(name, "images", "", detail);
+    document.getElementById("file-preview").textContent = "Страницы подготовлены к чтению нейросетью.";
+    error.textContent = "";
+  };
   const clearSummary = () => {
     summary?.classList.add("hidden");
     for (const id of ["file-name", "file-type", "file-text-size", "file-preview"]) document.getElementById(id).textContent = "";
@@ -188,13 +188,12 @@ function init() {
       if (files.length > 1 || IMAGE_EXT.has(ext(files[0]))) {
         const images = [];
         for (let i = 0; i < files.length; i += 1) {
-          status.textContent = `Читаем фото ${i + 1} из ${files.length}…`;
-          images.push(await jpegData(files[i]));
+          status.textContent = `Готовим фото ${i + 1} из ${files.length}…`;
+          images.push(await compressFileToJpeg(files[i]));
         }
         if (images.join("").length > MAX_IMAGE_PAYLOAD) throw new InputError("IMAGES_TOO_LARGE", "Фотографии слишком большие. Уменьшите количество или размер.");
-        const text = await remoteExtract({ source_images: images });
-        finish(files.length === 1 ? files[0].name : `${files.length} фото страниц`, "images", text, `${files.length} стр.`);
-        status.textContent = "Фото прочитаны. Текст готов к анализу.";
+        setImages(files.length === 1 ? files[0].name : `${files.length} фото страниц`, images, `${files.length} стр.`);
+        status.textContent = "Фото готовы к бесплатному разбору.";
         return;
       }
 
@@ -212,12 +211,11 @@ function init() {
             finish(file.name, "pdf", text, `${text.length.toLocaleString("ru-RU")} символов`);
             status.textContent = "Текст PDF извлечён локально.";
           } else {
-            status.textContent = "PDF состоит из сканов. Читаем страницы…";
+            status.textContent = "PDF состоит из сканов. Готовим страницы…";
             const images = await pdfToImages(pdf);
             if (images.join("").length > MAX_IMAGE_PAYLOAD) throw new InputError("IMAGES_TOO_LARGE", "Скан PDF слишком большой. Разделите его на части.");
-            const recognized = await remoteExtract({ source_images: images });
-            finish(file.name, "images", recognized, `${images.length} стр.`);
-            status.textContent = "Скан PDF прочитан. Текст готов к анализу.";
+            setImages(file.name, images, `${images.length} стр.`);
+            status.textContent = "Скан PDF готов к бесплатному разбору.";
           }
         } finally { await task.destroy().catch(() => {}); }
         return;
@@ -236,13 +234,7 @@ function init() {
         return;
       }
       if (extension === "doc") {
-        if (detected !== "doc") throw new InputError("DAMAGED_DOC", "Содержимое файла не соответствует старому DOC.");
-        if (file.size > MAX_DOC) throw new InputError("DOC_TOO_LARGE", "DOC больше 4 МБ. Сохраните большой документ как DOCX.");
-        status.textContent = "Читаем старый Word DOC…";
-        const text = await remoteExtract({ source_doc: { name: file.name, base64: b64(bytes) } });
-        finish(file.name, "doc", text, `${Math.round(file.size / 1024)} КБ`);
-        status.textContent = "DOC прочитан. Текст готов к анализу.";
-        return;
+        throw new InputError("DOC_UNSUPPORTED", "Старый формат .doc не открывается в браузере. Сохраните документ как .docx или PDF.");
       }
       throw new InputError("EXTENSION", "Поддерживаются PDF, DOC, DOCX, TXT, JPG, PNG, WEBP, HEIC/HEIF.");
     } catch (reason) {

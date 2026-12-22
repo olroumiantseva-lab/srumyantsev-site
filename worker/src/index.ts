@@ -7,6 +7,7 @@ import {
   paymentSignature,
   type ProductRow,
   resultSignature,
+  successSignature,
 } from "./robokassa.ts";
 import { runDocumentAnalysis, runLetterDraft } from "./llm.ts";
 
@@ -61,6 +62,51 @@ function textResponse(body: string, status = 200): Response {
 function generateAccessCode(): string {
   const num = crypto.getRandomValues(new Uint32Array(1))[0] % 900000 + 100000;
   return String(num);
+}
+
+type OrderFulfillRow = {
+  id: number;
+  product_id: string;
+  run_id: string | null;
+  email: string;
+  amount_kopecks: number;
+  status: string;
+  is_test?: number;
+  access_code?: string | null;
+  entitlement_type: string;
+  duration_days: number | null;
+};
+
+async function fulfillOrder(env: Env, order: OrderFulfillRow): Promise<string | null> {
+  if (order.status === "succeeded") return order.access_code ?? null;
+
+  let accessCode: string | null = null;
+  if (order.entitlement_type === "subscription") {
+    accessCode = generateAccessCode();
+    const days = order.duration_days || 30;
+    await env.DB.prepare(
+      `INSERT INTO subscriptions (id, order_id, product_id, email, access_code, status, expires_at)
+       VALUES (?, ?, ?, ?, ?, 'active', datetime('now', '+' || ? || ' days'))`,
+    )
+      .bind(crypto.randomUUID(), order.id, order.product_id, order.email, accessCode, days)
+      .run();
+  } else if (order.entitlement_type === "run_unlock" && order.run_id) {
+    await env.DB.prepare("UPDATE runs SET status = 'paid', paid_at = datetime('now') WHERE id = ?")
+      .bind(order.run_id)
+      .run();
+  } else if (order.entitlement_type === "upsell_letter" && order.run_id) {
+    await env.DB.prepare("UPDATE runs SET upsell_paid = 1 WHERE id = ?")
+      .bind(order.run_id)
+      .run();
+  }
+
+  await env.DB.prepare(
+    "UPDATE orders SET status = 'succeeded', access_code = ?, paid_at = datetime('now') WHERE id = ?",
+  )
+    .bind(accessCode, order.id)
+    .run();
+
+  return accessCode;
 }
 
 export default {
@@ -222,7 +268,7 @@ export default {
         const outSum = normalizeOutSum(rawOutSum);
         const invId = params.get("InvId") ?? "";
         const signature = params.get("SignatureValue") ?? "";
-        const isTest = params.get("IsTest") === "1";
+        const isTest = env.APP_ENV !== "production" && params.get("IsTest") === "1";
         const shp = collectShp(params);
 
         if (!outSum || !/^\d+$/.test(invId) || !/^[0-9a-f]{64}$/i.test(signature)) {
@@ -238,58 +284,20 @@ export default {
         }
 
         const order = await env.DB.prepare(
-          `SELECT o.id, o.product_id, o.run_id, o.email, o.amount_kopecks, o.status,
+          `SELECT o.id, o.product_id, o.run_id, o.email, o.amount_kopecks, o.status, o.is_test, o.access_code,
                   p.entitlement_type, p.duration_days
            FROM orders o
            JOIN products p ON p.id = o.product_id
            WHERE o.id = ?`,
         )
           .bind(Number(invId))
-          .first<{
-            id: number;
-            product_id: string;
-            run_id: string | null;
-            email: string;
-            amount_kopecks: number;
-            status: string;
-            entitlement_type: string;
-            duration_days: number | null;
-          }>();
+          .first<OrderFulfillRow>();
 
         if (!order || outSum !== kopecksToOutSum(order.amount_kopecks)) {
           return textResponse("order mismatch", 409);
         }
 
-        if (order.status !== "succeeded") {
-          let accessCode: string | null = null;
-
-          if (order.entitlement_type === "subscription") {
-            accessCode = generateAccessCode();
-            const days = order.duration_days || 30;
-            await env.DB.prepare(
-              `INSERT INTO subscriptions (id, order_id, product_id, email, access_code, status, expires_at)
-               VALUES (?, ?, ?, ?, ?, 'active', datetime('now', '+' || ? || ' days'))`,
-            )
-              .bind(crypto.randomUUID(), order.id, order.product_id, order.email, accessCode, days)
-              .run();
-          } else if (order.entitlement_type === "run_unlock" && order.run_id) {
-            await env.DB.prepare(
-              "UPDATE runs SET status = 'paid', paid_at = datetime('now') WHERE id = ?",
-            )
-              .bind(order.run_id)
-              .run();
-          } else if (order.entitlement_type === "upsell_letter" && order.run_id) {
-            await env.DB.prepare("UPDATE runs SET upsell_paid = 1 WHERE id = ?")
-              .bind(order.run_id)
-              .run();
-          }
-
-          await env.DB.prepare(
-            "UPDATE orders SET status = 'succeeded', access_code = ?, paid_at = datetime('now') WHERE id = ?",
-          )
-            .bind(accessCode, order.id)
-            .run();
-        }
+        await fulfillOrder(env, order);
 
         return textResponse(`OK${invId}`, 200);
       }
@@ -301,22 +309,35 @@ export default {
         const accessCode = url.searchParams.get("access_code") || "";
 
         if (orderId) {
-          const order = await env.DB.prepare(
-            `SELECT o.id, o.product_id, o.run_id, o.status, o.access_code, p.entitlement_type
+          let order = await env.DB.prepare(
+            `SELECT o.id, o.product_id, o.run_id, o.email, o.amount_kopecks, o.status, o.is_test, o.access_code,
+                    p.entitlement_type, p.duration_days
              FROM orders o JOIN products p ON p.id = o.product_id
              WHERE o.id = ?`,
           )
             .bind(Number(orderId))
-            .first<{
-              id: number;
-              product_id: string;
-              run_id: string | null;
-              status: string;
-              access_code: string | null;
-              entitlement_type: string;
-            }>();
+            .first<OrderFulfillRow>();
 
           if (!order) return jsonResponse(request, env, { error: "ORDER_NOT_FOUND" }, 404);
+
+          if (order.status !== "succeeded") {
+            // Резервное подтверждение по подписи SuccessURL (Пароль №1), если ResultURL ещё в пути.
+            const rawOutSum = url.searchParams.get("out_sum") ?? url.searchParams.get("OutSum") ?? "";
+            const sig1 = url.searchParams.get("signature_value") ?? url.searchParams.get("SignatureValue") ?? "";
+            const normalizedSum = normalizeOutSum(rawOutSum);
+            const useTest = env.APP_ENV !== "production" && order.is_test === 1;
+            const password1 = (useTest ? env.ROBOKASSA_TEST_PASSWORD_1 : env.ROBOKASSA_PASSWORD_1)?.trim() || "";
+            if (normalizedSum && /^[0-9a-f]{64}$/i.test(sig1) && password1 && normalizedSum === kopecksToOutSum(order.amount_kopecks)) {
+              const shp = collectShp(url.searchParams);
+              if (Object.keys(shp).length === 0 && order.run_id) shp.Shp_run = order.run_id;
+              const expectedSuccess = await successSignature(rawOutSum, String(order.id), password1, shp);
+              if (constantTimeEqual(sig1, expectedSuccess)) {
+                const code = await fulfillOrder(env, order);
+                order = { ...order, status: "succeeded", access_code: code };
+              }
+            }
+          }
+
           if (order.status !== "succeeded") {
             return jsonResponse(request, env, { status: order.status, ready: false });
           }
@@ -399,6 +420,69 @@ export default {
         }
 
         return jsonResponse(request, env, { error: "BAD_REQUEST" }, 400);
+      }
+
+      if (path === "/api/unlock-with-code" && request.method === "POST") {
+        const body = (await request.json().catch(() => ({}))) as {
+          access_code?: string;
+          run_id?: string;
+          client_token?: string;
+        };
+
+        const code = String(body.access_code || "").trim();
+        if (!/^\d{6}$/.test(code)) {
+          return jsonResponse(request, env, { error: "INVALID_CODE", message: "Введите 6-значный код доступа." }, 400);
+        }
+
+        const sub = await env.DB.prepare(
+          "SELECT id, product_id, status, expires_at FROM subscriptions WHERE access_code = ? AND status = 'active' AND expires_at > datetime('now')",
+        )
+          .bind(code)
+          .first<{ id: string; product_id: string; status: string; expires_at: string }>();
+
+        if (!sub) {
+          return jsonResponse(request, env, { error: "INVALID_CODE", message: "Код доступа не найден или срок его действия истёк." }, 404);
+        }
+
+        if (sub.product_id !== "all_access_999") {
+          return jsonResponse(
+            request,
+            env,
+            { error: "PLAN_NOT_ELIGIBLE", message: "Этот код открывает помощника в Telegram. Для сервисов на сайте нужен разовый платёж или абонемент за 999 ₽." },
+            403,
+          );
+        }
+
+        const run = await env.DB.prepare(
+          "SELECT id, kind, full_json, upsell_letter_json, status, upsell_paid FROM runs WHERE id = ? AND client_token = ?",
+        )
+          .bind(String(body.run_id || "").trim(), String(body.client_token || "").trim())
+          .first<{
+            id: string;
+            kind: string;
+            full_json: string;
+            upsell_letter_json: string | null;
+            status: string;
+            upsell_paid: number;
+          }>();
+
+        if (!run) {
+          return jsonResponse(request, env, { error: "NOT_FOUND", message: "Черновик не найден. Загрузите материал ещё раз." }, 404);
+        }
+
+        await env.DB.prepare("UPDATE runs SET status = 'paid', upsell_paid = 1, paid_at = COALESCE(paid_at, datetime('now')) WHERE id = ?")
+          .bind(run.id)
+          .run();
+
+        return jsonResponse(request, env, {
+          ready: true,
+          run_id: run.id,
+          kind: run.kind,
+          result: JSON.parse(run.full_json),
+          upsell_paid: true,
+          upsell_letter: run.upsell_letter_json ? JSON.parse(run.upsell_letter_json) : null,
+          subscription: sub,
+        });
       }
 
       if (path === "/api/upsell-letter" && request.method === "POST") {
