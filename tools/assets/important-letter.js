@@ -114,14 +114,40 @@
       localStorage.setItem('ded_active_run_id', runId);
       if (d.client_token) localStorage.setItem(`ded_client_token_${runId}`, d.client_token);
 
+      const pluralWord = (n, one, two, many) => {
+        const mod100 = n % 100;
+        const mod10 = n % 10;
+        if (mod100 >= 11 && mod100 <= 14) return many;
+        if (mod10 === 1) return one;
+        if (mod10 >= 2 && mod10 <= 4) return two;
+        return many;
+      };
+      const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
       const p = d.preview || {};
       document.getElementById('preview-title').textContent = p.subject ? `Тема: ${p.subject}` : 'Начало письма готово';
       document.getElementById('preview-opening').textContent = p.opening || '';
+      const missingWrap = document.getElementById('preview-missing-wrap');
+      const missingList = document.getElementById('preview-missing-list');
+      if (missingWrap && missingList) {
+        const missing = Array.isArray(p.missing_info) ? p.missing_info.filter(Boolean) : [];
+        if (missing.length) {
+          missingList.innerHTML = missing.map((item) => `<li>${esc(item)}</li>`).join('');
+          missingWrap.classList.remove('hidden');
+        } else {
+          missingList.innerHTML = '';
+          missingWrap.classList.add('hidden');
+        }
+      }
       const teaserList = document.getElementById('preview-teaser-list');
       if (teaserList) {
+        const argsCount = Number(p.arguments_count) || 3;
+        const checksCount = Number(p.checks_count) || 3;
+        const argsWord = pluralWord(argsCount, 'смысловой блок', 'смысловых блока', 'смысловых блоков');
+        const checksWord = pluralWord(checksCount, 'пункт', 'пункта', 'пунктов');
+        const keyPoints = Array.isArray(p.key_points) ? p.key_points.filter(Boolean) : [];
         teaserList.innerHTML = [
-          `<li>Полный текст письма без канцелярита (${p.arguments_count || 3} смысловых блока)</li>`,
-          `<li>Список приложений и что проверить перед отправкой (${p.checks_count || 3} пункта)</li>`,
+          `<li>Полный текст письма без канцелярита (${argsCount} ${argsWord}${keyPoints.length ? `: ${esc(keyPoints.slice(0, 2).join('; '))}` : ''})</li>`,
+          `<li>Список приложений и что проверить перед отправкой (${checksCount} ${checksWord})</li>`,
           '<li>Пошаговая подсказка, как отправить и зафиксировать обращение</li>',
         ].join('');
       }
@@ -175,7 +201,7 @@
     } catch (x) {
       pe.textContent = x instanceof Error ? x.message : 'Не удалось создать платёж.';
       btn.disabled = false;
-      btn.textContent = 'Открыть полный текст — 299 ₽';
+      btn.textContent = 'Открыть полный текст — 99 ₽';
     }
   });
 
@@ -183,13 +209,73 @@
   const codeInput = document.getElementById('letter-access-code');
   const codeErr = document.getElementById('letter-code-error');
   const codeBox = document.getElementById('letter-code-box');
-  if (codeInput) {
-    const saved = localStorage.getItem('ded_access_code') || '';
-    if (/^\d{6}$/.test(saved)) {
-      codeInput.value = saved;
-      if (codeBox) codeBox.open = true;
+  const freeBox = document.getElementById('letter-free-box');
+  const freeForm = document.getElementById('letter-free-form');
+  const freeEmail = document.getElementById('letter-free-email');
+  const freeSubmit = document.getElementById('letter-free-submit');
+  const freeErr = document.getElementById('letter-free-error');
+  const savedCode = localStorage.getItem('ded_access_code') || '';
+  const hasSavedCode = /^\d{6}$/.test(savedCode);
+
+  const syncLetterSubUi = () => {
+    const trialUsed = localStorage.getItem('ded_trial_used_letter') === '1';
+    if (freeBox) freeBox.classList.toggle('hidden', hasSavedCode || trialUsed);
+    if (hasSavedCode) {
+      const headerLogin = document.querySelector('a.header-action-link[href="/tools/login/"]');
+      if (headerLogin) headerLogin.textContent = 'Абонемент активен';
+      const banner = document.createElement('p');
+      banner.className = 'small';
+      banner.style.cssText = 'margin:0;padding:10px 14px;border-radius:10px;background:#eaf4ee;border:1px solid #b8d8c4;color:#11241e;font-weight:600';
+      banner.textContent = 'Код абонемента уже сохранён в этом браузере. После фрагмента сразу откройте полное письмо без оплаты.';
+      form.prepend(banner);
     }
+  };
+  syncLetterSubUi();
+
+  if (codeInput && hasSavedCode) {
+    codeInput.value = savedCode;
+    if (codeBox) codeBox.open = true;
   }
+
+  freeForm?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (freeErr) { freeErr.textContent = ''; freeErr.classList.add('hidden'); }
+    if (!freeForm.reportValidity()) return;
+    const email = String(freeEmail?.value || '').trim().toLowerCase();
+    const clientToken = runId ? (localStorage.getItem(`ded_client_token_${runId}`) || '') : '';
+    if (!runId || !clientToken) {
+      if (freeErr) { freeErr.textContent = 'Сначала подготовьте бесплатный фрагмент.'; freeErr.classList.remove('hidden'); }
+      return;
+    }
+    if (freeSubmit) { freeSubmit.disabled = true; freeSubmit.textContent = 'Открываем полное письмо…'; }
+    try {
+      const r = await fetch(`${apiUrl}/api/claim-free`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, run_id: runId, client_token: clientToken }),
+      });
+      const d = await r.json().catch(() => ({}));
+      if (r.status === 409) {
+        localStorage.setItem('ded_trial_used_letter', '1');
+        if (freeBox) freeBox.classList.add('hidden');
+        const pe = document.getElementById('important-letter-payment-error');
+        if (pe) pe.textContent = d.message || 'Бесплатное письмо для этой почты уже открывалось.';
+        const payEmail = document.getElementById('important-letter-email');
+        if (payEmail && !payEmail.value) payEmail.value = email;
+        return;
+      }
+      if (!r.ok || !d.ready) throw new Error(d.message || 'Не удалось открыть бесплатное письмо.');
+      localStorage.setItem('ded_trial_used_letter', '1');
+      fire('important_letter_free_claim', { run_id: runId });
+      location.assign(`/tools/payment/complete/?run_id=${encodeURIComponent(runId)}&mode=free`);
+    } catch (ex) {
+      if (freeErr) {
+        freeErr.textContent = ex instanceof Error ? ex.message : 'Ошибка открытия бесплатного письма.';
+        freeErr.classList.remove('hidden');
+      }
+      if (freeSubmit) { freeSubmit.disabled = false; freeSubmit.textContent = 'Открыть 1-е полное письмо бесплатно'; }
+    }
+  });
   codeForm?.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (codeErr) { codeErr.textContent = ''; codeErr.classList.add('hidden'); }

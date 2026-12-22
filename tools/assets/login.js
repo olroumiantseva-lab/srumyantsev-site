@@ -5,6 +5,8 @@
   const errorBox = document.getElementById('login-error');
   const successBox = document.getElementById('login-success');
   const statusText = document.getElementById('login-status-text');
+  const webActions = document.getElementById('login-web-actions');
+  const tgActions = document.getElementById('login-tg-actions');
   const submit = form.querySelector('button[type="submit"]');
   const logoutBtn = document.getElementById('login-logout');
 
@@ -42,6 +44,11 @@
       form.classList.add('hidden');
       const exp = String(data.subscription.expires_at || '').slice(0, 10);
       statusText.textContent = `${productLabel(data.subscription.product_id)}. Действует до ${exp || 'конца периода'}. Код сохранён в этом браузере.`;
+      const hasWebAccess = data.subscription.product_id === 'all_access_999';
+      const tgBtn = document.getElementById('login-tg-btn');
+      if (tgBtn && data.bot_url) tgBtn.href = data.bot_url;
+      webActions?.classList.toggle('hidden', !hasWebAccess);
+      tgActions?.classList.toggle('hidden', hasWebAccess);
       successBox.classList.remove('hidden');
       successBox.focus();
     } catch (err) {

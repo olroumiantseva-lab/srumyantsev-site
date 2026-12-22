@@ -25,7 +25,7 @@
   <div class="calm-guide-cta" style="margin:0;">
     <span class="section-kicker">Нужен результат прямо сейчас</span>
     <h2>Готовые сервисы без настройки запросов</h2>
-    <p>Загрузите фото договора, квитанции или письма — бесплатный фрагмент откроется сразу, полный разбор или письмо стоит 299 ₽.</p>
+    <p>Загрузите фото договора, квитанции или письма — первый полный разбор и первое письмо бесплатно, далее 99 ₽.</p>
     <div class="calm-guide-cta-actions">
       <a class="button" href="/tools/document/?from=guides&amp;placement=top">Разобрать документ →</a>
       <a class="button button-light" href="/tools/important-letter/?from=guides&amp;placement=top">Написать письмо</a>
@@ -35,7 +35,40 @@
 </div>
 </section>
 <section class="band band-cream" style="padding-bottom:24px;"><div class="task-picker shell" id="tasks" aria-labelledby="task-picker-title" style="border-top:0;padding:0;">
-  <p class="section-kicker">По задаче</p><h2 id="task-picker-title">Или выберите, что хотите сделать</h2>
+  <p class="section-kicker">Подбор за 10 секунд</p>
+  <h2 id="task-picker-title">Что у вас сейчас под рукой?</h2>
+  <p class="task-picker-lead" style="max-width:none;">Выберите жизненную ситуацию, введите слово в поиск или выберите раздел ниже.</p>
+  <div class="situation-grid" role="group" aria-label="Подбор гайда по ситуации">
+    <button type="button" class="situation-card" data-situation="docs" aria-pressed="false">
+      <span class="situation-tag">Бумаги и здоровье</span>
+      <strong>Есть бумага, фото или заключение врача</strong>
+      <small>Рецепты, анализы, инструкции к лекарствам, договоры, квитанции и непонятные письма</small>
+    </button>
+    <button type="button" class="situation-card" data-situation="safety" aria-pressed="false">
+      <span class="situation-tag">Ответы и защита</span>
+      <strong>Написать письмо или проверить сомнительное</strong>
+      <small>Обращения в банк и ведомства, звонки мошенников, дипфейки и проверка фактов</small>
+    </button>
+    <button type="button" class="situation-card" data-situation="start" aria-pressed="false">
+      <span class="situation-tag">С самого нуля</span>
+      <strong>Впервые открываю нейросеть</strong>
+      <small>Какой сервис выбрать, как диктовать с телефона и как задавать точные вопросы</small>
+    </button>
+    <button type="button" class="situation-card" data-situation="work" aria-pressed="false">
+      <span class="situation-tag">Работа и расчёты</span>
+      <strong>Работа, деньги, таблицы и длинные файлы</strong>
+      <small>Сметы, тарифы, резюме, длинные PDF, формулы и своя система работы</small>
+    </button>
+  </div>
+  <div class="guide-search-row">
+    <label class="visually-hidden" for="guide-search-input">Поиск по гайдам</label>
+    <input type="search" id="guide-search-input" class="guide-search-input" placeholder="Поиск по слову: врач, договор, Алиса, мошенники, ремонт…" autocomplete="off">
+    <button type="button" id="guide-search-clear" class="guide-search-clear" hidden>Очистить</button>
+  </div>
+  <div class="guide-quick-toggles" role="group" aria-label="Быстрый отбор">
+    <button type="button" class="guide-toggle-btn" data-quick-toggle="route" aria-pressed="false">Только пошаговые маршруты</button>
+    <button type="button" class="guide-toggle-btn" data-quick-toggle="fast" aria-pressed="false">До 12 минут</button>
+  </div>
   <div class="guide-filters" role="group" aria-label="Фильтр гайдов по категории">
     <button type="button" data-filter="all" aria-pressed="true">Все</button>
     <button type="button" data-filter="Для жизни" aria-pressed="false">Для жизни</button>
@@ -46,7 +79,14 @@
     <button type="button" data-filter="Система работы" aria-pressed="false">Система работы</button>
     <button type="button" data-filter="Начать с ИИ" aria-pressed="false">Начать с ИИ</button>
   </div>
-  <p class="filter-status" aria-live="polite">Показаны все 69 гайдов</p>
+  <div class="filter-status-row">
+    <p class="filter-status" aria-live="polite">Показаны все 69 гайдов</p>
+    <button type="button" class="filter-reset-link" id="guide-reset-all" hidden>Показать все 69</button>
+  </div>
+  <div class="guide-empty-state" id="guide-empty-state" hidden>
+    <p>По такому запросу ничего не нашлось. Попробуйте другое слово или сбросьте отбор.</p>
+    <button type="button" class="button button-small" id="guide-empty-reset">Показать все 69 гайдов</button>
+  </div>
 </div></section>
 <div class="guide-catalog" data-guide-catalog><section class="guide-level shell" id="level-0" aria-labelledby="level-0-title">
   <header class="level-heading">
@@ -573,9 +613,9 @@
 <section class="band band-sand"><div class="practicum-catalog shell" aria-labelledby="tools-catalog-title" style="padding:0;">
   <header><p class="section-kicker">Попробовать на своём документе</p><h2 class="screen-title" id="tools-catalog-title">Сервисы</h2><p>Если задача уже конкретная, можно не искать подходящий промпт, а сразу получить результат.</p></header>
   <div class="practicum-grid">
-    <article><h3><a href="/tools/document/?from=guides&amp;placement=services">Разобрать документ онлайн</a></h3><p>Договор, письмо, уведомление, фото или скан: смысл, сроки, суммы, риски и следующие шаги. От 299 ₽.</p><a class="text-link" href="/tools/document/?from=guides&amp;placement=services">Разобрать документ →</a></article>
-    <article><h3><a href="/tools/important-letter/?from=guides&amp;placement=services">Составить важное письмо</a></h3><p>Претензия, обращение или деловой ответ по вашим фактам — 299 ₽ (или 99 ₽ к разобранному документу).</p><a class="text-link" href="/tools/important-letter/?from=guides&amp;placement=services">Составить письмо →</a></article>
-    <article><h3><a href="/tools/subscription/?from=guides&amp;placement=services">Абонемент «Дед, помоги»</a></h3><p>Помощник в Telegram на 30 дней (299 ₽) или полный доступ на сайте и в Telegram (999 ₽).</p><a class="text-link" href="/tools/subscription/?from=guides&amp;placement=services">Выбрать тариф →</a></article>
+    <article><h3><a href="/tools/document/?from=guides&amp;placement=services">Разобрать документ онлайн</a></h3><p>Договор, письмо, уведомление, фото или скан: смысл, сроки, суммы, риски и следующие шаги. Первый разбор бесплатно, далее 99 ₽.</p><a class="text-link" href="/tools/document/?from=guides&amp;placement=services">Разобрать документ →</a></article>
+    <article><h3><a href="/tools/important-letter/?from=guides&amp;placement=services">Составить важное письмо</a></h3><p>Претензия, обращение или деловой ответ по вашим фактам — первое письмо бесплатно, далее 99 ₽.</p><a class="text-link" href="/tools/important-letter/?from=guides&amp;placement=services">Составить письмо →</a></article>
+    <article><h3><a href="/tools/subscription/?from=guides&amp;placement=services">Абонемент «Дед, помоги»</a></h3><p>Помощник в Telegram на 30 дней (399 ₽) или полный доступ на сайте и в Telegram (999 ₽).</p><a class="text-link" href="/tools/subscription/?from=guides&amp;placement=services">Выбрать тариф →</a></article>
   </div>
 </div></section>
 <section class="band band-cream"><div class="practicum-catalog shell" aria-labelledby="practicum-catalog-title" style="padding:0;">
