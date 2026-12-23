@@ -54,6 +54,7 @@ CREATE TABLE IF NOT EXISTS orders (
   status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'succeeded', 'failed', 'expired')),
   is_test INTEGER NOT NULL DEFAULT 0,
   access_code TEXT,
+  tg_chat_id TEXT,
   created_at TEXT NOT NULL DEFAULT (datetime('now')),
   paid_at TEXT
 );
@@ -96,6 +97,9 @@ CREATE TABLE IF NOT EXISTS telegram_trials (
 CREATE TABLE IF NOT EXISTS telegram_sessions (
   telegram_user_id TEXT PRIMARY KEY,
   mode TEXT NOT NULL DEFAULT 'document' CHECK (mode IN ('document', 'letter')),
+  email TEXT,
+  awaiting_state TEXT,
+  pending_json TEXT,
   last_run_id TEXT,
   last_update_id INTEGER,
   updated_at TEXT NOT NULL DEFAULT (datetime('now'))

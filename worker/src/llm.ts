@@ -1,7 +1,13 @@
+export type AnalyzeFile = {
+  filename: string;
+  fileData: string; // data:application/pdf;base64,...
+};
+
 export type AnalyzeInput = {
   kind: "document" | "letter";
   text: string;
   images: string[]; // data:image/...;base64,...
+  files?: AnalyzeFile[];
   userContext: string;
 };
 
@@ -131,6 +137,15 @@ function buildUserContent(input: AnalyzeInput, extraPrompt: string) {
   for (const img of input.images.slice(0, 10)) {
     if (typeof img === "string" && img.startsWith("data:image/")) {
       parts.push({ type: "input_image", image_url: img });
+    }
+  }
+  for (const file of (input.files || []).slice(0, 3)) {
+    if (file && typeof file.fileData === "string" && file.fileData.startsWith("data:application/pdf;base64,")) {
+      parts.push({
+        type: "input_file",
+        filename: file.filename || "document.pdf",
+        file_data: file.fileData,
+      });
     }
   }
   return parts;

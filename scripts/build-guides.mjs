@@ -125,9 +125,9 @@ function buildCatalog() {
   const catalogPath = path.join(root, "guides", "index.html");
   let current = fs.readFileSync(catalogPath, "utf8");
   const catalogBlock = `<div class="guide-catalog" data-guide-catalog>${[0, 1, 2].map(levelSection).join("\n")}</div>`;
-  if (/<div class="guide-catalog" data-guide-catalog>[\s\S]*?<\/div>\s*(?=<section class="band|<section class="practicum-catalog)/.test(current)) {
+  if (/<div class="guide-catalog" data-guide-catalog>[\s\S]*?<\/div>\s*(?=<\/section>|<section class="band|<section class="practicum-catalog)/.test(current)) {
     current = current.replace(
-      /<div class="guide-catalog" data-guide-catalog>[\s\S]*?<\/div>\s*(?=<section class="band|<section class="practicum-catalog)/,
+      /<div class="guide-catalog" data-guide-catalog>[\s\S]*?<\/div>\s*(?=<\/section>|<section class="band|<section class="practicum-catalog)/,
       `${catalogBlock}\n`,
     );
     current = current.replace(

@@ -1,16 +1,14 @@
 import {
-  buildSmzReceipt,
   collectShp,
   constantTimeEqual,
   kopecksToOutSum,
   normalizeOutSum,
-  paymentSignature,
-  type ProductRow,
   resultSignature,
   successSignature,
 } from "./robokassa.ts";
 import { runDocumentAnalysis, runLetterDraft } from "./llm.ts";
-import { handleTelegramWebhook } from "./telegram.ts";
+import { createCheckoutOrder } from "./orders.ts";
+import { deliverTelegramOrder, handleTelegramWebhook } from "./telegram.ts";
 
 export interface Env {
   DB: D1Database;
@@ -94,11 +92,12 @@ type OrderFulfillRow = {
   status: string;
   is_test?: number;
   access_code?: string | null;
+  tg_chat_id?: string | null;
   entitlement_type: string;
   duration_days: number | null;
 };
 
-async function fulfillOrder(env: Env, order: OrderFulfillRow): Promise<string | null> {
+async function fulfillOrder(env: Env, order: OrderFulfillRow, ctx?: ExecutionContext): Promise<string | null> {
   if (order.status === "succeeded") return order.access_code ?? null;
 
   let accessCode: string | null = null;
@@ -126,6 +125,17 @@ async function fulfillOrder(env: Env, order: OrderFulfillRow): Promise<string | 
   )
     .bind(accessCode, order.id)
     .run();
+
+  if (order.tg_chat_id) {
+    const deliver = deliverTelegramOrder(env, order, accessCode).catch((err) => {
+      console.error("Telegram delivery error:", err instanceof Error ? err.message : String(err));
+    });
+    if (ctx && typeof ctx.waitUntil === "function") {
+      ctx.waitUntil(deliver);
+    } else {
+      await deliver;
+    }
+  }
 
   return accessCode;
 }
@@ -223,63 +233,16 @@ export default {
           return jsonResponse(request, env, { error: "INVALID_EMAIL", message: "Проверьте адрес электронной почты для чека." }, 400);
         }
 
-        const product = await env.DB.prepare(
-          "SELECT id, name, receipt_name, amount_kopecks, currency, entitlement_type, duration_days, active FROM products WHERE id = ? AND active = 1",
-        )
-          .bind(productId)
-          .first<ProductRow>();
-
-        if (!product) {
-          return jsonResponse(request, env, { error: "PRODUCT_NOT_FOUND", message: "Выбранный тариф не найден." }, 404);
+        const checkout = await createCheckoutOrder(env, { email, productId, runId });
+        if (!checkout.ok) {
+          return jsonResponse(request, env, { error: checkout.error, message: checkout.message }, checkout.status);
         }
-
-        if (product.entitlement_type === "run_unlock" || product.entitlement_type === "upsell_letter") {
-          if (!runId) {
-            return jsonResponse(request, env, { error: "RUN_REQUIRED", message: "Сначала загрузите документ или опишите ситуацию." }, 400);
-          }
-          const runRow = await env.DB.prepare("SELECT id FROM runs WHERE id = ?").bind(runId).first<{ id: string }>();
-          if (!runRow) {
-            return jsonResponse(request, env, { error: "RUN_NOT_FOUND", message: "Черновик не найден. Загрузите документ ещё раз." }, 404);
-          }
-        }
-
-        const isTest = env.APP_ENV !== "production";
-        const login = env.ROBOKASSA_MERCHANT_LOGIN?.trim() || "";
-        const password1 = (isTest ? env.ROBOKASSA_TEST_PASSWORD_1 : env.ROBOKASSA_PASSWORD_1)?.trim() || "";
-        if (!login || !password1) {
-          return jsonResponse(request, env, { error: "SERVER_CONFIG", message: "Оплата пока не настроена." }, 500);
-        }
-
-        const insertResult = await env.DB.prepare(
-          `INSERT INTO orders (product_id, run_id, email, amount_kopecks, status, is_test)
-           VALUES (?, ?, ?, ?, 'pending', ?)`,
-        )
-          .bind(product.id, runId, email, product.amount_kopecks, isTest ? 1 : 0)
-          .run();
-
-        const orderId = String(insertResult.meta.last_row_id);
-        const outSum = kopecksToOutSum(product.amount_kopecks);
-        const receipt = buildSmzReceipt(product.receipt_name, product.amount_kopecks);
-        const encodedReceipt = encodeURIComponent(receipt);
-        const shp = runId ? { Shp_run: runId } : {};
-
-        const signature = await paymentSignature(login, outSum, orderId, password1, encodedReceipt, shp);
-        const paymentUrl = new URL("https://auth.robokassa.ru/Merchant/Index.aspx");
-        paymentUrl.searchParams.set("MerchantLogin", login);
-        paymentUrl.searchParams.set("OutSum", outSum);
-        paymentUrl.searchParams.set("InvId", orderId);
-        paymentUrl.searchParams.set("Description", product.name);
-        paymentUrl.searchParams.set("Email", email);
-        paymentUrl.searchParams.set("Receipt", encodedReceipt);
-        for (const [k, v] of Object.entries(shp)) paymentUrl.searchParams.set(k, v);
-        paymentUrl.searchParams.set("SignatureValue", signature);
-        if (isTest) paymentUrl.searchParams.set("IsTest", "1");
 
         return jsonResponse(request, env, {
-          payment_url: paymentUrl.toString(),
-          order_id: orderId,
-          product_id: product.id,
-          amount_kopecks: product.amount_kopecks,
+          payment_url: checkout.payment_url,
+          order_id: checkout.order_id,
+          product_id: checkout.product_id,
+          amount_kopecks: checkout.amount_kopecks,
         });
       }
 
@@ -309,7 +272,7 @@ export default {
         }
 
         const order = await env.DB.prepare(
-          `SELECT o.id, o.product_id, o.run_id, o.email, o.amount_kopecks, o.status, o.is_test, o.access_code,
+          `SELECT o.id, o.product_id, o.run_id, o.email, o.amount_kopecks, o.status, o.is_test, o.access_code, o.tg_chat_id,
                   p.entitlement_type, p.duration_days
            FROM orders o
            JOIN products p ON p.id = o.product_id
@@ -322,7 +285,7 @@ export default {
           return textResponse("order mismatch", 409);
         }
 
-        await fulfillOrder(env, order);
+        await fulfillOrder(env, order, ctx);
 
         return textResponse(`OK${invId}`, 200);
       }
@@ -335,7 +298,7 @@ export default {
 
         if (orderId) {
           let order = await env.DB.prepare(
-            `SELECT o.id, o.product_id, o.run_id, o.email, o.amount_kopecks, o.status, o.is_test, o.access_code,
+            `SELECT o.id, o.product_id, o.run_id, o.email, o.amount_kopecks, o.status, o.is_test, o.access_code, o.tg_chat_id,
                     p.entitlement_type, p.duration_days
              FROM orders o JOIN products p ON p.id = o.product_id
              WHERE o.id = ?`,
@@ -357,7 +320,7 @@ export default {
               if (Object.keys(shp).length === 0 && order.run_id) shp.Shp_run = order.run_id;
               const expectedSuccess = await successSignature(rawOutSum, String(order.id), password1, shp);
               if (constantTimeEqual(sig1, expectedSuccess)) {
-                const code = await fulfillOrder(env, order);
+                const code = await fulfillOrder(env, order, ctx);
                 order = { ...order, status: "succeeded", access_code: code };
               }
             }
