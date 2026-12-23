@@ -1117,7 +1117,7 @@ pre {
     display: block;
     position: relative;
     width: 100%;
-    height: clamp(200px, 46vw, 310px);
+    height: clamp(230px, 58vw, 320px);
     overflow: hidden;
     background: #11241e;
   }
@@ -1127,6 +1127,8 @@ pre {
     height: 100%;
     object-fit: cover;
     object-position: right center;
+    transform: scale(1.58);
+    transform-origin: 90% 24%;
     display: block;
   }
 
