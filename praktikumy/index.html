@@ -4,31 +4,59 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Практикумы по нейросетям для начинающих | Дед попался в нейросети</title>
-  <meta name="description" content="Практические занятия по нейросетям: от первой задачи до готового результата за 20 минут без программирования.">
+  <meta name="description" content="Практические занятия по нейросетям: от первой задачи до готового результата за 20 минут без программирования и технических навыков.">
   <meta name="author" content="Сергей Румянцев">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://srumyantsev.ru/praktikumy/">
   <meta property="og:title" content="Практикумы по нейросетям для начинающих">
-  <meta property="og:description" content="Реальные задачи и полезный результат без технического тумана.">
+  <meta property="og:description" content="Короткие занятия на 20 минут, которые принесут конкретный результат без программирования и технических навыков.">
   <meta property="og:url" content="https://srumyantsev.ru/praktikumy/">
+  <meta property="og:site_name" content="Дед попался в нейросети">
+  <meta property="og:locale" content="ru_RU">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://srumyantsev.ru/logo.png">
+  <meta property="og:image" content="https://srumyantsev.ru/praktikumy-hero-bg.jpg">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/_next/static/chunks/0d8c_t_b4bnrr.css">
-  <link rel="stylesheet" href="/calm-design.css?v=4">
+  <link rel="stylesheet" href="/calm-design.css?v=5">
+  <link rel="stylesheet" href="/guides/guides.css?v=6">
   <link rel="stylesheet" href="/mobile-nav.css?v=2">
   <link rel="stylesheet" href="/site-footer.css?v=2">
   <link rel="stylesheet" href="/back-to-top.css?v=2">
   <style>
     .pr-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 24px; }
-    .pr-list { display: grid; gap: 10px; padding-left: 20px; margin: 16px 0 0; }
-    @media (max-width: 860px) { .pr-grid { grid-template-columns: 1fr; } }
+    .pr-dark-band .screen-title,
+    .pr-dark-band .section-lead { color: #ffffff; }
+    .pr-dark-band .section-lead { color: rgba(250, 249, 246, 0.86); }
+    .pr-dark-band .service-card { background: #ffffff; color: var(--ink); }
+    .pr-guides-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+    .pr-guide-link {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 20px 22px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      text-decoration: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .pr-guide-link:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-sm);
+      text-decoration: none;
+    }
+    .pr-guide-link strong { font-size: 18px; line-height: 1.35; color: var(--ink); }
+    .pr-guide-link span { font-size: 15px; font-weight: 600; color: var(--accent); }
+    @media (max-width: 900px) {
+      .pr-grid,
+      .pr-guides-grid { grid-template-columns: 1fr; }
+    }
   </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://srumyantsev.ru/"},{"@type":"ListItem","position":2,"name":"Практикумы","item":"https://srumyantsev.ru/praktikumy/"}]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Практикумы по нейросетям для начинающих","description":"Практические занятия по нейросетям: от первой задачи до готового результата без программирования.","url":"https://srumyantsev.ru/praktikumy/","inLanguage":"ru-RU","author":{"@type":"Person","@id":"https://srumyantsev.ru/#author","name":"Сергей Румянцев"},"mainEntity":{"@type":"ItemList","numberOfItems":3,"itemListElement":[{"@type":"ListItem","position":1,"name":"Нейросети после 45: первый рабочий результат за 20 минут","url":"https://srumyantsev.ru/neyroseti-posle-45-pervyy-rezultat/"},{"@type":"ListItem","position":2,"name":"Разбор непонятного документа","url":"https://srumyantsev.ru/razbor-neponyatnogo-dokumenta/"},{"@type":"ListItem","position":3,"name":"Телефон вместо клавиатуры","url":"https://srumyantsev.ru/telefon-vmesto-klaviatury/"}]}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Практикумы по нейросетям для начинающих","description":"Практические занятия по нейросетям: от первой задачи до готового результата за 20 минут без программирования и технических навыков.","url":"https://srumyantsev.ru/praktikumy/","inLanguage":"ru-RU","author":{"@type":"Person","@id":"https://srumyantsev.ru/#author","name":"Сергей Румянцев"},"mainEntity":{"@type":"ItemList","numberOfItems":3,"itemListElement":[{"@type":"ListItem","position":1,"name":"Нейросети после 45: первый рабочий результат за 20 минут","url":"https://srumyantsev.ru/neyroseti-posle-45-pervyy-rezultat/"},{"@type":"ListItem","position":2,"name":"Разбор непонятного документа","url":"https://srumyantsev.ru/razbor-neponyatnogo-dokumenta/"},{"@type":"ListItem","position":3,"name":"Телефон вместо клавиатуры","url":"https://srumyantsev.ru/telefon-vmesto-klaviatury/"}]}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Сколько времени нужно на один практикум?","acceptedAnswer":{"@type":"Answer","text":"Около 20 минут. Вы не слушаете длинные лекции, а сразу берёте свою задачу, копируете готовый запрос и проверяете результат по короткому чек-листу."}},{"@type":"Question","name":"С какого практикума лучше начать новичку?","acceptedAnswer":{"@type":"Answer","text":"Начните с практикума №01 «Нейросети после 45: первый результат». На нём вы выберете подходящий сервис и решите первую рабочую задачу за 20 минут."}},{"@type":"Question","name":"Нужно ли платить за практикумы или регистрироваться?","acceptedAnswer":{"@type":"Answer","text":"Нет. Все три практикума бесплатны и открываются сразу без регистрации."}},{"@type":"Question","name":"Что делать, если документ нужно разобрать срочно, а времени на практикум нет?","acceptedAnswer":{"@type":"Answer","text":"Переходите в готовый сервис «Дед, помоги» — загрузите фото, PDF или Word, и сервис сразу выделит сроки, суммы, риски и план действий. Первая задача бесплатна, далее 99 ₽."}},{"@type":"Question","name":"Куда идти после того, как я прошёл все три практикума?","acceptedAnswer":{"@type":"Answer","text":"Откройте каталог из 69 гайдов и выберите задачи под свою повседневную жизнь, документы или работу — либо подключите абонемент «Дед, помоги» на 30 дней."}}]}</script>
 </head>
 <body>
   <header class="site-header shell">
@@ -40,103 +68,195 @@
       <a href="/tools/">Сервисы</a>
       <a href="/guides/">Гайды</a>
       <a href="/praktikumy/" aria-current="page">Практикумы</a>
-      <a href="/#author">Об авторе</a>
+      <a href="/#author">Автор</a>
     </nav>
     <div class="header-socials">
-      <a class="button button-small" href="https://t.me/ded_popalsya">Telegram <span aria-hidden="true">↗</span></a>
-      <a class="button button-small button-max" href="https://max.ru/join/D6iTBUffMFp98WsB6lSodWuDk2LDzMGjj2C2SwNKSqg">MAX <span aria-hidden="true">↗</span></a>
+      <a class="button button-small" href="https://t.me/ded_popalsya" rel="noopener">Telegram <span aria-hidden="true">↗</span></a>
+      <a class="button button-small button-max" href="https://max.ru/join/D6iTBUffMFp98WsB6lSodWuDk2LDzMGjj2C2SwNKSqg" rel="noopener">MAX <span aria-hidden="true">↗</span></a>
     </div>
   </header>
 
   <main>
-    <section class="subpage-hero">
+    <section class="subpage-hero has-cover" style="--hero-cover: url('/praktikumy-hero-bg.jpg');">
+      <div class="subpage-hero-mobile-media" aria-hidden="true"><img src="/praktikumy-hero-bg.jpg" alt="" width="1280" height="720" decoding="async"></div>
       <div class="shell">
-        <span class="eyebrow">Сделать своими руками · бесплатно</span>
+        <span class="eyebrow">Без программирования и технических навыков</span>
         <h1>Практикумы по&nbsp;нейросетям<span class="hero-h1-accent">результат за&nbsp;20&nbsp;минут</span></h1>
-        <p class="hero-copy">Не&nbsp;смотреть теорию ради галочки. Берём реальную жизненную задачу, проходим по&nbsp;шагам и&nbsp;проверяем готовый ответ.</p>
+        <p class="hero-copy">Короткие занятия на&nbsp;20&nbsp;минут, которые принесут конкретный результат. Выберите задачу и&nbsp;пройдите её по&nbsp;шагам.</p>
         <div class="hero-actions">
-          <a class="button" href="/neyroseti-posle-45-pervyy-rezultat/">Начать с&nbsp;практикума №01 →</a>
-          <a class="button button-ghost" href="/tools/">Или сразу в&nbsp;готовые сервисы</a>
+          <a class="button" href="#list">Выбрать практикум →</a>
+          <a class="button button-ghost" href="#path">Как это устроено</a>
         </div>
       </div>
     </section>
 
-    <section class="band band-cream">
+    <section class="band band-cream band-screen" id="path" aria-labelledby="path-title">
       <div class="shell">
-        <span class="section-kicker">Как это устроено</span>
-        <h2 class="screen-title">Три шага на&nbsp;одном занятии</h2>
+        <span class="section-kicker">Шаг 1 · Ваш путь</span>
+        <h2 class="screen-title" id="path-title">От первого открытия до готового результата</h2>
+        <p class="section-lead">Вы точно знаете, где находитесь сейчас, какой шаг сделать дальше и&nbsp;что получите в&nbsp;конце занятия.</p>
         <div class="steps-timeline">
           <article class="step-item">
             <span class="step-num">01</span>
-            <h3>Выбираете свою задачу</h3>
-            <p>Не&nbsp;абстрактный пример, а&nbsp;то, что нужно именно вам сегодня: письмо, документ или&nbsp;вопрос голосом.</p>
+            <h3>Определяете задачу</h3>
+            <p>Берёте то, что нужно именно сегодня: первый запуск нейросети, разбор непонятного документа или&nbsp;работа голосом с&nbsp;телефона.</p>
           </article>
           <article class="step-item">
             <span class="step-num">02</span>
-            <h3>Повторяете по&nbsp;шаблону</h3>
-            <p>Копируете готовый запрос одной кнопкой и&nbsp;подставляете свои данные за&nbsp;5&nbsp;минут.</p>
+            <h3>Проходите по&nbsp;шагам</h3>
+            <p>Копируете готовый запрос одной кнопкой, подставляете свои данные и&nbsp;сразу видите ответ без&nbsp;сложных настроек.</p>
           </article>
           <article class="step-item">
             <span class="step-num">03</span>
-            <h3>Проверяете результат</h3>
-            <p>Смотрите, где нейросеть справилась, а&nbsp;что стоит уточнить по&nbsp;короткому чек-листу.</p>
+            <h3>Проверяете и&nbsp;забираете схему</h3>
+            <p>Проверяете результат по&nbsp;короткому чек-листу и&nbsp;оставляете себе рабочую схему для&nbsp;похожих задач.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="band band-sand" id="list">
+    <section class="band band-dark task-picker-band pr-dark-band band-screen" id="list" aria-labelledby="list-title">
       <div class="shell">
-        <span class="section-kicker">Три практикума по порядку</span>
-        <h2 class="screen-title">Идите от&nbsp;первого шага к&nbsp;свободному использованию</h2>
+        <span class="section-kicker">Шаг 2 · Выбор занятия</span>
+        <h2 class="screen-title" id="list-title">Три практикума по&nbsp;порядку</h2>
+        <p class="section-lead">Идите от&nbsp;первого простого результата к&nbsp;уверенной работе с&nbsp;документами и&nbsp;телефоном.</p>
         <div class="pr-grid">
           <article class="service-card">
             <span class="service-price">Практикум №01 · 20&nbsp;минут</span>
-            <h3>Нейросети после&nbsp;45: первый рабочий результат</h3>
-            <p>Выберете нейросеть без&nbsp;VPN и&nbsp;сложных настроек, дадите первую задачу и&nbsp;проверите ответ.</p>
+            <h3>Нейросети после&nbsp;45: первый результат</h3>
+            <p>Выберите сервис и&nbsp;решите первую рабочую задачу за&nbsp;20&nbsp;минут.</p>
             <a class="service-link" href="/neyroseti-posle-45-pervyy-rezultat/">Открыть практикум №01 →</a>
           </article>
 
           <article class="service-card">
             <span class="service-price">Практикум №02 · 20&nbsp;минут</span>
             <h3>Разбор непонятного документа</h3>
-            <p>Приносите своё письмо, договор или&nbsp;квитанцию&nbsp;— получаете понятную выжимку и&nbsp;план действий.</p>
+            <p>Разберите письмо, договор или&nbsp;квитанцию за&nbsp;20&nbsp;минут.</p>
             <a class="service-link" href="/razbor-neponyatnogo-dokumenta/">Открыть практикум №02 →</a>
           </article>
 
           <article class="service-card">
             <span class="service-price">Практикум №03 · 20&nbsp;минут</span>
             <h3>Телефон вместо клавиатуры</h3>
-            <p>Настраиваете телефон и&nbsp;решаете три бытовые задачи голосом и&nbsp;фотографией, не&nbsp;набирая текст.</p>
+            <p>Настройте телефон и&nbsp;выполните три простых задания с&nbsp;помощью голоса и&nbsp;камеры за&nbsp;20&nbsp;минут.</p>
             <a class="service-link" href="/telefon-vmesto-klaviatury/">Открыть практикум №03 →</a>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="band band-cream" aria-labelledby="before-practice-title">
+    <section class="band band-cream band-screen" id="services" aria-labelledby="pr-services-title">
       <div class="shell">
-        <span class="section-kicker">Если совсем с нуля</span>
-        <h2 class="screen-title" id="before-practice-title">Пять базовых гайдов перед практикой</h2>
-        <p class="section-lead">Если хочется сначала спокойно прочитать основы: выбрать нейросеть, посмотреть примеры задач и научиться проверять ответы.</p>
-        <ul class="pr-list">
-          <li><a href="/kakuyu-neyroset-vybrat-2026/">Какую нейросеть выбрать в 2026 году</a></li>
-          <li><a href="/10-zadach-dlya-chatgpt-na-kazhdyy-den/">10 задач, которые можно отдать ChatGPT уже сегодня</a></li>
-          <li><a href="/kak-razgovarivat-s-ii-chtoby-poluchat-luchshie-otvety/">Как разговаривать с ИИ, чтобы получать лучшие ответы</a></li>
-          <li><a href="/kak-proverit-ne-sovrala-li-neyroset/">Как проверить, не соврала ли нейросеть</a></li>
-          <li><a href="/kak-obyasnit-neponyatnoe-pismo-s-pomoshchyu-ii/">Как объяснить непонятное письмо с помощью ИИ</a></li>
-        </ul>
+        <div class="guides-services-header">
+          <div>
+            <p class="section-kicker">Некогда разбираться с нейросетями?</p>
+            <h2 class="screen-title" id="pr-services-title">Готовые сервисы «Дед, помоги»</h2>
+            <p>Если документ или&nbsp;задачу нужно решить прямо сейчас, выберите готовый сервис. Первая задача бесплатна, сервис без&nbsp;автосписаний.</p>
+          </div>
+          <a class="text-link" href="/tools/?from=praktikumy&amp;placement=services">Все сервисы →</a>
+        </div>
+        <div class="services-bento">
+          <article class="service-card">
+            <span class="service-price">1-й разбор бесплатно · далее 99&nbsp;₽</span>
+            <h3>Разбор документов</h3>
+            <p>Договор, квитанция, справка, письмо из&nbsp;банка или&nbsp;ведомства. Объясним простыми словами, подскажем сроки, суммы, риски и&nbsp;план действий.</p>
+            <a class="service-link" href="/tools/document/?from=praktikumy&amp;placement=services">Разобрать документ →</a>
+          </article>
+          <article class="service-card">
+            <span class="service-price">1-е письмо бесплатно · далее 99&nbsp;₽</span>
+            <h3>Важное письмо</h3>
+            <p>Претензия, обращение в&nbsp;УК, банк, магазин или&nbsp;ведомство.</p>
+            <a class="service-link" href="/tools/important-letter/?from=praktikumy&amp;placement=services">Составить письмо →</a>
+          </article>
+          <article class="service-card">
+            <span class="service-price">1-я задача бесплатно · разово 99&nbsp;₽ или 399&nbsp;₽/мес</span>
+            <h3>Помощник в&nbsp;Telegram</h3>
+            <p>Отправляйте фото, PDF, Word, голосовые или&nbsp;вопросы прямо в&nbsp;Telegram-помощник.</p>
+            <a class="service-link" href="/tools/subscription/?from=praktikumy&amp;placement=services#tg">Подключить помощника →</a>
+          </article>
+          <article class="service-card is-flagship">
+            <span class="service-price">999&nbsp;₽ на&nbsp;30&nbsp;дней · всё включено</span>
+            <h3>Абонемент «Дед, помоги»</h3>
+            <p>Все разборы документов и&nbsp;письма на&nbsp;сайте плюс помощник в&nbsp;Telegram на&nbsp;целый месяц по&nbsp;единому коду доступа.</p>
+            <a class="service-link" href="/tools/subscription/?from=praktikumy&amp;placement=services#all">Оформить абонемент →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-sand band-screen" id="next-steps" aria-labelledby="before-practice-title">
+      <div class="shell">
+        <span class="section-kicker">База и перелинковка</span>
+        <h2 class="screen-title" id="before-practice-title">Полезные гайды перед практикой и&nbsp;после неё</h2>
+        <p class="section-lead">Если хочется сначала спокойно прочитать основы или&nbsp;пойти глубже после практикумов.</p>
+        <div class="pr-guides-grid">
+          <a class="pr-guide-link" href="/kakuyu-neyroset-vybrat-2026/">
+            <strong>Какую нейросеть выбрать в 2026 году</strong>
+            <span>Открыть гайд →</span>
+          </a>
+          <a class="pr-guide-link" href="/10-zadach-dlya-chatgpt-na-kazhdyy-den/">
+            <strong>10 задач, которые можно отдать ChatGPT уже сегодня</strong>
+            <span>Открыть гайд →</span>
+          </a>
+          <a class="pr-guide-link" href="/kak-razgovarivat-s-ii-chtoby-poluchat-luchshie-otvety/">
+            <strong>Как разговаривать с ИИ, чтобы получать лучшие ответы</strong>
+            <span>Открыть гайд →</span>
+          </a>
+          <a class="pr-guide-link" href="/kak-proverit-ne-sovrala-li-neyroset/">
+            <strong>Как проверить, не соврала ли нейросеть</strong>
+            <span>Открыть гайд →</span>
+          </a>
+        </div>
+        <nav class="interlink-strip" aria-label="Полезные разделы сайта">
+          <span class="interlink-strip-label">Смотрите также:</span>
+          <a class="interlink-pill" href="/guides/">Все 69 гайдов →</a>
+          <a class="interlink-pill" href="/tools/">Витрина сервисов →</a>
+          <a class="interlink-pill" href="/cases/">Кейсы для бизнеса →</a>
+          <a class="interlink-pill" href="/tools/login/">Войти по коду абонемента →</a>
+          <a class="interlink-pill" href="/">На главную →</a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="band band-cream band-screen faq-section" id="faq" aria-labelledby="pr-faq-title">
+      <div class="shell">
+        <div class="guides-faq-wrap">
+          <p class="section-kicker">Частые вопросы</p>
+          <h2 class="screen-title" id="pr-faq-title">Вопросы о практикумах</h2>
+          <div class="faq-list">
+            <details>
+              <summary>Сколько времени нужно на один практикум?</summary>
+              <p>Около 20 минут. Вы не слушаете длинные лекции, а сразу берёте свою задачу, копируете готовый запрос и проверяете результат по короткому чек-листу.</p>
+            </details>
+            <details>
+              <summary>С какого практикума лучше начать новичку?</summary>
+              <p>Начните с практикума №01 «<a href="/neyroseti-posle-45-pervyy-rezultat/">Нейросети после 45: первый результат</a>». На нём вы выберете подходящий сервис и решите первую рабочую задачу за 20 минут.</p>
+            </details>
+            <details>
+              <summary>Нужно ли платить за практикумы или регистрироваться?</summary>
+              <p>Нет. Все три практикума бесплатны и открываются сразу без регистрации.</p>
+            </details>
+            <details>
+              <summary>Что делать, если документ нужно разобрать срочно, а времени на практикум нет?</summary>
+              <p>Переходите в готовый <a href="/tools/document/?from=praktikumy&amp;placement=faq">сервис «Дед, помоги»</a> — загрузите фото, PDF или Word, и сервис сразу выделит сроки, суммы, риски и план действий. Первая задача бесплатна, далее 99&nbsp;₽.</p>
+            </details>
+            <details>
+              <summary>Куда идти после того, как я прошёл все три практикума?</summary>
+              <p>Откройте <a href="/guides/">каталог из 69 гайдов</a> и выберите задачи под свою повседневную жизнь, документы или работу — либо подключите <a href="/tools/subscription/?from=praktikumy&amp;placement=faq">абонемент «Дед, помоги»</a> на 30 дней.</p>
+            </details>
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="band band-dark">
       <div class="shell final-cta-inner">
-        <span class="section-kicker">Если нужно решить задачу быстрее</span>
-        <h2>Попробуйте готовый сервис без&nbsp;настройки запросов</h2>
-        <p>Загрузите фото документа или&nbsp;опишите ситуацию&nbsp;— первый полный разбор или&nbsp;письмо бесплатно, дальше 99&nbsp;₽.</p>
+        <span class="section-kicker">Новые решения каждый день</span>
+        <h2>Без&nbsp;новостей про&nbsp;роботов.<span class="break-line">С&nbsp;решениями для&nbsp;жизни и&nbsp;быта.</span></h2>
+        <p>Как экономить время с&nbsp;ИИ в&nbsp;быту и&nbsp;делах&nbsp;— каждый день в&nbsp;Telegram и&nbsp;MAX.</p>
         <div class="social-buttons">
-          <a class="button" href="/tools/document/">Разобрать документ →</a>
-          <a class="button button-ghost" href="/tools/">Все сервисы</a>
+          <a class="button" href="https://t.me/ded_popalsya" rel="noopener">Перейти в&nbsp;Telegram ↗</a>
+          <a class="button button-ghost" href="https://max.ru/join/D6iTBUffMFp98WsB6lSodWuDk2LDzMGjj2C2SwNKSqg" rel="noopener">Перейти в&nbsp;MAX ↗</a>
         </div>
       </div>
     </section>
@@ -153,7 +273,7 @@
         <a href="/tools/">Сервисы</a>
         <a href="/guides/">Гайды</a>
         <a href="/praktikumy/">Практикумы</a>
-        <a href="/tools/login/">Войти по email</a>
+        <a href="/tools/login/">Войти по коду</a>
         <a href="/tools/document/privacy/">Политика ПД</a>
         <a href="/tools/document/offer/">Оферта</a>
         <a href="/tools/document/refund/">Возврат</a>

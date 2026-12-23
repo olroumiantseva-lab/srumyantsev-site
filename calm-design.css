@@ -287,6 +287,27 @@ p {
   color: #ffffff;
 }
 
+.subpage-hero.has-cover {
+  background-image:
+    linear-gradient(
+      90deg,
+      #11241e 0%,
+      #11241e max(26%, calc(100% - 1350px)),
+      rgba(17, 36, 30, 0.88) max(40%, calc(100% - 1100px)),
+      rgba(17, 36, 30, 0.42) max(54%, calc(100% - 820px)),
+      rgba(17, 36, 30, 0) max(68%, calc(100% - 560px))
+    ),
+    radial-gradient(circle at 18% 24%, rgba(217, 98, 24, 0.16) 0%, transparent 48%),
+    var(--hero-cover, none);
+  background-size: 100% 100%, 100% 100%, auto 100%;
+  background-repeat: no-repeat, no-repeat, no-repeat;
+  background-position: left top, left top, right center;
+}
+
+.subpage-hero-mobile-media {
+  display: none;
+}
+
 .subpage-hero .shell {
   position: relative;
   z-index: 1;
@@ -345,9 +366,27 @@ p {
 }
 
 .band {
-  padding: 60px 0;
+  padding: 64px 0;
   border-top: 1px solid var(--border);
   scroll-margin-top: 74px;
+}
+
+.band-screen {
+  min-height: calc(100vh - 74px);
+  min-height: calc(100dvh - 74px);
+  display: flex;
+  align-items: center;
+}
+
+.band-screen > .shell {
+  width: min(1120px, calc(100% - 40px));
+}
+
+.band-dark:has(.final-cta-inner) {
+  min-height: calc(76vh - 74px);
+  min-height: calc(76dvh - 74px);
+  display: flex;
+  align-items: center;
 }
 
 .band-cream {
@@ -1066,6 +1105,53 @@ pre {
     min-height: auto;
     display: block;
     padding: 40px 0 38px;
+  }
+
+  .subpage-hero.has-cover {
+    padding: 0 0 38px;
+    background-image: none;
+    background-color: #11241e;
+  }
+
+  .subpage-hero-mobile-media {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: clamp(200px, 46vw, 310px);
+    overflow: hidden;
+    background: #11241e;
+  }
+
+  .subpage-hero-mobile-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+    display: block;
+  }
+
+  .subpage-hero-mobile-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(17, 36, 30, 0.08) 0%,
+      rgba(17, 36, 30, 0.24) 55%,
+      rgba(17, 36, 30, 0.9) 88%,
+      #11241e 100%
+    );
+    pointer-events: none;
+  }
+
+  .subpage-hero.has-cover .shell {
+    margin-top: -12px;
+  }
+
+  .band-screen,
+  .band-dark:has(.final-cta-inner) {
+    min-height: auto;
+    display: block;
   }
 
   .guide-hero {

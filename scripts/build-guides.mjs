@@ -46,9 +46,9 @@ const categories = [
 ];
 
 const practicums = [
-  { url: "/neyroseti-posle-45-pervyy-rezultat/", title: "Нейросети после 45: первый результат", description: "Первый практикум: выбрать сервис и решить рабочую задачу за 20 минут." },
-  { url: "/razbor-neponyatnogo-dokumenta/", title: "Разбор непонятного документа", description: "Практикум по разбору письма, договора или квитанции без лишних догадок." },
-  { url: "/telefon-vmesto-klaviatury/", title: "Телефон вместо клавиатуры", description: "Настроить телефон и выполнить три задания голосом и камерой за 20 минут." },
+  { url: "/neyroseti-posle-45-pervyy-rezultat/", title: "Нейросети после 45: первый результат", description: "Выберите сервис и решите первую рабочую задачу за 20 минут." },
+  { url: "/razbor-neponyatnogo-dokumenta/", title: "Разбор непонятного документа", description: "Разберите письмо, договор или квитанцию за 20 минут." },
+  { url: "/telefon-vmesto-klaviatury/", title: "Телефон вместо клавиатуры", description: "Настройте телефон и выполните три простых задания с помощью голоса и камеры за 20 минут." },
 ];
 
 const indexationLinks = {
