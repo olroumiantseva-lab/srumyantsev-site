@@ -18,8 +18,10 @@ jobs:
         with:
           node-version: "24"
 
-      - name: Run worker Robokassa tests
-        run: node --test worker/test/robokassa.test.mjs
+      - name: Run worker tests
+        run: |
+          node --test worker/test/robokassa.test.mjs
+          node --test worker/test/bot-and-trial.test.mjs
 
       - name: Run guides and catalog checks
         run: |
