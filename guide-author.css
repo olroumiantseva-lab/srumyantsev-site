@@ -1,0 +1,117 @@
+/* Author signature: same dark emerald palette, portrait and typography as the home page.
+   Scoped to the 3rd-stage guides. The image is the approved home author photograph. */
+.guide-author-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  min-width: 0;
+  min-height: 430px;
+  margin: 36px auto 0;
+  border-radius: 20px;
+  background: #11241e;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  scroll-margin-top: 90px;
+}
+.guide-author-panel .guide-author-photo {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% center;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+  margin: 0;
+}
+.guide-author-panel::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #11241e 0%, #11241e 10%, rgba(17,36,30,.98) 24%,
+      rgba(17,36,30,.91) 40%, rgba(17,36,30,.4) 57%, rgba(17,36,30,0) 72%);
+  pointer-events: none;
+}
+.guide-author-panel .guide-author-content {
+  box-sizing: border-box;
+  width: 56%;
+  padding: clamp(24px, 4vw, 52px);
+}
+.guide-author-panel .section-kicker {
+  display: inline-block;
+  background: rgba(217,98,24,.22);
+  color: #f6b272;
+  margin-bottom: 12px;
+}
+.guide-author-panel h2 {
+  color: #fff;
+  margin: 0 0 16px;
+  font-size: clamp(27px, 3.2vw, 43px);
+  line-height: 1.12;
+}
+.guide-author-panel p {
+  color: rgba(250,249,246,.92);
+  font-size: clamp(16px,1.5vw,19px);
+  line-height: 1.55;
+  margin: 0 0 14px;
+}
+.guide-author-panel .guide-author-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+.guide-author-panel .guide-author-links .button {
+  min-height: 44px;
+  padding: 10px 15px;
+  white-space: normal;
+  text-align: center;
+  font-size: 15px;
+}
+.guide-author-panel .guide-author-links .button-max {
+  background: rgba(255,255,255,.1) !important;
+  border: 1px solid rgba(255,255,255,.35) !important;
+  color: #fff !important;
+}
+.guide-author-panel .guide-author-links .button-max:hover {
+  background: rgba(255,255,255,.2) !important;
+}
+.guide-author-panel .guide-author-links a:focus-visible {
+  outline: 3px solid #f6b272;
+  outline-offset: 3px;
+}
+@media (max-width: 760px) {
+  .guide-author-panel {
+    display: block;
+    min-height: 0;
+  }
+  .guide-author-panel .guide-author-photo {
+    position: relative;
+    z-index: 0;
+    height: clamp(230px, 58vw, 350px);
+    object-fit: cover;
+    object-position: 75% 28%;
+    display: block;
+  }
+  .guide-author-panel::after {
+    z-index: 0;
+    height: clamp(230px, 58vw, 350px);
+    background: linear-gradient(180deg,transparent 58%,#11241e 100%);
+  }
+  .guide-author-panel .guide-author-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    padding: 20px 24px 30px;
+  }
+}
+@media (max-width: 420px) {
+  .guide-author-panel .guide-author-content { padding: 18px 18px 24px; }
+  .guide-author-panel .guide-author-links .button { width: 100%; }
+}
