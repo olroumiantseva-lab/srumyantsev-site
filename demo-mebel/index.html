@@ -133,7 +133,11 @@
 
     /* Hero */
     .hero {
-      padding: 68px 0 76px;
+      min-height: calc(100svh - 72px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(48px, 6vh, 88px) 0;
       background:
         linear-gradient(95deg, rgba(20, 22, 21, 0.90) 0%, rgba(20, 22, 21, 0.78) 56%, rgba(20, 22, 21, 0.42) 100%),
         url("./images/hero-kitchen.jpg") center / cover no-repeat;
@@ -278,12 +282,19 @@
     .hero-card .btn { width: 100%; }
 
     /* Sections */
-    section { padding: 72px 0; }
+    section:not(.hero) {
+      min-height: calc(100svh - 72px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(72px, 8vh, 112px) 0;
+      scroll-margin-top: 72px;
+    }
     .section-soft { background: var(--bg-soft); }
 
     .section-head {
-      max-width: 680px;
-      margin-bottom: 36px;
+      max-width: 720px;
+      margin-bottom: clamp(32px, 4vh, 48px);
     }
 
     .section-head h2 {
@@ -432,7 +443,7 @@
     }
 
     .work-photo {
-      height: 210px;
+      height: clamp(220px, 25vh, 290px);
       background: linear-gradient(135deg, #2D3531 0%, #4A544F 100%);
       color: #E7E2DA;
       display: flex;
@@ -481,7 +492,7 @@
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 22px;
+      padding: 28px 24px;
     }
 
     .step-num {
@@ -536,10 +547,18 @@
 
     @media (max-width: 900px) {
       .hero {
+        min-height: auto;
+        padding: 44px 0 52px;
         background:
           linear-gradient(180deg, rgba(20, 22, 21, 0.84) 0%, rgba(20, 22, 21, 0.72) 100%),
           url("./images/hero-kitchen.jpg") center / cover no-repeat;
       }
+      section:not(.hero) {
+        min-height: auto;
+        display: block;
+        padding: 56px 0;
+      }
+      .work-photo { height: 220px; }
       .hero-grid, .calc-box { grid-template-columns: 1fr; }
       .cards-3 { grid-template-columns: 1fr; }
       .steps-4 { grid-template-columns: 1fr 1fr; }
