@@ -293,18 +293,28 @@
     .section-soft { background: var(--bg-soft); }
 
     .section-head {
-      max-width: 720px;
-      margin-bottom: clamp(32px, 4vh, 48px);
+      max-width: 780px;
+      margin-bottom: clamp(36px, 4.5vh, 52px);
     }
 
     .section-head h2 {
-      font-size: clamp(26px, 3vw, 34px);
-      line-height: 1.2;
-      letter-spacing: -0.02em;
-      margin-bottom: 10px;
+      font-size: clamp(32px, 3.8vw, 50px);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      font-weight: 800;
+      margin-bottom: 14px;
     }
 
-    .section-head p { color: var(--ink-muted); }
+    .section-head h2 .accent-line {
+      display: block;
+      color: var(--accent);
+    }
+
+    .section-head p {
+      font-size: 18px;
+      color: var(--ink-muted);
+      max-width: 620px;
+    }
 
     /* Calculator */
     .calc-box {
@@ -481,35 +491,97 @@
       font-size: 16px;
     }
 
-    /* Steps */
+    /* Steps roadmap */
     .steps-4 {
+      position: relative;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
+      gap: 24px;
+      padding-top: 28px;
+    }
+
+    .steps-4::before {
+      content: "";
+      position: absolute;
+      top: 50px;
+      left: 12.5%;
+      right: 12.5%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent) 0%, #D96B27 50%, var(--accent) 100%);
+      border-radius: 999px;
+      z-index: 0;
+    }
+
+    .step-item {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .step-node-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .step-node {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 6px var(--bg), 0 6px 16px rgba(184, 93, 42, 0.28);
+    }
+
+    .step-item:not(:last-child) .step-node-wrap::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: -18px;
+      width: 10px;
+      height: 10px;
+      border-top: 3px solid var(--accent);
+      border-right: 3px solid var(--accent);
+      transform: translateY(-50%) rotate(45deg);
     }
 
     .step-card {
       background: var(--surface);
       border: 1px solid var(--line);
+      border-top: 3px solid var(--accent);
       border-radius: var(--radius);
-      padding: 28px 24px;
+      padding: 26px 22px;
+      flex: 1;
+      box-shadow: 0 8px 24px rgba(27, 26, 24, 0.04);
     }
 
-    .step-num {
-      font-size: 13px;
+    .step-tag {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
       font-weight: 700;
       color: var(--accent);
       margin-bottom: 8px;
     }
 
     .step-card h3 {
-      font-size: 17px;
-      margin-bottom: 6px;
+      font-size: 18px;
+      margin-bottom: 8px;
+      line-height: 1.25;
     }
 
     .step-card p {
       font-size: 15px;
       color: var(--ink-muted);
+      line-height: 1.5;
     }
 
     /* Footer */
@@ -561,7 +633,38 @@
       .work-photo { height: 220px; }
       .hero-grid, .calc-box { grid-template-columns: 1fr; }
       .cards-3 { grid-template-columns: 1fr; }
-      .steps-4 { grid-template-columns: 1fr 1fr; }
+      .steps-4 {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding-top: 0;
+        padding-left: 34px;
+      }
+      .steps-4::before {
+        top: 22px;
+        bottom: 22px;
+        left: 20px;
+        right: auto;
+        width: 4px;
+        height: auto;
+      }
+      .step-item {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 16px;
+      }
+      .step-node-wrap {
+        position: absolute;
+        left: -34px;
+        top: 16px;
+        margin-bottom: 0;
+      }
+      .step-node {
+        width: 36px;
+        height: 36px;
+        font-size: 14px;
+        box-shadow: 0 0 0 5px var(--bg);
+      }
+      .step-item:not(:last-child) .step-node-wrap::after { display: none; }
       .nav-links { display: none; }
     }
 
@@ -648,7 +751,7 @@
     <section id="calc">
       <div class="container">
         <div class="section-head">
-          <h2>Калькулятор стоимости кухни</h2>
+          <h2>Калькулятор <span class="accent-line">стоимости кухни</span></h2>
           <p>Выберите форму, примерную длину и&nbsp;фасады. Покажем честный ориентир цены сразу на&nbsp;экране.</p>
         </div>
 
@@ -700,7 +803,7 @@
     <section id="works" class="section-soft">
       <div class="container">
         <div class="section-head">
-          <h2>Примеры выполненных проектов</h2>
+          <h2>Примеры <span class="accent-line">выполненных проектов</span></h2>
           <p>Сюда вставляются реальные фотографии ваших кухонь и&nbsp;шкафов из&nbsp;карточки 2ГИС, Яндекс.Карт или&nbsp;ВК.</p>
         </div>
 
@@ -738,30 +841,42 @@
     <section id="steps">
       <div class="container">
         <div class="section-head">
-          <h2>Как проходит работа</h2>
-          <p>Прозрачный процесс без сюрпризов по&nbsp;срокам и&nbsp;итоговой сумме.</p>
+          <h2>Как проходит <span class="accent-line">работа над заказом</span></h2>
+          <p>Понятный маршрут от&nbsp;первого расчёта до&nbsp;готовой кухни без сюрпризов по&nbsp;срокам и&nbsp;цене.</p>
         </div>
 
         <div class="steps-4">
-          <div class="step-card">
-            <div class="step-num">Шаг 01</div>
-            <h3>Предварительный расчёт</h3>
-            <p>Присылаете размеры или план квартиры, считаем 2 варианта по&nbsp;материалам.</p>
+          <div class="step-item">
+            <div class="step-node-wrap"><div class="step-node">01</div></div>
+            <div class="step-card">
+              <div class="step-tag">Старт</div>
+              <h3>Предварительный расчёт</h3>
+              <p>Присылаете размеры или план квартиры, считаем 2 варианта по&nbsp;материалам.</p>
+            </div>
           </div>
-          <div class="step-card">
-            <div class="step-num">Шаг 02</div>
-            <h3>Замер с&nbsp;образцами</h3>
-            <p>Мастер приезжает с&nbsp;каталогом фасадов и&nbsp;столешниц, снимает точные размеры.</p>
+          <div class="step-item">
+            <div class="step-node-wrap"><div class="step-node">02</div></div>
+            <div class="step-card">
+              <div class="step-tag">Выезд</div>
+              <h3>Замер с&nbsp;образцами</h3>
+              <p>Мастер приезжает с&nbsp;каталогом фасадов и&nbsp;столешниц, снимает точные размеры.</p>
+            </div>
           </div>
-          <div class="step-card">
-            <div class="step-num">Шаг 03</div>
-            <h3>Договор и&nbsp;производство</h3>
-            <p>Фиксируем цену и&nbsp;сроки. Изготавливаем мебель на&nbsp;своём оборудовании.</p>
+          <div class="step-item">
+            <div class="step-node-wrap"><div class="step-node">03</div></div>
+            <div class="step-card">
+              <div class="step-tag">Цех</div>
+              <h3>Договор и&nbsp;производство</h3>
+              <p>Фиксируем цену и&nbsp;сроки. Изготавливаем мебель на&nbsp;своём оборудовании.</p>
+            </div>
           </div>
-          <div class="step-card">
-            <div class="step-num">Шаг 04</div>
-            <h3>Доставка и&nbsp;монтаж</h3>
-            <p>Собираем за&nbsp;1-2 дня, регулируем фасады и&nbsp;убираем за&nbsp;собой упаковку.</p>
+          <div class="step-item">
+            <div class="step-node-wrap"><div class="step-node">04</div></div>
+            <div class="step-card">
+              <div class="step-tag">Готово</div>
+              <h3>Доставка и&nbsp;монтаж</h3>
+              <p>Собираем за&nbsp;1-2 дня, регулируем фасады и&nbsp;убираем за&nbsp;собой упаковку.</p>
+            </div>
           </div>
         </div>
       </div>
