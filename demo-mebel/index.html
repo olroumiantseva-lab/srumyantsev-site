@@ -55,7 +55,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      height: 72px;
+      min-height: 72px;
+      padding: 10px 0;
     }
 
     .brand {
@@ -132,8 +133,11 @@
 
     /* Hero */
     .hero {
-      padding: 64px 0 72px;
-      background: var(--dark);
+      padding: 68px 0 76px;
+      background:
+        linear-gradient(95deg, rgba(20, 22, 21, 0.90) 0%, rgba(20, 22, 21, 0.78) 56%, rgba(20, 22, 21, 0.42) 100%),
+        url("./images/hero-kitchen.jpg") center / cover no-repeat;
+      background-color: var(--dark);
       color: #F7F5F0;
     }
 
@@ -193,28 +197,41 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 16px;
-      padding-top: 24px;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      margin-top: 36px;
+    }
+
+    .fact-card {
+      background: rgba(18, 21, 20, 0.74);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
 
     .fact-num {
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 700;
       color: #FFFFFF;
+      line-height: 1.2;
     }
 
     .fact-label {
-      font-size: 13px;
-      color: #B8B1A7;
-      margin-top: 2px;
+      font-size: 14px;
+      color: #DDD7CE;
+      margin-top: 4px;
+      line-height: 1.35;
     }
 
     .hero-card {
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
       color: var(--ink);
       border-radius: var(--radius);
       padding: 28px;
-      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
     }
 
     .hero-card-tag {
@@ -518,6 +535,11 @@
     }
 
     @media (max-width: 900px) {
+      .hero {
+        background:
+          linear-gradient(180deg, rgba(20, 22, 21, 0.84) 0%, rgba(20, 22, 21, 0.72) 100%),
+          url("./images/hero-kitchen.jpg") center / cover no-repeat;
+      }
       .hero-grid, .calc-box { grid-template-columns: 1fr; }
       .cards-3 { grid-template-columns: 1fr; }
       .steps-4 { grid-template-columns: 1fr 1fr; }
@@ -568,23 +590,9 @@
           <p class="hero-sub" id="hero-sub">
             Приезжаем с&nbsp;образцами фасадов и&nbsp;фурнитуры, считаем смету на&nbsp;месте и&nbsp;фиксируем цену в&nbsp;договоре. Без салонных наценок.
           </p>
-          <div class="hero-actions">
+          <div class="hero-actions" style="margin-bottom: 0;">
             <a class="btn btn-primary" href="#calc">Рассчитать стоимость за 1 минуту</a>
             <a class="btn btn-secondary" id="hero-msg-btn" href="#contacts">Написать в Telegram / WhatsApp</a>
-          </div>
-          <div class="hero-facts">
-            <div>
-              <div class="fact-num" id="fact-1-num">от 21 дня</div>
-              <div class="fact-label" id="fact-1-label">Срок изготовления по&nbsp;договору</div>
-            </div>
-            <div>
-              <div class="fact-num" id="fact-2-num">Гарантия 2 года</div>
-              <div class="fact-label" id="fact-2-label">На&nbsp;корпус, фасады и&nbsp;сборку</div>
-            </div>
-            <div>
-              <div class="fact-num" id="fact-3-num">0 руб.</div>
-              <div class="fact-label" id="fact-3-label">Выезд замерщика при заказе</div>
-            </div>
           </div>
         </div>
 
@@ -597,6 +605,23 @@
             <li>Точная цена без скрытых доплат за&nbsp;доставку и&nbsp;подъём</li>
           </ul>
           <a class="btn btn-primary" href="#calc">Открыть калькулятор</a>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="hero-facts">
+          <div class="fact-card">
+            <div class="fact-num" id="fact-1-num">от 21 дня</div>
+            <div class="fact-label" id="fact-1-label">Срок изготовления по&nbsp;договору</div>
+          </div>
+          <div class="fact-card">
+            <div class="fact-num" id="fact-2-num">Гарантия 2 года</div>
+            <div class="fact-label" id="fact-2-label">На&nbsp;корпус, фасады и&nbsp;сборку</div>
+          </div>
+          <div class="fact-card">
+            <div class="fact-num" id="fact-3-num">0 руб.</div>
+            <div class="fact-label" id="fact-3-label">Выезд замерщика при заказе</div>
+          </div>
         </div>
       </div>
     </section>
