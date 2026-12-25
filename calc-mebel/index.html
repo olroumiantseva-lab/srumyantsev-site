@@ -31,36 +31,51 @@
     }
 
     .page {
-      max-width: 740px;
+      max-width: 780px;
       margin: 0 auto;
-      padding: 48px 24px 64px;
+      padding: 32px 24px 56px;
     }
 
-    header { margin-bottom: 28px; }
+    .hero-banner {
+      background:
+        linear-gradient(95deg, rgba(20, 22, 21, 0.90) 0%, rgba(20, 22, 21, 0.74) 58%, rgba(20, 22, 21, 0.45) 100%),
+        url("../demo-mebel/images/hero-kitchen.jpg") center / cover no-repeat;
+      background-color: #1E2421;
+      color: #F7F5F0;
+      padding: 36px 0 38px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .hero-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
 
     .eyebrow {
-      margin: 0 0 10px;
+      margin: 0 0 8px;
       font-size: 13px;
       font-weight: 700;
       letter-spacing: 0.05em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: #F0A170;
     }
 
     h1 {
-      margin: 0 0 12px;
-      font-size: clamp(28px, 4vw, 38px);
+      margin: 0 0 10px;
+      font-size: clamp(26px, 3.8vw, 36px);
       font-weight: 800;
       line-height: 1.15;
       letter-spacing: -0.025em;
-      color: var(--text);
+      color: #FFFFFF;
     }
 
     .subtitle {
       margin: 0;
-      color: var(--muted);
-      font-size: 17px;
-      line-height: 1.55;
+      color: #DCD6CD;
+      font-size: 16px;
+      line-height: 1.5;
+      max-width: 620px;
     }
 
     .stepper {
@@ -343,10 +358,144 @@
     .author-box strong { display: block; margin-bottom: 4px; }
     .author-box p { margin: 0; color: var(--muted); }
 
+    /* Cases and review */
+    .cases-section {
+      margin-top: 36px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+    }
+
+    .cases-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .cases-head h2 { margin: 0; font-size: 22px; }
+
+    .cases-link {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .cases-link:hover { text-decoration: underline; }
+
+    .cases-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .case-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .case-tag {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+
+    .case-metric {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .case-text {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .review-quote {
+      margin: 16px 0 0;
+      padding: 18px 20px;
+      background: #FDF5EF;
+      border: 1px solid #F1D3BE;
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+
+    .review-quote footer {
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      background: none;
+      padding: 0;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: #1E2421;
+      color: #CFC9C0;
+      padding: 36px 0;
+      margin-top: 24px;
+    }
+
+    .footer-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .footer-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 4px;
+    }
+
+    .footer-role {
+      font-size: 14px;
+      color: #A9A298;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .footer-links a {
+      color: #F7F5F0;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover { color: #F0A170; }
+
     @media (max-width: 640px) {
-      .page { padding: 28px 16px 48px; }
+      .hero-banner { padding: 26px 0 28px; }
+      .hero-inner, .footer-inner { padding: 0 16px; }
+      .page { padding: 24px 16px 40px; }
       .card { padding: 20px 16px; }
-      .fit-grid { grid-template-columns: 1fr; gap: 18px; }
+      .fit-grid, .cases-grid { grid-template-columns: 1fr; gap: 16px; }
       .opt-title { flex-direction: column; gap: 2px; }
       .actions { flex-direction: column; align-items: stretch; }
       .btn { width: 100%; }
@@ -354,12 +503,15 @@
   </style>
 </head>
 <body>
-  <main class="page">
-    <header>
+  <header class="hero-banner">
+    <div class="hero-inner">
       <p class="eyebrow">Расчёт бюджета</p>
       <h1>Рассчитайте стоимость необходимых вам&nbsp;услуг</h1>
       <p class="subtitle">Ответьте на&nbsp;три коротких вопроса. В&nbsp;конце увидите комплектацию, точную цену и&nbsp;сроки запуска.</p>
-    </header>
+    </div>
+  </header>
+
+  <main class="page">
 
     <nav class="stepper" id="stepper" aria-label="Шаги расчёта">
       <span class="step-active" data-step-indicator="1">Шаг 1: Ситуация</span>
@@ -570,7 +722,60 @@
         <button type="button" class="btn btn-secondary" id="restart-btn">Пересчитать</button>
       </div>
     </section>
+
+    <section class="cases-section" aria-labelledby="cases-title">
+      <div class="cases-head">
+        <h2 id="cases-title">Реальные кейсы и&nbsp;отзыв клиента</h2>
+        <a class="cases-link" href="https://srumyantsev.ru/cases/" target="_blank" rel="noopener">Все кейсы на srumyantsev.ru</a>
+      </div>
+
+      <div class="cases-grid">
+        <article class="case-card">
+          <span class="case-tag">GPT-продавец в Авито · розница</span>
+          <div class="case-metric">39 заказов и +412 000 руб. за&nbsp;месяц</div>
+          <p class="case-text">Настройка ИИ-бота в&nbsp;Авито и&nbsp;Telegram: +27&nbsp;апсейлов и&nbsp;кросс-сейлов, время ответа до&nbsp;5&nbsp;секунд, работа в&nbsp;аккаунте 24/7 без менеджера.</p>
+        </article>
+
+        <article class="case-card">
+          <span class="case-tag">Юридические услуги · Telegram</span>
+          <div class="case-metric">Рост активности в&nbsp;6&nbsp;раз · 71% удержания</div>
+          <p class="case-text">Сбор целевой базы и&nbsp;воронка в&nbsp;чате (12&nbsp;000 приглашений), переработка контента для вовлечения, стабильный поток ежедневных обращений.</p>
+        </article>
+
+        <article class="case-card">
+          <span class="case-tag">Контент-завод на ИИ-агентах</span>
+          <div class="case-metric">Личное время с&nbsp;10 до&nbsp;4&nbsp;часов</div>
+          <p class="case-text">Автоматизация выпуска пакета из&nbsp;10&nbsp;роликов для двух площадок и&nbsp;8&nbsp;постов для Telegram без потери качества и&nbsp;живого голоса.</p>
+        </article>
+
+        <article class="case-card">
+          <span class="case-tag">Воронка продаж · Telegram</span>
+          <div class="case-metric">96&nbsp;покупок на&nbsp;123 840 руб.</div>
+          <p class="case-text">Воронка нутрициолога при рекламном бюджете 30&nbsp;000&nbsp;руб., итоговая конверсия в&nbsp;покупку 8,6%.</p>
+        </article>
+      </div>
+
+      <blockquote class="review-quote">
+        «Мы не ожидали такого эффекта. Чат ожил буквально за неделю. Если раньше приходили одиночные обращения, то теперь заявки идут каждый день. Инвайтинг окупился быстрее, чем любая реклама. Отличная работа».
+        <footer>Отзыв клиента по проекту для юридического чата</footer>
+      </blockquote>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-name">Сергей Румянцев</div>
+        <div class="footer-role">Маркетолог и AI-контент-продюсер · сайты, боты и воронки для бизнеса</div>
+      </div>
+      <div class="footer-links">
+        <a href="https://srumyantsev.ru/" target="_blank" rel="noopener">srumyantsev.ru</a>
+        <a href="https://srumyantsev.ru/cases/" target="_blank" rel="noopener">Кейсы</a>
+        <a href="https://srumyantsev.ru/demo-mebel/" target="_blank" rel="noopener">Пример сайта</a>
+        <a href="https://t.me/Svroum" target="_blank" rel="noopener">Telegram @Svroum</a>
+      </div>
+    </div>
+  </footer>
 
   <script>
     const stepper = document.getElementById("stepper");
