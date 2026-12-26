@@ -1,5 +1,5 @@
 /* Author signature: same dark emerald palette, portrait and typography as the home page.
-   Scoped to the 3rd-stage guides. The image is the approved home author photograph. */
+   Shared by all guides and thematic hubs. The image is the approved home author photograph. */
 .guide-author-panel {
   position: relative;
   isolation: isolate;
@@ -22,7 +22,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 70% center;
+  object-position: 70% top;
   border: 0;
   box-shadow: none;
   border-radius: 0;
@@ -96,7 +96,7 @@
     z-index: 0;
     height: clamp(230px, 58vw, 350px);
     object-fit: cover;
-    object-position: 75% 28%;
+    object-position: 75% top;
     display: block;
   }
   .guide-author-panel::after {
@@ -115,3 +115,8 @@
   .guide-author-panel .guide-author-content { padding: 18px 18px 24px; }
   .guide-author-panel .guide-author-links .button { width: 100%; }
 }
+
+/* Keep the top of the original portrait (hair and face) in the image at every aspect ratio. */
+.guide-author-panel .guide-author-photo{object-fit:cover;object-position:72% 0%;}
+@media(max-width:760px){.guide-author-panel .guide-author-photo{object-position:75% 0%;}}
+.guide-author-panel .guide-author-content{min-width:0;overflow-wrap:anywhere;}

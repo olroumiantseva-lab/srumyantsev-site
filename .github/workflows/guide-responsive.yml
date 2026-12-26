@@ -1,0 +1,23 @@
+name: Responsive guide checks
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Install browser test dependencies
+        run: |
+          npm install --prefix "$RUNNER_TEMP/guide-browser" playwright@1.62.1
+          "$RUNNER_TEMP/guide-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Check established catalogue interactions
+        run: PLAYWRIGHT_MODULE="$RUNNER_TEMP/guide-browser/node_modules/playwright" GUIDE_TEST_ARTIFACTS="$RUNNER_TEMP/guide-artifacts" node scripts/test-guides-browser.mjs
+      - name: Check responsive content widths and common layout
+        run: PLAYWRIGHT_MODULE="$RUNNER_TEMP/guide-browser/node_modules/playwright" node scripts/test-guide-responsive.mjs

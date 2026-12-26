@@ -1103,5 +1103,101 @@
       "/kak-rasshifrovat-kod-oshibki-tehniki-po-foto/",
       "/kak-razobratsya-v-instruktsii-k-tehnike-s-pomoshchyu-ii/"
     ]
+  },
+  {
+    "originalOrder": 70,
+    "duration": "12 минут",
+    "title": "DeepSeek: что это за нейросеть и как пользоваться на русском",
+    "description": "DeepSeek (Дипсик): Как открыть официальный DeepSeek, задать первый вопрос на русском, выбрать режим и проверить ответ на обычной бытовой задаче.",
+    "url": "/kak-polzovatsya-deepseek/",
+    "cta": "Начать с DeepSeek",
+    "LEVEL": 0,
+    "TYPE": "practical",
+    "CATEGORY": "Начать с ИИ",
+    "RELATED_GUIDES": [
+      "/kakuyu-neyroset-vybrat-2026/",
+      "/rezhimy-i-modeli-neyroseti/",
+      "/kak-nayti-istoriyu-chatov-deepseek/"
+    ],
+    "HUBS": [
+      "models"
+    ]
+  },
+  {
+    "originalOrder": 71,
+    "duration": "13 минут",
+    "title": "Kimi AI: как пользоваться нейросетью на русском и с чего начать",
+    "description": "Kimi AI (Кими): Первый чат в Kimi от Moonshot AI: как поставить задачу, приложить документ, отличить обычный ответ от агентного режима и проверить вывод.",
+    "url": "/kak-polzovatsya-kimi/",
+    "cta": "Начать с Kimi",
+    "LEVEL": 0,
+    "TYPE": "practical",
+    "CATEGORY": "Начать с ИИ",
+    "RELATED_GUIDES": [
+      "/kak-polzovatsya-deepseek/",
+      "/dlinnye-dokumenty-dogovor-otchet-kniga/",
+      "/rezhimy-i-modeli-neyroseti/"
+    ],
+    "HUBS": [
+      "models"
+    ]
+  },
+  {
+    "originalOrder": 72,
+    "duration": "12 минут",
+    "title": "Qwen: как пользоваться китайской нейросетью на русском",
+    "description": "Qwen (Квен): Как открыть Qwen Studio, начать диалог, поручить текстовую задачу, выбрать нужный формат ответа и проверить результат.",
+    "url": "/kak-polzovatsya-qwen/",
+    "cta": "Начать с Qwen",
+    "LEVEL": 0,
+    "TYPE": "practical",
+    "CATEGORY": "Начать с ИИ",
+    "RELATED_GUIDES": [
+      "/kak-polzovatsya-deepseek/",
+      "/kak-polzovatsya-kimi/",
+      "/tablitsy-i-tsifry-neyroset/"
+    ],
+    "HUBS": [
+      "models"
+    ]
+  },
+  {
+    "originalOrder": 73,
+    "duration": "14 минут",
+    "title": "Perplexity AI: как пользоваться поиском с источниками на русском",
+    "description": "Perplexity (Перплексити): Как задать вопрос Perplexity, открыть источники, проверить свежесть и достоверность ответа. Чем поиск отличается от обычного чата.",
+    "url": "/kak-polzovatsya-perplexity/",
+    "cta": "Поиск с источниками",
+    "LEVEL": 0,
+    "TYPE": "practical",
+    "CATEGORY": "Документы и информация",
+    "RELATED_GUIDES": [
+      "/kak-proverit-ne-sovrala-li-neyroset/",
+      "/rezhimy-i-modeli-neyroseti/",
+      "/kakuyu-neyroset-vybrat-2026/"
+    ],
+    "HUBS": [
+      "models",
+      "search"
+    ]
+  },
+  {
+    "originalOrder": 74,
+    "duration": "12 минут",
+    "title": "Как найти старый диалог в DeepSeek и сохранить переписку",
+    "description": "Где проверить историю чатов DeepSeek, почему не видно старую беседу, как сохранить важные ответы и продолжить задачу без потери контекста.",
+    "url": "/kak-nayti-istoriyu-chatov-deepseek/",
+    "cta": "Найти старый диалог",
+    "LEVEL": 1,
+    "TYPE": "practical",
+    "CATEGORY": "Система работы",
+    "RELATED_GUIDES": [
+      "/kak-polzovatsya-deepseek/",
+      "/kak-ne-poteryat-perepiski-s-ii/",
+      "/kak-perenesti-istoriyu-chatgpt-iz-odnogo-chata-v-drugoy/"
+    ],
+    "HUBS": [
+      "models"
+    ]
   }
 ]
