@@ -9,7 +9,7 @@
 
 ## Основные разделы сайта
 - [Главная страница](https://srumyantsev.ru/): обзор проекта «Дед попался в нейросети», быстрый старт, витрина сервисов и частые вопросы.
-- [Каталог гайдов (69 материалов)](https://srumyantsev.ru/guides/): пошаговые инструкции по нейросетям для повседневных и рабочих задач, разделённые на 3 ступени и 7 тем.
+- [Каталог гайдов (74 материала)](https://srumyantsev.ru/guides/): пошаговые инструкции по нейросетям для повседневных и рабочих задач, разделённые на 3 ступени и 7 тем.
 - [Практикумы (3 практикума)](https://srumyantsev.ru/praktikumy/): короткие задания на 20 минут, чтобы получить первый практический результат своими руками.
 - [Кейсы для бизнеса (6 проектов в цифрах)](https://srumyantsev.ru/cases/): GPT-продавец на Авито (+412 000 ₽/мес), ИИ-контент-завод (−60% времени), автоворонки и каналы в Telegram.
 
@@ -18,7 +18,17 @@
 - [Важное письмо](https://srumyantsev.ru/tools/important-letter/): составление претензии, обращения или делового ответа по фото документа или описанию. Первое письмо бесплатно, далее — 99 ₽ (или 99 ₽ к разобранному документу).
 - [Помощник в Telegram и абонемент на 30 дней](https://srumyantsev.ru/tools/subscription/): бот `@dedpomogi_bot` (1-я задача бесплатно, разово 99 ₽ или 399 ₽ на 30 дней); месячный абонемент «Дед, помоги» (все сервисы на сайте и бот) — 999 ₽.
 
+## Тематические разделы
+- [Нейросети: что выбрать и как начать](https://srumyantsev.ru/guides/neuroseti/) — DeepSeek, Kimi, Qwen, Perplexity и практические инструкции.
+- [Поиск с источниками](https://srumyantsev.ru/guides/poisk-i-istochniki/) — поиск, цитаты, проверка информации.
+
 ## Опорные гайды
+- [DeepSeek: что это за нейросеть и как пользоваться на русском](https://srumyantsev.ru/kak-polzovatsya-deepseek/)
+- [Kimi AI: как пользоваться нейросетью на русском и с чего начать](https://srumyantsev.ru/kak-polzovatsya-kimi/)
+- [Qwen: как пользоваться китайской нейросетью на русском](https://srumyantsev.ru/kak-polzovatsya-qwen/)
+- [Perplexity AI: как пользоваться поиском с источниками на русском](https://srumyantsev.ru/kak-polzovatsya-perplexity/)
+- [Как найти старый диалог в DeepSeek и сохранить переписку](https://srumyantsev.ru/kak-nayti-istoriyu-chatov-deepseek/)
+
 - [Какую нейросеть выбрать в 2026 году](https://srumyantsev.ru/kakuyu-neyroset-vybrat-2026/)
 - [10 задач, которые можно отдать ChatGPT уже сегодня](https://srumyantsev.ru/10-zadach-dlya-chatgpt-na-kazhdyy-den/)
 - [Как разговаривать с ИИ, чтобы получать лучшие ответы](https://srumyantsev.ru/kak-razgovarivat-s-ii-chtoby-poluchat-luchshie-otvety/)
