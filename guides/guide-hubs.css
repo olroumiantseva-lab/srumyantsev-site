@@ -1,0 +1,25 @@
+/* Extra hub navigation and responsive safeguards; no old page redesign. */
+.hub-picker { padding: clamp(30px,5vw,68px) 0; }
+.hub-card-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:clamp(12px,2vw,24px); }
+.hub-card-grid > *, .guide-meta-panel > *, .guide-hero-content { min-width:0; }
+.hub-card-grid .guide-card { min-width:0; overflow-wrap:anywhere; }
+.hub-return, .hub-relations { margin-top:1.5rem; }
+.geo-table-wrap { max-width:100%; overflow-x:auto; }
+.geo-table { width:100%; }
+.geo-table th, .geo-table td { min-width:0; overflow-wrap:anywhere; }
+.guide-inline-illustration img { width:100%; height:auto; display:block; }
+.guide-hero h1, .seo-page h2, .seo-page h3, .guide-author-content, .guide-followup-links a { overflow-wrap:anywhere; }
+.guide-hero .guide-date-card small { white-space:normal; overflow-wrap:anywhere; }
+@media (max-width:540px){
+  .guide-meta-panel{grid-template-columns:1fr!important}
+  .geo-table{font-size:14px}
+  .geo-table th,.geo-table td{padding:9px 7px}
+  .seo-page .calm-guide-cta-actions .button{width:100%;white-space:normal}
+  .hub-card-grid .guide-card{padding:18px}
+}
+@media(min-width:1600px){.guide-hero .shell,.shell{max-width:1120px}}
+
+.hub-picker .guide-card h3,.hub-card-grid .guide-card h3{overflow-wrap:anywhere;}
+.subpage-hero h1{overflow-wrap:anywhere;}
+@media (min-width:901px){.subpage-hero.catalog-hero h1{font-size:clamp(39px,5vw,62px);}}
+@media (max-width:900px){.subpage-hero.catalog-hero h1{font-size:clamp(30px,6.1vw,48px);}}

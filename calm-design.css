@@ -753,7 +753,7 @@ p {
 
 .guide-hero h1 {
   color: #ffffff;
-  font-size: clamp(28px, 3.8vw, 44px);
+  font-size: clamp(34px, 4.7vw, 60px);
   line-height: 1.15;
   margin-bottom: 16px;
 }
@@ -1243,3 +1243,8 @@ pre {
     padding: 22px 18px;
   }
 }
+
+/* Guide headline: calm white type with the established warm-orange accent. */
+.guide-hero h1{font-size:clamp(34px,4.7vw,60px);line-height:1.13;overflow-wrap:anywhere;max-width:100%}
+.guide-hero h1 .hero-h1-accent{color:#f6b272;display:inline;margin:0}
+@media (max-width:900px){.guide-hero h1{font-size:clamp(29px,6.1vw,48px);line-height:1.16}}
