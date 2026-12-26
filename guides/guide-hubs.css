@@ -23,3 +23,9 @@
 .subpage-hero h1{overflow-wrap:anywhere;}
 @media (min-width:901px){.subpage-hero.catalog-hero h1{font-size:clamp(39px,5vw,62px);}}
 @media (max-width:900px){.subpage-hero.catalog-hero h1{font-size:clamp(30px,6.1vw,48px);}}
+
+/* A concrete copyable prompt for every practical row, as requested by Sergey. */
+.guide-practical-prompt{margin-top:32px;scroll-margin-top:100px;}
+.guide-practical-prompt h3{margin-bottom:12px;}
+.table-prompt-link{display:inline-block;margin-top:8px;font-weight:600;white-space:normal;}
+@media (max-width:900px){.guide-hero.new-human-cover .guide-hero-mobile-media img{object-position:78% top;}}

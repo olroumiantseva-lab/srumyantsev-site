@@ -22,10 +22,11 @@ await new Promise(r=>server.listen(4174,'127.0.0.1',r));
 const browser=await chromium.launch({headless:true});
 const base='http://127.0.0.1:4174';
 const widths=[320,360,375,430,540,640,760,761,768,820,900,901,1024,1280,1440,1920,2560,3840];
-let scanned=0;
+let scanned=0; const artifacts=process.env.GUIDE_TEST_ARTIFACTS; if(artifacts)fs.mkdirSync(artifacts,{recursive:true});
 try{
  const ctx=await browser.newContext({deviceScaleFactor:1});
  await ctx.route('**/*',route=>new URL(route.request().url()).origin===base?route.continue():route.fulfill({status:200,contentType:'application/javascript',body:'window.ym=window.ym||function(){};'}));
+ await ctx.grantPermissions(['clipboard-read','clipboard-write'],{origin:base});
  const page=await ctx.newPage();
  for(const width of widths){
   await page.setViewportSize({width,height:width<600?800:width<=1280?900:1080});
@@ -61,13 +62,40 @@ try{
        const scale=Math.max(r.width/iw,r.height/ih),xp=parseFloat(pos[0])/100,yp=parseFloat(pos[1])/100;
        const ox=(r.width-iw*scale)*xp,oy=(r.height-ih*scale)*yp;
        const face={l:ox+830*scale,r:ox+1016*scale,t:oy+36*scale,b:oy+305*scale};
+       const figure={l:ox+696*scale,r:ox+1228*scale,t:oy+36*scale,b:oy+754*scale};
        if(face.l<0||face.r>r.width||face.t<0||face.b>r.height)bad.push('portrait face crop '+JSON.stringify(face));
+       if(figure.l < -2 || figure.r > r.width+2 || figure.t < -2 || figure.b > r.height+2)bad.push('portrait figure crop '+JSON.stringify(figure));
       }
     }
     if(ap&&getComputedStyle(ap).backgroundColor!=='rgb(17, 36, 30)')bad.push('incorrect author color');
     return bad;
    });
    assert.deepEqual(issues,[],`${u} ${width}px`);
+   if(newUrls.slice(0,5).includes(u)){
+    assert.equal(await page.locator('#praktika .prompt-box').count(),3,`${u} three prompts`);
+    for(const i of [1,2,3]){
+     assert.equal(await page.locator(`#praktika a[href="#prompt-${i}"]`).count(),1,`${u} table prompt link ${i}`);
+     const prompt=page.locator(`#prompt-${i}`);
+     assert.equal(await prompt.locator('.copy-prompt').count(),1,`${u} copy button ${i}`);
+     assert.ok((await prompt.locator('blockquote').textContent()).trim().length>40,`${u} meaningful prompt`);
+     if(width===1440){
+      const expected=(await prompt.locator('blockquote').innerText()).trim();
+      await prompt.locator('.copy-prompt').click();
+      const actual=await page.evaluate(()=>navigator.clipboard.readText());
+      assert.equal(actual,expected,`${u} copy prompt ${i}`);
+     }
+    }
+    const mobileCover=page.locator('.new-human-cover .guide-hero-mobile-media img');
+    if(width<=900){await mobileCover.scrollIntoViewIfNeeded();await mobileCover.evaluate(e=>e.decode()); assert.ok(await mobileCover.evaluate(e=>e.naturalWidth===1200&&e.naturalHeight===800));}
+    if(artifacts && (width===375 || width===1440)){
+     await page.evaluate(()=>window.scrollTo(0,0)); await page.screenshot({path:path.join(artifacts,u.replaceAll('/','')+'-hero-'+width+'.png')});
+     if(u===newUrls[0]){
+      await page.locator('#praktika').scrollIntoViewIfNeeded();await page.screenshot({path:path.join(artifacts,'deepseek-prompts-'+width+'.png')});
+      await page.locator('.guide-author-panel').screenshot({path:path.join(artifacts,'author-'+width+'.png')});
+      await page.locator('.site-shared-footer').screenshot({path:path.join(artifacts,'footer-'+width+'.png')});
+     }
+    }
+   }
    scanned++;
   }
   console.log(`PASS ${width}px: ${candidates.length} pages`);

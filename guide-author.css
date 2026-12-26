@@ -116,7 +116,12 @@
   .guide-author-panel .guide-author-links .button { width: 100%; }
 }
 
-/* Keep the top of the original portrait (hair and face) in the image at every aspect ratio. */
-.guide-author-panel .guide-author-photo{object-fit:cover;object-position:72% 0%;}
-@media(max-width:760px){.guide-author-panel .guide-author-photo{object-position:75% 0%;}}
+/* Show the entire visible portrait (hair, shoulders and hands) on the original photograph. */
+.guide-author-panel{aspect-ratio:16/9;}
+.guide-author-panel .guide-author-photo{object-fit:cover;object-position:right top;}
+@media(max-width:760px){
+  .guide-author-panel{aspect-ratio:auto;min-height:0;}
+  .guide-author-panel .guide-author-photo{height:clamp(240px,76vw,430px);object-position:right top;}
+  .guide-author-panel::after{height:clamp(240px,76vw,430px);}
+}
 .guide-author-panel .guide-author-content{min-width:0;overflow-wrap:anywhere;}

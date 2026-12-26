@@ -20,4 +20,12 @@ jobs:
       - name: Check established catalogue interactions
         run: PLAYWRIGHT_MODULE="$RUNNER_TEMP/guide-browser/node_modules/playwright" GUIDE_TEST_ARTIFACTS="$RUNNER_TEMP/guide-artifacts" node scripts/test-guides-browser.mjs
       - name: Check responsive content widths and common layout
-        run: PLAYWRIGHT_MODULE="$RUNNER_TEMP/guide-browser/node_modules/playwright" node scripts/test-guide-responsive.mjs
+        run: PLAYWRIGHT_MODULE="$RUNNER_TEMP/guide-browser/node_modules/playwright" GUIDE_TEST_ARTIFACTS="$RUNNER_TEMP/guide-artifacts" node scripts/test-guide-responsive.mjs
+      - name: Save review screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: guide-review-screenshots
+          path: ${{ runner.temp }}/guide-artifacts
+          if-no-files-found: warn
+          retention-days: 7
