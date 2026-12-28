@@ -10,7 +10,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #0B110F;
@@ -30,6 +30,8 @@
       --line: rgba(255, 255, 255, 0.14);
       --paper-line: rgba(22, 29, 26, 0.12);
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --font-display: "Unbounded", system-ui, sans-serif;
       --max: 1360px;
     }
 
@@ -39,6 +41,8 @@
 
     html {
       scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
     }
 
     body {
@@ -50,6 +54,47 @@
       line-height: 1.56;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
+    }
+
+    /* Subtle fixed film-grain texture (60fps GPU-safe) */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      pointer-events: none;
+      opacity: 0.024;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    a, button {
+      touch-action: manipulation;
+    }
+
+    button, .btn-primary, .btn-ghost, .sheet-util-btn, .stages-foot a {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Scroll entry choreography */
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+      transition-delay: var(--stagger, 0ms);
+    }
+
+    [data-reveal].is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      [data-reveal] {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
     }
 
     a {
@@ -171,14 +216,14 @@
       margin: 0 0 18px;
     }
 
-    /* 4-line monumental headline */
+    /* 4-line monumental architectural headline */
     .hero-h1 {
-      font-family: "Montserrat", sans-serif;
-      font-weight: 800;
-      font-size: clamp(44px, 4.9vw, 68px);
-      line-height: 1.03;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(36px, 4.1vw, 56px);
+      line-height: 1.06;
       letter-spacing: -0.03em;
-      margin: 0 0 26px;
+      margin: 0 0 24px;
       color: var(--ink);
       text-shadow: 0 8px 30px rgba(0, 0, 0, 0.48);
     }
@@ -214,34 +259,44 @@
       display: inline-flex;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
-      min-height: 68px;
-      padding: 10px 12px 10px 34px;
+      gap: 22px;
+      min-height: 66px;
+      padding: 10px 12px 10px 30px;
       border-radius: 999px;
       background: linear-gradient(135deg, #F4AE62 0%, #DA8534 100%);
       color: var(--accent-ink);
-      font-family: "Montserrat", sans-serif;
+      font-family: "Manrope", sans-serif;
       font-weight: 800;
-      font-size: 18px;
+      font-size: 17px;
       letter-spacing: -0.01em;
       border: 0;
       cursor: pointer;
-      transition: transform 0.12s var(--ease), box-shadow 0.25s var(--ease), filter 0.2s var(--ease);
-      box-shadow: 0 18px 46px rgba(226, 148, 67, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+      transition: transform 100ms var(--ease-out), box-shadow 220ms var(--ease-out), filter 180ms var(--ease-out);
+      box-shadow: 0 18px 46px rgba(226, 148, 67, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.44);
     }
 
-    .btn-primary:hover {
-      filter: brightness(1.06);
-      box-shadow: 0 22px 54px rgba(226, 148, 67, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.50);
+    @media (hover: hover) and (pointer: fine) {
+      .btn-primary:hover {
+        filter: brightness(1.06);
+        box-shadow: 0 22px 54px rgba(226, 148, 67, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.54);
+      }
+      .btn-primary:hover .btn-circle,
+      .btn-ghost:hover .btn-circle {
+        transform: translateX(3px) scale(1.06);
+      }
+      .btn-primary:hover .btn-circle svg,
+      .btn-ghost:hover .btn-circle svg {
+        transform: translateX(1.5px);
+      }
     }
 
     .btn-primary:active {
-      transform: scale(0.985);
+      transform: scale(0.97);
     }
 
     .btn-circle {
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       border-radius: 999px;
       background: var(--accent-ink);
       color: var(--ink);
@@ -249,6 +304,11 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      transition: transform 200ms var(--ease-out);
+    }
+
+    .btn-circle svg {
+      transition: transform 200ms var(--ease-out);
     }
 
     .hero-note {
@@ -335,11 +395,11 @@
 
     .house-tag__price {
       display: block;
-      font-family: "Montserrat", sans-serif;
-      font-size: 30px;
-      font-weight: 800;
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
       letter-spacing: -0.025em;
-      line-height: 1.1;
+      line-height: 1.15;
       color: var(--accent-hover);
       font-variant-numeric: tabular-nums;
       margin-top: 6px;
@@ -379,10 +439,10 @@
     }
 
     .hero-bar__val {
-      font-family: "Montserrat", sans-serif;
-      font-weight: 800;
-      font-size: clamp(22px, 2vw, 28px);
-      line-height: 1.1;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(18px, 1.55vw, 22px);
+      line-height: 1.15;
       letter-spacing: -0.02em;
       font-variant-numeric: tabular-nums;
       color: var(--accent-hover);
@@ -481,7 +541,7 @@
         margin-bottom: 12px;
       }
       .hero-h1 {
-        font-size: 36px;
+        font-size: 28px;
         margin-bottom: 16px;
       }
       .hero-lead {
@@ -502,7 +562,7 @@
         padding: 15px 14px;
       }
       .hero-bar__val {
-        font-size: 18px;
+        font-size: 14.5px;
       }
       .hero-bar__label {
         font-size: 13px;
@@ -528,10 +588,10 @@
     }
 
     .sec-h2 {
-      font-family: "Montserrat", sans-serif;
-      font-weight: 800;
-      font-size: clamp(28px, 3.2vw, 40px);
-      line-height: 1.14;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(24px, 2.5vw, 34px);
+      line-height: 1.18;
       letter-spacing: -0.025em;
       margin: 0 0 14px;
       color: var(--ink);
@@ -796,14 +856,46 @@
     }
 
     .sheet-price {
-      font-family: "Montserrat", sans-serif;
-      font-weight: 800;
-      font-size: clamp(28px, 2.8vw, 36px);
-      line-height: 1.1;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(22px, 2.15vw, 29px);
+      line-height: 1.15;
       letter-spacing: -0.025em;
       font-variant-numeric: tabular-nums;
       color: var(--ink);
       margin: 0;
+      transition: color 220ms var(--ease-out), transform 180ms var(--ease-out);
+    }
+
+    .sheet-price.is-updated {
+      color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .sheet-tg-preview {
+      background: rgba(11, 17, 15, 0.62);
+      border: 1px solid rgba(242, 170, 94, 0.24);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .sheet-tg-preview__label {
+      display: block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-hover);
+      margin-bottom: 5px;
+    }
+
+    .sheet-tg-preview__text {
+      display: block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12.5px;
+      line-height: 1.48;
+      color: var(--ink-2);
     }
 
     .sheet-summary {
@@ -979,14 +1071,19 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 12px 32px rgba(22, 29, 26, 0.06);
-      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s var(--ease);
+      box-shadow: 0 4px 12px rgba(22, 29, 26, 0.04), 0 18px 40px rgba(22, 29, 26, 0.07);
+      transition: transform 260ms var(--ease-out), box-shadow 260ms var(--ease-out), border-color 260ms var(--ease-out);
     }
 
-    .proj-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 20px 44px rgba(22, 29, 26, 0.11);
-      border-color: rgba(47, 93, 78, 0.35);
+    @media (hover: hover) and (pointer: fine) {
+      .proj-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(22, 29, 26, 0.06), 0 26px 52px rgba(22, 29, 26, 0.12);
+        border-color: rgba(47, 93, 78, 0.38);
+      }
+      .proj-card:hover .proj-media img {
+        transform: scale(1.03);
+      }
     }
 
     .proj-media {
@@ -1511,6 +1608,12 @@
 
     .reviews-viewport {
       overflow: hidden;
+      touch-action: pan-y;
+      cursor: grab;
+    }
+
+    .reviews-viewport:active {
+      cursor: grabbing;
     }
 
     .reviews-track {
@@ -1847,6 +1950,11 @@
                 Отдельно рассчитываются: участок, скважина, септик, забор и&nbsp;подвод сетей от&nbsp;границы участка. Точную смету фиксируем после привязки дома к&nbsp;участку.
               </p>
 
+              <div class="sheet-tg-preview">
+                <span class="sheet-tg-preview__label">Текст заявки в&nbsp;Telegram</span>
+                <span class="sheet-tg-preview__text" id="sheet-tg-preview-text">Барнхаус · 84 м² · Тёплый контур · Винтовые сваи · 3 180 000 - 3 520 000 ₽ (~57 дней)</span>
+              </div>
+
               <div class="sheet-actions">
                 <a class="btn-primary sheet-cta" id="sheet-tg-btn" href="https://t.me/Svroum" target="_blank" rel="noopener noreferrer">
                   <span>Отправить расчёт в&nbsp;Telegram</span>
@@ -1879,7 +1987,7 @@
         </div>
 
         <div class="projects-grid">
-          <article class="proj-card">
+          <article class="proj-card" data-reveal style="--stagger: 0ms;">
             <div class="proj-media">
               <span class="proj-tag">45 дней · 1 этаж</span>
               <img src="assets/antisboy-house-3.webp" alt="Одноэтажный каркасный дом Сканди 72 с террасой" loading="lazy" width="1280" height="720">
@@ -1900,7 +2008,7 @@
             </div>
           </article>
 
-          <article class="proj-card">
+          <article class="proj-card" data-reveal style="--stagger: 90ms;">
             <div class="proj-media">
               <span class="proj-tag">55 дней · Барнхаус</span>
               <img src="assets/antisboy-house-2.webp" alt="Каркасный барнхаус 84 с панорамными окнами" loading="lazy" width="1280" height="853">
@@ -1921,7 +2029,7 @@
             </div>
           </article>
 
-          <article class="proj-card">
+          <article class="proj-card" data-reveal style="--stagger: 180ms;">
             <div class="proj-media">
               <span class="proj-tag">72 дня · 2 этажа</span>
               <img src="assets/antisboy-house-1.webp" alt="Двухэтажный каркасный дом Хвойный 124" loading="lazy" width="920" height="920">
@@ -1982,7 +2090,7 @@
         </div>
 
         <div class="stages-grid">
-          <div class="stage-shell">
+          <div class="stage-shell" data-reveal style="--stagger: 0ms;">
             <article class="stage-card">
               <div class="stage-top">
                 <span class="stage-num">01</span>
@@ -2283,6 +2391,17 @@
         descEl.textContent = state.desc;
         foundEl.textContent = state.found;
 
+        const previewTextEl = document.getElementById("sheet-tg-preview-text");
+        if (previewTextEl) {
+          previewTextEl.textContent = state.type + " · " + state.area + " м² · " + state.pack + " · " + state.found + " · " + minStr + " - " + maxStr + " ₽ (~" + days + " дней)";
+        }
+
+        priceEl.classList.remove("is-updated");
+        void priceEl.offsetWidth;
+        priceEl.classList.add("is-updated");
+        clearTimeout(priceEl._t);
+        priceEl._t = setTimeout(() => priceEl.classList.remove("is-updated"), 260);
+
         lastMessage = buildMessage(minStr, maxStr, days);
         const tgUrl = "https://t.me/Svroum?text=" + encodeURIComponent(lastMessage);
         tgBtn.href = tgUrl;
@@ -2427,8 +2546,48 @@
           revIndex = revIndex >= maxIdx ? 0 : revIndex + 1;
           renderCarousel();
         });
+
+        // Native touch/pointer swipe on reviews carousel
+        const revViewport = document.getElementById("reviews-viewport");
+        if (revViewport) {
+          let startX = 0;
+          let tracking = false;
+          revViewport.addEventListener("pointerdown", (e) => {
+            startX = e.clientX;
+            tracking = true;
+          });
+          revViewport.addEventListener("pointerup", (e) => {
+            if (!tracking) return;
+            tracking = false;
+            const dx = e.clientX - startX;
+            if (Math.abs(dx) > 40) {
+              const maxIdx = Math.max(0, revCards.length - getPerView());
+              if (dx < 0) revIndex = revIndex >= maxIdx ? 0 : revIndex + 1;
+              else revIndex = revIndex <= 0 ? maxIdx : revIndex - 1;
+              renderCarousel();
+            }
+          });
+          revViewport.addEventListener("pointercancel", () => { tracking = false; });
+        }
+
         window.addEventListener("resize", renderCarousel);
         renderCarousel();
+      }
+
+      // GPU-safe scroll reveal via IntersectionObserver
+      const revealEls = document.querySelectorAll("[data-reveal]");
+      if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealEls.forEach((el) => io.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add("is-visible"));
       }
 
       renderCalc();
