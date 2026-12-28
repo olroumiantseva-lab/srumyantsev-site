@@ -593,6 +593,7 @@
     "TYPE": "practical",
     "CATEGORY": "Проверка и безопасность",
     "RELATED_GUIDES": [
+      "/kak-proverit-podlinnost-prilozheniya-neyroseti/",
       "/kak-polzovatsya-ii-s-telefona-golosom-i-fotografiey/",
       "/kak-ponyat-analizy-i-zaklyuchenie-vracha/",
       "/lichnaya-sistema-doveriya-neyroseti/"
@@ -641,6 +642,7 @@
     "TYPE": "practical",
     "CATEGORY": "Документы и информация",
     "RELATED_GUIDES": [
+      "/kak-proverit-dogovor-arendy-kvartiry-s-ii/",
       "/dlinnye-dokumenty-dogovor-otchet-kniga/",
       "/chto-nelzya-zagruzhat-v-neyroset/",
       "/kak-proverit-ne-sovrala-li-neyroset/",
@@ -1134,6 +1136,7 @@
     "TYPE": "practical",
     "CATEGORY": "Начать с ИИ",
     "RELATED_GUIDES": [
+      "/kak-perenesti-chat-iz-kimi-v-chatgpt/",
       "/kak-polzovatsya-deepseek/",
       "/dlinnye-dokumenty-dogovor-otchet-kniga/",
       "/rezhimy-i-modeli-neyroseti/"
@@ -1153,6 +1156,7 @@
     "TYPE": "practical",
     "CATEGORY": "Начать с ИИ",
     "RELATED_GUIDES": [
+      "/kak-polzovatsya-glm/",
       "/kak-polzovatsya-deepseek/",
       "/kak-polzovatsya-kimi/",
       "/tablitsy-i-tsifry-neyroset/"
@@ -1172,6 +1176,7 @@
     "TYPE": "practical",
     "CATEGORY": "Документы и информация",
     "RELATED_GUIDES": [
+      "/kak-polzovatsya-notebooklm/",
       "/kak-proverit-ne-sovrala-li-neyroset/",
       "/rezhimy-i-modeli-neyroseti/",
       "/kakuyu-neyroset-vybrat-2026/"
@@ -1199,5 +1204,96 @@
     "HUBS": [
       "models"
     ]
+  },
+  {
+    "originalOrder": 75,
+    "duration": "23 минут",
+    "title": "GLM (Z.ai): как пользоваться китайской нейросетью на русском",
+    "description": "GLM (ГЛМ, Z.ai, Зет AI): Как открыть официальный чат Z.ai, сделать первый запрос на русском, превратить заметки в рабочий план и проверить результат.",
+    "url": "/kak-polzovatsya-glm/",
+    "cta": "Начать с GLM",
+    "LEVEL": 0,
+    "TYPE": "practical",
+    "CATEGORY": "Начать с ИИ",
+    "RELATED_GUIDES": [
+      "/kak-polzovatsya-qwen/",
+      "/kak-polzovatsya-deepseek/",
+      "/rezhimy-i-modeli-neyroseti/"
+    ],
+    "HUBS": [
+      "models"
+    ]
+  },
+  {
+    "originalOrder": 76,
+    "duration": "23 минут",
+    "title": "NotebookLM (Gemini Notebook): как работать с документами и источниками",
+    "description": "NotebookLM (Ноутбук ЛМ, Gemini Notebook): Как создать блокнот Gemini Notebook, ранее NotebookLM, задать вопросы по PDF и заметкам, проверить цитаты и сравнить источники.",
+    "url": "/kak-polzovatsya-notebooklm/",
+    "cta": "Работать с источниками",
+    "LEVEL": 0,
+    "TYPE": "practical",
+    "CATEGORY": "Документы и информация",
+    "RELATED_GUIDES": [
+      "/kak-polzovatsya-perplexity/",
+      "/kak-proverit-ne-sovrala-li-neyroset/",
+      "/dlinnye-dokumenty-dogovor-otchet-kniga/"
+    ],
+    "HUBS": [
+      "search"
+    ]
+  },
+  {
+    "originalOrder": 77,
+    "duration": "22 минут",
+    "title": "Как перенести важное из чата Kimi в новый ChatGPT",
+    "description": "Перенос Кими: Как скопировать важные сообщения Kimi, подготовить краткую сводку и продолжить задачу в новом чате ChatGPT без обещания автоматического импорта истории.",
+    "url": "/kak-perenesti-chat-iz-kimi-v-chatgpt/",
+    "cta": "Перенести контекст",
+    "LEVEL": 1,
+    "TYPE": "practical",
+    "CATEGORY": "Система работы",
+    "RELATED_GUIDES": [
+      "/kak-polzovatsya-kimi/",
+      "/kak-perenesti-istoriyu-chatgpt-iz-odnogo-chata-v-drugoy/",
+      "/kak-ne-poteryat-perepiski-s-ii/"
+    ],
+    "HUBS": [
+      "models"
+    ]
+  },
+  {
+    "originalOrder": 78,
+    "duration": "25 минут",
+    "title": "Как проверить договор аренды квартиры с помощью ИИ",
+    "description": "Проверка договора найма или аренды квартиры с нейросетью: платежи, обеспечительный платёж, коммуналка, акт приёма, досрочный выезд и вопросы собственнику.",
+    "url": "/kak-proverit-dogovor-arendy-kvartiry-s-ii/",
+    "cta": "Проверить договор найма",
+    "LEVEL": 1,
+    "TYPE": "practical",
+    "CATEGORY": "Документы и информация",
+    "RELATED_GUIDES": [
+      "/kak-razobrat-dogovor-s-pomoshchyu-neyroseti/",
+      "/dlinnye-dokumenty-dogovor-otchet-kniga/",
+      "/chto-nelzya-zagruzhat-v-neyroset/"
+    ],
+    "HUBS": []
+  },
+  {
+    "originalOrder": 79,
+    "duration": "24 минут",
+    "title": "Как отличить официальное приложение нейросети от подделки",
+    "description": "Как проверить приложение ChatGPT или другой нейросети до установки: официальный сайт, издатель, магазин, разрешения, подписка и действия при сомнительной ссылке.",
+    "url": "/kak-proverit-podlinnost-prilozheniya-neyroseti/",
+    "cta": "Проверить приложение",
+    "LEVEL": 0,
+    "TYPE": "practical",
+    "CATEGORY": "Проверка и безопасность",
+    "RELATED_GUIDES": [
+      "/chto-nelzya-zagruzhat-v-neyroset/",
+      "/kak-proverit-ne-sovrala-li-neyroset/",
+      "/kakuyu-neyroset-vybrat-2026/"
+    ],
+    "HUBS": []
   }
 ]
