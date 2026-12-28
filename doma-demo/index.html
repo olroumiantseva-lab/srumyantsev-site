@@ -1,0 +1,2760 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Хвойный Каркас - тёплые каркасные дома за 45-75 дней</title>
+  <meta name="description" content="Построим тёплый каркасный дом за 45-75 дней. Фиксируем цену и комплектацию в договоре до начала работ. Оцените смету дома за 1 минуту без звонков.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0B110F">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0B110F;
+      --bg-alt: #121B18;
+      --card: #18231F;
+      --paper: #FAF7F2;
+      --paper-soft: #F1ECE3;
+      --ink: #F7FAF8;
+      --ink-2: rgba(242, 247, 244, 0.90);
+      --ink-3: rgba(208, 220, 214, 0.78);
+      --paper-ink: #161D1A;
+      --paper-muted: #525C58;
+      --accent: #E29443;
+      --accent-hover: #F2AA5E;
+      --accent-ink: #101613;
+      --pine: #2F5D4E;
+      --line: rgba(255, 255, 255, 0.14);
+      --paper-line: rgba(22, 29, 26, 0.12);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --font-display: "Unbounded", system-ui, sans-serif;
+      --max: 1360px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.56;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Subtle fixed film-grain texture (60fps GPU-safe) */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      pointer-events: none;
+      opacity: 0.024;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    a, button {
+      touch-action: manipulation;
+    }
+
+    button, .btn-primary, .btn-ghost, .sheet-util-btn, .stages-foot a {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--accent-hover);
+      outline-offset: 3px;
+    }
+
+    /* Scroll entry choreography */
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+      transition-delay: var(--stagger, 0ms);
+    }
+
+    [data-reveal].is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      [data-reveal] {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 52px;
+    }
+
+    /* Demo ribbon (hideable with ?demo=0) */
+    .demo-ribbon {
+      position: relative;
+      z-index: 5;
+      background: rgba(11, 17, 15, 0.96);
+      border-bottom: 1px solid rgba(226, 148, 67, 0.24);
+      padding: 8px 16px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--ink-3);
+    }
+
+    .demo-ribbon a {
+      color: var(--accent-hover);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Screen 1: Full-bleed WOW Hero */
+    .hero-stage {
+      position: relative;
+      min-height: calc(100svh - 37px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 32px 0 32px;
+      isolation: isolate;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+    }
+
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 80% 45%;
+      filter: brightness(1.14) contrast(1.06) saturate(1.10);
+    }
+
+    /* Lightened directional gradient: readable left column, bright unmistakable barnhouse on right */
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(94deg,
+          rgba(9, 15, 13, 0.92) 0%,
+          rgba(9, 15, 13, 0.78) 28%,
+          rgba(9, 15, 13, 0.36) 48%,
+          rgba(9, 15, 13, 0.04) 70%,
+          rgba(9, 15, 13, 0.14) 100%
+        ),
+        linear-gradient(180deg,
+          rgba(9, 15, 13, 0.28) 0%,
+          rgba(9, 15, 13, 0) 22%,
+          rgba(9, 15, 13, 0) 68%,
+          rgba(9, 15, 13, 0.86) 100%
+        );
+    }
+
+    .hero-inner {
+      position: relative;
+      min-height: calc(100svh - 101px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    /* Main row: headline starts at the same top line as the brand badge on the right */
+    .hero-main {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 32px;
+      align-items: start;
+      flex: 1;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding-top: 4px;
+    }
+
+    .eyebrow {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-hover);
+      margin: 0 0 18px;
+    }
+
+    /* 4-line monumental architectural headline */
+    .hero-h1 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(36px, 4.1vw, 56px);
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      margin: 0 0 24px;
+      color: var(--ink);
+      text-shadow: 0 8px 30px rgba(0, 0, 0, 0.48);
+    }
+
+    .hero-h1 .line {
+      display: block;
+    }
+
+    .hero-h1 .accent {
+      display: block;
+      color: var(--accent-hover);
+      margin-top: 4px;
+    }
+
+    .hero-lead {
+      font-size: 19px;
+      line-height: 1.54;
+      color: var(--ink-2);
+      margin: 0 0 34px;
+      max-width: 530px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Single large CTA button */
+    .hero-cta-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+      min-height: 66px;
+      padding: 10px 12px 10px 30px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #F4AE62 0%, #DA8534 100%);
+      color: var(--accent-ink);
+      font-family: "Manrope", sans-serif;
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: -0.01em;
+      border: 0;
+      cursor: pointer;
+      transition: transform 100ms var(--ease-out), box-shadow 220ms var(--ease-out), filter 180ms var(--ease-out);
+      box-shadow: 0 18px 46px rgba(226, 148, 67, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.44);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .btn-primary:hover {
+        filter: brightness(1.06);
+        box-shadow: 0 22px 54px rgba(226, 148, 67, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.54);
+      }
+      .btn-primary:hover .btn-circle,
+      .btn-ghost:hover .btn-circle {
+        transform: translateX(3px) scale(1.06);
+      }
+      .btn-primary:hover .btn-circle svg,
+      .btn-ghost:hover .btn-circle svg {
+        transform: translateX(1.5px);
+      }
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .btn-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      background: var(--accent-ink);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 200ms var(--ease-out);
+    }
+
+    .btn-circle svg {
+      transition: transform 200ms var(--ease-out);
+    }
+
+    .hero-note {
+      font-size: 14px;
+      color: var(--ink-3);
+      margin: 0;
+    }
+
+    /* Right column: Brand pill at top-right, House tag at bottom-right */
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: space-between;
+      align-self: stretch;
+      min-height: 100%;
+      gap: 24px;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 13px;
+      padding: 11px 20px 11px 13px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(16, 30, 25, 0.84) 0%, rgba(28, 44, 36, 0.76) 55%, rgba(226, 148, 67, 0.24) 100%);
+      border: 1px solid rgba(242, 170, 94, 0.42);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(145deg, rgba(226, 148, 67, 0.28), rgba(47, 93, 78, 0.42));
+      border: 1px solid rgba(242, 170, 94, 0.50);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-hover);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      text-align: left;
+    }
+
+    .brand-name {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .brand-city {
+      font-size: 13px;
+      color: var(--ink-2);
+      line-height: 1.2;
+    }
+
+    .house-tag {
+      padding: 14px 20px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, rgba(15, 24, 20, 0.88) 0%, rgba(26, 38, 32, 0.82) 70%, rgba(226, 148, 67, 0.20) 100%);
+      border: 1px solid rgba(242, 170, 94, 0.45);
+      backdrop-filter: blur(14px);
+      text-align: right;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .house-tag__title {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-2);
+      line-height: 1.3;
+    }
+
+    .house-tag__price {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      color: var(--accent-hover);
+      font-variant-numeric: tabular-nums;
+      margin-top: 6px;
+      text-shadow: 0 4px 18px rgba(242, 170, 94, 0.25);
+    }
+
+    /* Full-width 4-part bottom bar: unified gold values, evenly distributed */
+    .hero-bar {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-radius: 18px;
+      background: rgba(12, 19, 16, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(14px);
+      overflow: hidden;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.36);
+    }
+
+    .hero-bar__item {
+      padding: 22px 24px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .hero-bar__item + .hero-bar__item::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 18px;
+      bottom: 18px;
+      width: 1px;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .hero-bar__val {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(18px, 1.55vw, 22px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent-hover);
+      white-space: nowrap;
+    }
+
+    .hero-bar__label {
+      font-size: 15px;
+      color: var(--ink-2);
+      line-height: 1.35;
+    }
+
+    @media (max-width: 1080px) {
+      .wrap {
+        padding: 0 28px;
+      }
+      .hero-main {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .hero-right {
+        order: -1;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        min-height: auto;
+      }
+      .hero-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .hero-bar__item:nth-child(3)::before {
+        display: none;
+      }
+      .hero-bar__item:nth-child(3),
+      .hero-bar__item:nth-child(4) {
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .wrap {
+        padding: 0 18px;
+      }
+      .demo-ribbon {
+        font-size: 12px;
+        padding: 8px 12px;
+      }
+      .hero-stage {
+        min-height: auto;
+        padding: 16px 0 28px;
+      }
+      .hero-inner {
+        min-height: auto;
+        gap: 22px;
+      }
+      .hero-bg img {
+        object-position: 62% 24%;
+        filter: brightness(1.16) contrast(1.05) saturate(1.10);
+      }
+      .hero-scrim {
+        background:
+          linear-gradient(180deg,
+            rgba(9, 15, 13, 0.22) 0%,
+            rgba(9, 15, 13, 0.44) 30%,
+            rgba(9, 15, 13, 0.80) 64%,
+            rgba(9, 15, 13, 0.95) 100%
+          );
+      }
+      .hero-copy {
+        padding-top: 22px;
+      }
+      .hero-right {
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 10px;
+      }
+      .brand-badge {
+        padding: 8px 14px 8px 10px;
+        gap: 10px;
+      }
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+      }
+      .brand-name {
+        font-size: 15px;
+      }
+      .brand-city {
+        font-size: 12px;
+      }
+      .house-tag {
+        display: none;
+      }
+      .eyebrow {
+        font-size: 11px;
+        margin-bottom: 12px;
+      }
+      .hero-h1 {
+        font-size: 28px;
+        margin-bottom: 16px;
+      }
+      .hero-lead {
+        font-size: 16px;
+        margin-bottom: 24px;
+      }
+      .btn-primary {
+        width: 100%;
+        min-height: 60px;
+        padding: 8px 10px 8px 24px;
+        font-size: 16px;
+      }
+      .btn-circle {
+        width: 42px;
+        height: 42px;
+      }
+      .hero-bar__item {
+        padding: 15px 14px;
+      }
+      .hero-bar__val {
+        font-size: 14.5px;
+      }
+      .hero-bar__label {
+        font-size: 13px;
+      }
+    }
+
+    /* ===== SHARED SECTION TYPOGRAPHY ===== */
+    .sec {
+      padding: 88px 0;
+      position: relative;
+    }
+
+    .sec--dark-alt {
+      background:
+        radial-gradient(50% 45% at 86% 24%, rgba(226, 148, 67, 0.08) 0%, rgba(226, 148, 67, 0) 70%),
+        var(--bg-alt);
+      border-top: 1px solid var(--line);
+    }
+
+    .sec-head {
+      max-width: 760px;
+      margin-bottom: 42px;
+    }
+
+    .sec-h2 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(24px, 2.5vw, 34px);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      margin: 0 0 14px;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    .sec-sub {
+      font-size: 17px;
+      line-height: 1.56;
+      color: var(--ink-2);
+      margin: 0;
+    }
+
+    /* ===== SCREEN 2: CALCULATOR + PRINTABLE SHEET ===== */
+    .sec-head--wide {
+      max-width: 100%;
+      margin-bottom: 32px;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    /* Left calculator: light paper card inside Double-Bezel pine-bordered shell */
+    .calc-panel-shell {
+      padding: 6px;
+      border-radius: 24px;
+      background: rgba(47, 93, 78, 0.24);
+      border: 1px solid rgba(94, 168, 141, 0.34);
+      display: flex;
+    }
+
+    .calc-panel {
+      width: 100%;
+      background: var(--paper);
+      color: var(--paper-ink);
+      border-radius: 18px;
+      padding: 28px 30px;
+      border: 1px solid rgba(22, 29, 26, 0.10);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.32);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .calc-intro {
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--paper-muted);
+      margin: 0;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--paper-line);
+    }
+
+    .calc-group__top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 11px;
+    }
+
+    .calc-label {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--paper-ink);
+      letter-spacing: 0.01em;
+    }
+
+    .calc-area-val {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 22px;
+      font-weight: 600;
+      color: #9A5518;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .opt-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .opt-btn {
+      min-height: 50px;
+      padding: 12px 10px;
+      border-radius: 12px;
+      background: var(--paper-soft);
+      border: 1px solid rgba(22, 29, 26, 0.14);
+      color: var(--paper-ink);
+      font-family: "Manrope", sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: border-color 0.18s var(--ease), background 0.18s var(--ease), color 0.18s var(--ease), transform 0.1s var(--ease);
+    }
+
+    .opt-btn:hover {
+      border-color: rgba(47, 93, 78, 0.55);
+      background: #EAE4D8;
+    }
+
+    .opt-btn:active {
+      transform: scale(0.985);
+    }
+
+    .opt-btn.is-active {
+      background: #18231F;
+      border-color: #18231F;
+      color: var(--ink);
+      box-shadow: 0 8px 20px rgba(15, 22, 20, 0.22);
+    }
+
+    .opt-btn--pack {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 14px 15px;
+      min-height: 76px;
+    }
+
+    .opt-btn__title {
+      font-size: 15px;
+      font-weight: 700;
+      color: inherit;
+      line-height: 1.25;
+    }
+
+    .opt-btn__meta {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      font-weight: 600;
+      color: #9A5518;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .opt-btn.is-active .opt-btn__meta {
+      color: var(--accent-hover);
+    }
+
+    .opt-btn__sub {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--paper-muted);
+      line-height: 1.35;
+    }
+
+    .opt-btn.is-active .opt-btn__sub {
+      color: var(--ink-3);
+    }
+
+    /* Range slider + presets on light paper with 1:1 live fill track */
+    .range-input {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #18231F 0%, #D98434 var(--range-pct, 31%), rgba(22, 29, 26, 0.14) var(--range-pct, 31%));
+      outline: none;
+      margin: 8px 0 14px;
+      cursor: pointer;
+    }
+
+    .range-input::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #18231F;
+      border: 3px solid var(--accent-hover);
+      box-shadow: 0 4px 14px rgba(15, 22, 20, 0.34);
+      cursor: pointer;
+      transition: transform 140ms var(--ease-out);
+    }
+
+    .range-input:active::-webkit-slider-thumb {
+      transform: scale(1.12);
+    }
+
+    .range-input::-moz-range-thumb {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #18231F;
+      border: 3px solid var(--accent-hover);
+      box-shadow: 0 4px 14px rgba(15, 22, 20, 0.34);
+      cursor: pointer;
+    }
+
+    .preset-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .preset-btn {
+      min-height: 48px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--paper-soft);
+      border: 1px solid rgba(22, 29, 26, 0.13);
+      color: var(--paper-muted);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.18s var(--ease), color 0.18s var(--ease), background 0.18s var(--ease), transform 100ms var(--ease-out);
+    }
+
+    .preset-btn:active {
+      transform: scale(0.97);
+    }
+
+    .preset-btn:hover {
+      border-color: rgba(24, 35, 31, 0.45);
+      color: var(--paper-ink);
+    }
+
+    .preset-btn.is-active {
+      border-color: #18231F;
+      color: var(--ink);
+      background: #18231F;
+    }
+
+    /* Right Estimate Sheet: Dark pine card inside matching Double-Bezel shell */
+    .sheet-shell {
+      padding: 6px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      display: flex;
+    }
+
+    .sheet {
+      width: 100%;
+      height: 100%;
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 18px;
+      padding: 30px 32px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 24px 60px rgba(0, 0, 0, 0.38);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .sheet-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed var(--line);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-3);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .sheet-price {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(22px, 2.15vw, 29px);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      margin: 0;
+      transition: color 220ms var(--ease-out), transform 180ms var(--ease-out);
+    }
+
+    .sheet-price.is-updated {
+      color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Signature Detail: live architectural cost breakdown bar */
+    .cost-bar-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cost-bar {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      display: flex;
+      gap: 2px;
+    }
+
+    .cost-seg {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 360ms var(--ease);
+    }
+
+    .cost-seg--found { background: #4E8B75; }
+    .cost-seg--frame { background: #E29443; }
+    .cost-seg--finish { background: #E9DEC9; }
+
+    .cost-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      color: var(--ink-3);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cost-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cost-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .sheet-deliverables {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--ink-3);
+    }
+
+    .sheet-deliverables span {
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: var(--ink-2);
+    }
+
+    .sheet-tg-preview {
+      background: rgba(11, 17, 15, 0.62);
+      border: 1px solid rgba(242, 170, 94, 0.24);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .sheet-tg-preview__label {
+      display: block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-hover);
+      margin-bottom: 5px;
+    }
+
+    .sheet-tg-preview__text {
+      display: block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12.5px;
+      line-height: 1.48;
+      color: var(--ink-2);
+    }
+
+    .sheet-summary {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent-hover);
+      margin: -10px 0 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sheet-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--line);
+    }
+
+    .sheet-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 16px;
+      line-height: 1.4;
+    }
+
+    .sheet-list__k {
+      color: var(--ink-3);
+      flex-shrink: 0;
+    }
+
+    .sheet-list__v {
+      font-weight: 700;
+      color: var(--ink);
+      text-align: right;
+    }
+
+    .sheet-note {
+      background: rgba(11, 17, 15, 0.50);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 15px;
+      line-height: 1.48;
+      color: var(--ink-2);
+      margin: 0;
+    }
+
+    .sheet-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sheet-cta {
+      width: 100%;
+      justify-content: space-between;
+      min-height: 58px;
+      padding: 8px 10px 8px 26px;
+      font-size: 16px;
+      box-shadow: 0 12px 28px rgba(218, 133, 52, 0.28);
+    }
+
+    .sheet-utils {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .sheet-util-btn {
+      min-height: 48px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--ink);
+      font-family: "Manrope", sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-align: center;
+      transition: background 0.16s var(--ease), border-color 0.16s var(--ease), transform 0.1s var(--ease);
+    }
+
+    .sheet-util-btn:hover {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: rgba(242, 170, 94, 0.50);
+    }
+
+    .sheet-util-btn:active {
+      transform: scale(0.985);
+    }
+
+    @media (max-width: 1024px) {
+      .calc-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .sec {
+        padding: 58px 0;
+      }
+      .sec-head {
+        margin-bottom: 28px;
+      }
+      .calc-panel {
+        padding: 20px 16px;
+        gap: 22px;
+      }
+      .opt-row-3 {
+        grid-template-columns: 1fr;
+      }
+      .sheet {
+        padding: 22px 18px;
+      }
+      .sheet-list li {
+        flex-direction: column;
+        gap: 3px;
+        font-size: 16px;
+      }
+      .sheet-list__v {
+        text-align: left;
+      }
+      .sheet-cta {
+        padding: 8px 8px 8px 18px;
+        font-size: 14.5px;
+        gap: 10px;
+      }
+      .sheet-util-btn {
+        font-size: 13.5px;
+        padding: 10px 8px;
+      }
+    }
+
+    /* ===== SCREEN 3: PROJECTS, CONSTRUCTIVE & REVIEWS CAROUSEL (LIGHT PAPER) ===== */
+    .sec--paper {
+      background: var(--paper);
+      color: var(--paper-ink);
+      border-top: 1px solid var(--paper-line);
+    }
+
+    .sec--paper .eyebrow {
+      color: #9A5518;
+    }
+
+    .sec--paper .sec-h2 {
+      color: var(--paper-ink);
+    }
+
+    .sec--paper .sec-sub {
+      color: var(--paper-muted);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      margin-bottom: 28px;
+    }
+
+    .proj-card {
+      background: #FFFFFF;
+      border-radius: 20px;
+      border: 1px solid var(--paper-line);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 12px rgba(22, 29, 26, 0.04), 0 18px 40px rgba(22, 29, 26, 0.07);
+      transition: transform 260ms var(--ease-out), box-shadow 260ms var(--ease-out), border-color 260ms var(--ease-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .proj-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(22, 29, 26, 0.06), 0 26px 52px rgba(22, 29, 26, 0.12);
+        border-color: rgba(47, 93, 78, 0.38);
+      }
+      .proj-card:hover .proj-media img {
+        transform: scale(1.03);
+      }
+    }
+
+    .proj-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #E7E1D6;
+    }
+
+    .proj-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s var(--ease);
+    }
+
+    .proj-card:hover .proj-media img {
+      transform: scale(1.03);
+    }
+
+    .proj-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(15, 22, 20, 0.84);
+      color: var(--ink);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      font-weight: 600;
+      backdrop-filter: blur(8px);
+    }
+
+    .proj-body {
+      padding: 22px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 12px;
+    }
+
+    .proj-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .proj-title {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--paper-ink);
+    }
+
+    .proj-area {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      font-weight: 600;
+      color: #9A5518;
+      white-space: nowrap;
+    }
+
+    .proj-specs {
+      font-size: 15px;
+      line-height: 1.48;
+      color: var(--paper-muted);
+      margin: 0;
+    }
+
+    .proj-foot {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--paper-line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .proj-price {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--paper-ink);
+    }
+
+    .proj-price small {
+      display: block;
+      font-family: "Manrope", sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--paper-muted);
+    }
+
+    .proj-btn {
+      min-height: 46px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: #18231F;
+      color: var(--ink);
+      font-family: "Manrope", sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      border: 0;
+      cursor: pointer;
+      transition: background 0.18s var(--ease), transform 0.1s var(--ease);
+    }
+
+    .proj-btn:hover {
+      background: #2F5D4E;
+    }
+
+    .proj-btn:active {
+      transform: scale(0.985);
+    }
+
+    /* Dark-green Constructive band (SP 31-105) with 4 crisp tiles */
+    .spec-band-shell {
+      padding: 6px;
+      border-radius: 24px;
+      background: rgba(24, 35, 31, 0.12);
+      border: 1px solid rgba(24, 35, 31, 0.22);
+    }
+
+    .spec-band {
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      padding: 26px 28px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 18px 42px rgba(15, 22, 20, 0.16);
+    }
+
+    .spec-band__top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .spec-band__title {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      font-size: clamp(20px, 2vw, 24px);
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .spec-band__code {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-hover);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .spec-item {
+      background: rgba(11, 17, 15, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-top: 2px solid var(--accent-hover);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .spec-item h3 {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0 0 6px;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .spec-item p {
+      font-size: 14.5px;
+      line-height: 1.46;
+      color: var(--ink-2);
+      margin: 0;
+    }
+
+    /* ===== SCREEN 4: STAGES & PAYMENT SCHEDULE (DARK PINE) ===== */
+    .sec--stages {
+      background:
+        radial-gradient(48% 50% at 18% 20%, rgba(47, 93, 78, 0.22) 0%, rgba(47, 93, 78, 0) 70%),
+        radial-gradient(42% 45% at 88% 82%, rgba(226, 148, 67, 0.10) 0%, rgba(226, 148, 67, 0) 70%),
+        var(--bg);
+      border-top: 1px solid var(--line);
+    }
+
+    .stages-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 26px;
+    }
+
+    .stage-shell {
+      padding: 5px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex;
+    }
+
+    .stage-card {
+      width: 100%;
+      background: var(--card);
+      border-radius: 17px;
+      padding: 24px 22px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .stage-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .stage-num {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      font-size: 28px;
+      line-height: 1;
+      color: var(--accent-hover);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stage-pay {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      background: rgba(226, 148, 67, 0.16);
+      border: 1px solid rgba(242, 170, 94, 0.36);
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .stage-title {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      font-size: 19px;
+      line-height: 1.24;
+      letter-spacing: -0.015em;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .stage-desc {
+      font-size: 15.5px;
+      line-height: 1.52;
+      color: var(--ink-2);
+      margin: 0;
+    }
+
+    .stage-days {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      color: var(--ink-3);
+    }
+
+    .stages-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      padding: 24px 30px;
+      border-radius: 18px;
+      background: rgba(24, 35, 31, 0.88);
+      border: 1px solid rgba(242, 170, 94, 0.28);
+    }
+
+    .stages-foot p {
+      margin: 0;
+      font-size: clamp(18px, 1.65vw, 22px);
+      font-weight: 600;
+      line-height: 1.42;
+      color: var(--ink);
+      max-width: 720px;
+    }
+
+    .stages-foot__btns {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 280px;
+      flex-shrink: 0;
+    }
+
+    .stages-foot a {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: rgba(242, 170, 94, 0.16);
+      border: 1px solid rgba(242, 170, 94, 0.50);
+      color: var(--accent-hover);
+      font-weight: 700;
+      font-size: 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: background 0.18s var(--ease), color 0.18s var(--ease), border-color 0.18s var(--ease);
+    }
+
+    .stages-foot a.btn-max {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.20);
+      color: var(--ink);
+    }
+
+    .stages-foot a:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: var(--accent-ink);
+    }
+
+    /* ===== SCREEN 5: SPLIT SCREEN (TOP BEIGE REVIEWS + BOTTOM DARK-GREEN CTA & FOOTER) ===== */
+    .screen5-wrap {
+      display: flex;
+      flex-direction: column;
+      min-height: 100svh;
+    }
+
+    /* ===== FINAL CTA & COMPACT FOOTER ===== */
+    .sec--final {
+      background:
+        radial-gradient(56% 70% at 50% 0%, rgba(226, 148, 67, 0.14) 0%, rgba(226, 148, 67, 0) 68%),
+        var(--bg);
+      border-top: 1px solid var(--line);
+      padding: 46px 0 38px;
+      text-align: center;
+    }
+
+    .final-box {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .final-box .sec-h2 {
+      margin: 0;
+    }
+
+    .final-box .sec-sub {
+      max-width: 600px;
+    }
+
+    .final-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(300px, 340px));
+      gap: 14px;
+      margin-top: 10px;
+      justify-content: center;
+    }
+
+    .final-actions .btn-primary,
+    .final-actions .btn-ghost {
+      width: 100%;
+      min-height: 60px;
+      padding: 10px 12px 10px 24px;
+      font-size: 15.5px;
+      white-space: nowrap;
+      justify-content: space-between;
+    }
+
+    .btn-ghost {
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: var(--ink);
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      transition: background 0.18s var(--ease), border-color 0.18s var(--ease), transform 0.1s var(--ease);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(242, 170, 94, 0.55);
+    }
+
+    .btn-ghost:active {
+      transform: scale(0.985);
+    }
+
+    .btn-ghost .btn-circle {
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--ink);
+      width: 42px;
+      height: 42px;
+    }
+
+    .final-actions .btn-primary .btn-circle {
+      width: 42px;
+      height: 42px;
+    }
+
+    .site-footer {
+      background: var(--bg);
+      border-top: 1px solid var(--line);
+      padding: 18px 0 calc(22px + env(safe-area-inset-bottom, 0px));
+      font-size: 14px;
+      color: var(--ink-3);
+    }
+
+    .footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      color: var(--ink);
+      margin-right: 10px;
+    }
+
+    .footer-demo a {
+      color: var(--accent-hover);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 600;
+    }
+
+    /* Separate Reviews section (Screen 5 top half) */
+    .sec--reviews {
+      background: var(--paper-soft);
+      color: var(--paper-ink);
+      border-top: 1px solid var(--paper-line);
+      padding: 46px 0 34px;
+      flex: 1;
+      display: flex;
+      align-items: center;
+    }
+
+    /* Reviews carousel (6 customer reviews) */
+    .reviews-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .reviews-head__left h3 {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      font-size: clamp(24px, 2.5vw, 32px);
+      letter-spacing: -0.025em;
+      margin: 0 0 6px;
+      color: var(--paper-ink);
+    }
+
+    .reviews-head__note {
+      font-size: 15px;
+      color: var(--paper-muted);
+      margin: 0;
+    }
+
+    .reviews-nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rev-arrow {
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid var(--paper-line);
+      color: var(--paper-ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.16s var(--ease), border-color 0.16s var(--ease), color 0.16s var(--ease);
+    }
+
+    .rev-arrow:hover {
+      background: #18231F;
+      border-color: #18231F;
+      color: var(--ink);
+    }
+
+    .reviews-viewport {
+      overflow: hidden;
+      touch-action: pan-y;
+      cursor: grab;
+    }
+
+    .reviews-viewport:active {
+      cursor: grabbing;
+    }
+
+    .reviews-track {
+      display: flex;
+      gap: 20px;
+      transition: transform 0.42s var(--ease);
+      will-change: transform;
+    }
+
+    .rev-card {
+      flex: 0 0 calc((100% - 40px) / 3);
+      background: #FFFFFF;
+      border: 1px solid var(--paper-line);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: 0 10px 26px rgba(22, 29, 26, 0.05);
+    }
+
+    .rev-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: #9A5518;
+    }
+
+    .rev-text {
+      font-size: 16px;
+      line-height: 1.54;
+      color: var(--paper-ink);
+      margin: 0;
+    }
+
+    .rev-author {
+      padding-top: 14px;
+      border-top: 1px solid var(--paper-line);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .rev-author strong {
+      font-size: 15px;
+      color: var(--paper-ink);
+    }
+
+    .rev-author span {
+      font-size: 13px;
+      color: var(--paper-muted);
+    }
+
+    .reviews-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 20px;
+    }
+
+    .rev-dot {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .rev-dot span {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(22, 29, 26, 0.22);
+      transition: width 0.22s var(--ease), background 0.22s var(--ease);
+    }
+
+    .rev-dot.is-active span {
+      width: 28px;
+      background: #18231F;
+    }
+
+    @media (max-width: 1080px) {
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+      .spec-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .stages-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .rev-card {
+        flex: 0 0 calc((100% - 20px) / 2);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .spec-band {
+        padding: 22px 18px;
+      }
+      .spec-grid {
+        grid-template-columns: 1fr;
+      }
+      .stages-grid {
+        grid-template-columns: 1fr;
+      }
+      .stages-foot {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px 18px;
+        gap: 18px;
+      }
+      .stages-foot__btns {
+        width: 100%;
+      }
+      .stages-foot a {
+        width: 100%;
+        justify-content: center;
+      }
+      .screen5-wrap {
+        min-height: auto;
+      }
+      .final-actions {
+        width: 100%;
+        grid-template-columns: 1fr;
+      }
+      .rev-card {
+        flex: 0 0 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-ribbon" id="demo-ribbon">
+    Образец сайта-визитки для&nbsp;строительной компании · <a href="https://t.me/Svroum?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%82%D0%B0%D0%BA%D0%BE%D0%B9%20%D0%B6%D0%B5%20%D1%81%D0%B0%D0%B9%D1%82-%D0%B2%D0%B8%D0%B7%D0%B8%D1%82%D0%BA%D1%83%20%D0%B4%D0%BB%D1%8F%20%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D1%81%D1%82%D0%B2%D0%B0%20%D0%BA%D0%B0%D1%80%D0%BA%D0%B0%D1%81%D0%BD%D1%8B%D1%85%20%D0%B4%D0%BE%D0%BC%D0%BE%D0%B2." target="_blank" rel="noopener noreferrer">Заказать такой&nbsp;же сайт в&nbsp;Telegram</a>
+  </div>
+
+  <main>
+    <!-- ===== SCREEN 1: FULL-BLEED HERO ===== -->
+    <section class="hero-stage" id="top">
+      <div class="hero-bg" aria-hidden="true">
+        <img src="assets/house-2.webp" alt="" width="1280" height="853" fetchpriority="high">
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="wrap">
+        <div class="hero-inner">
+          <div class="hero-main">
+            <div class="hero-copy">
+              <p class="eyebrow">Каркасные дома для&nbsp;жизни</p>
+              <h1 class="hero-h1">
+                <span class="line">Построим</span>
+                <span class="line">тёплый</span>
+                <span class="line">каркасный дом</span>
+                <span class="accent">за&nbsp;45-75&nbsp;дней</span>
+              </h1>
+              <p class="hero-lead">
+                Фиксируем цену и&nbsp;комплектацию в&nbsp;договоре до&nbsp;начала работ. Оцените смету дома за&nbsp;одну минуту без звонков.
+              </p>
+
+              <div class="hero-cta-wrap">
+                <a class="btn-primary" href="#calc">
+                  <span>Рассчитать смету дома</span>
+                  <span class="btn-circle" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M5 12h14"></path>
+                      <path d="m12 5 7 7-7 7"></path>
+                    </svg>
+                  </span>
+                </a>
+                <p class="hero-note">Без телефона и&nbsp;почты · расчёт остаётся у&nbsp;вас</p>
+              </div>
+            </div>
+
+            <div class="hero-right">
+              <div class="brand-badge">
+                <span class="brand-mark" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 10.5 12 3l9 7.5"></path>
+                    <path d="M5 9.5V20h14V9.5"></path>
+                    <path d="M9.5 20v-6h5v6"></path>
+                  </svg>
+                </span>
+                <div class="brand-text">
+                  <span class="brand-name" id="brand-name">Хвойный Каркас</span>
+                  <span class="brand-city" id="brand-city">Москва и&nbsp;Московская область</span>
+                </div>
+              </div>
+
+              <div class="house-tag">
+                <span class="house-tag__title">Барнхаус 84 м² · зимний контур</span>
+                <span class="house-tag__price">от 3,2 млн ₽</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-bar" aria-label="Ключевые условия строительства">
+            <div class="hero-bar__item">
+              <span class="hero-bar__val">от 38 000 ₽/м²</span>
+              <span class="hero-bar__label">тёплый зимний контур</span>
+            </div>
+            <div class="hero-bar__item">
+              <span class="hero-bar__val">5 лет</span>
+              <span class="hero-bar__label">гарантия по&nbsp;договору</span>
+            </div>
+            <div class="hero-bar__item">
+              <span class="hero-bar__val">Поэтапно</span>
+              <span class="hero-bar__label">оплата по&nbsp;согласованному графику</span>
+            </div>
+            <div class="hero-bar__item">
+              <span class="hero-bar__val">200 мм</span>
+              <span class="hero-bar__label">утепление для&nbsp;зимы</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SCREEN 2: CALCULATOR + PRINTABLE ESTIMATE SHEET ===== -->
+    <section class="sec sec--dark-alt" id="calc">
+      <div class="wrap">
+        <div class="sec-head sec-head--wide">
+          <p class="eyebrow">Предварительный расчёт без звонков и&nbsp;переписок</p>
+          <h2 class="sec-h2">Оцените смету вашего дома за&nbsp;одну минуту</h2>
+        </div>
+
+        <div class="calc-grid">
+          <div class="calc-panel-shell">
+            <div class="calc-panel">
+              <p class="calc-intro">Выберите формат, площадь и&nbsp;комплектацию. Справа сразу обновляется оценка стоимости и&nbsp;срока работ.</p>
+              <div>
+                <div class="calc-group__top">
+                  <span class="calc-label">1. Формат дома</span>
+                </div>
+                <div class="opt-row-3" id="calc-type">
+                  <button type="button" class="opt-btn" data-type="Одноэтажный" data-mult="1.00" data-days="45">Одноэтажный</button>
+                  <button type="button" class="opt-btn is-active" data-type="Барнхаус" data-mult="1.05" data-days="55">Барнхаус</button>
+                  <button type="button" class="opt-btn" data-type="Двухэтажный" data-mult="1.12" data-days="68">Двухэтажный</button>
+                </div>
+              </div>
+
+              <div>
+                <div class="calc-group__top">
+                  <label class="calc-label" for="calc-area-range">2. Площадь дома</label>
+                  <span class="calc-area-val" id="calc-area-val">84 м²</span>
+                </div>
+                <input class="range-input" id="calc-area-range" type="range" min="50" max="160" step="2" value="84" aria-label="Площадь дома в квадратных метрах">
+                <div class="preset-row" id="calc-presets">
+                  <button type="button" class="preset-btn" data-area="64">64 м²</button>
+                  <button type="button" class="preset-btn is-active" data-area="84">84 м²</button>
+                  <button type="button" class="preset-btn" data-area="112">112 м²</button>
+                  <button type="button" class="preset-btn" data-area="140">140 м²</button>
+                </div>
+              </div>
+
+              <div>
+                <div class="calc-group__top">
+                  <span class="calc-label">3. Комплектация</span>
+                </div>
+                <div class="opt-row-3" id="calc-pack">
+                  <button type="button" class="opt-btn opt-btn--pack is-active" data-pack="Тёплый контур" data-rate="38000" data-desc="Каркас, утепление 200 мм, кровля, окна, фасад">
+                    <span class="opt-btn__title">Тёплый контур</span>
+                    <span class="opt-btn__meta">38 000 ₽/м²</span>
+                    <span class="opt-btn__sub">Коробка с&nbsp;окнами и&nbsp;фасадом</span>
+                  </button>
+                  <button type="button" class="opt-btn opt-btn--pack" data-pack="Под чистовую" data-rate="52000" data-desc="Тёплый контур + электрика, отопление, вода, обшивка">
+                    <span class="opt-btn__title">Под чистовую</span>
+                    <span class="opt-btn__meta">52 000 ₽/м²</span>
+                    <span class="opt-btn__sub">С&nbsp;инженерией и&nbsp;черновой</span>
+                  </button>
+                  <button type="button" class="opt-btn opt-btn--pack" data-pack="Под ключ" data-rate="68000" data-desc="Полная отделка, сантехника и двери - готов к заезду">
+                    <span class="opt-btn__title">Под ключ</span>
+                    <span class="opt-btn__meta">68 000 ₽/м²</span>
+                    <span class="opt-btn__sub">Заезжай и&nbsp;живи</span>
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <div class="calc-group__top">
+                  <span class="calc-label">4. Фундамент</span>
+                </div>
+                <div class="opt-row-3" id="calc-found">
+                  <button type="button" class="opt-btn is-active" data-found="Винтовые сваи" data-add="0">Винтовые сваи</button>
+                  <button type="button" class="opt-btn" data-found="ЖБ сваи 150x150" data-add="140000">ЖБ сваи (+140к)</button>
+                  <button type="button" class="opt-btn" data-found="Утеплённая плита" data-add="480000">Плита (+480к)</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sheet-shell">
+            <aside class="sheet" aria-live="polite">
+              <div>
+                <div class="sheet-top">
+                  <span>Ориентировочная смета</span>
+                  <span>Без привязки к&nbsp;вашим контактным данным</span>
+                </div>
+
+                <p class="sheet-price" id="sheet-price" style="margin-top: 18px;">3 180 000 - 3 520 000 ₽</p>
+                <p class="sheet-summary" id="sheet-summary" style="margin-top: 8px;">Барнхаус · 84 м² · сборка ~57 дней</p>
+
+                <div class="cost-bar-wrap" style="margin-top: 16px;" aria-label="Структура стоимости дома">
+                  <div class="cost-bar">
+                    <div class="cost-seg cost-seg--found" id="seg-found" style="width: 14%;"></div>
+                    <div class="cost-seg cost-seg--frame" id="seg-frame" style="width: 86%;"></div>
+                    <div class="cost-seg cost-seg--finish" id="seg-finish" style="width: 0%;"></div>
+                  </div>
+                  <div class="cost-legend" id="cost-legend">
+                    <span><i class="cost-dot" style="background:#4E8B75"></i>Фундамент 14%</span>
+                    <span><i class="cost-dot" style="background:#E29443"></i>Каркас и&nbsp;контур 86%</span>
+                  </div>
+                </div>
+              </div>
+
+              <ul class="sheet-list">
+                <li>
+                  <span class="sheet-list__k">Комплектация</span>
+                  <span class="sheet-list__v" id="sheet-pack">Тёплый контур</span>
+                </li>
+                <li>
+                  <span class="sheet-list__k">Что входит</span>
+                  <span class="sheet-list__v" id="sheet-desc">Каркас, утепление 200 мм, кровля, окна, фасад</span>
+                </li>
+                <li>
+                  <span class="sheet-list__k">Фундамент</span>
+                  <span class="sheet-list__v" id="sheet-found">Винтовые сваи</span>
+                </li>
+                <li>
+                  <span class="sheet-list__k">Оплата</span>
+                  <span class="sheet-list__v">Поэтапно по&nbsp;графику в&nbsp;договоре</span>
+                </li>
+              </ul>
+
+              <p class="sheet-note">
+                Отдельно рассчитываются: участок, скважина, септик, забор и&nbsp;подвод сетей от&nbsp;границы участка. Точную смету фиксируем после привязки дома к&nbsp;участку.
+              </p>
+
+              <div class="sheet-deliverables" aria-label="Что вы получите после расчёта">
+                <span>На&nbsp;руки: планировка</span>
+                <span>Ведомость материалов</span>
+                <span>График платежей</span>
+              </div>
+
+              <div class="sheet-tg-preview">
+                <span class="sheet-tg-preview__label">Текст заявки в&nbsp;Telegram</span>
+                <span class="sheet-tg-preview__text" id="sheet-tg-preview-text">Барнхаус · 84 м² · Тёплый контур · Винтовые сваи · 3 180 000 - 3 520 000 ₽ (~57 дней)</span>
+              </div>
+
+              <div class="sheet-actions">
+                <a class="btn-primary sheet-cta" id="sheet-tg-btn" href="https://t.me/Svroum" target="_blank" rel="noopener noreferrer">
+                  <span>Отправить расчёт в&nbsp;Telegram</span>
+                  <span class="btn-circle" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M5 12h14"></path>
+                      <path d="m12 5 7 7-7 7"></path>
+                    </svg>
+                  </span>
+                </a>
+
+                <div class="sheet-utils">
+                  <button type="button" class="sheet-util-btn" id="sheet-copy-btn">Скопировать смету</button>
+                  <a class="sheet-util-btn" href="https://max.ru/u/f9LHodD0cOJInPJlHs_Dh9kNa5gY2xaQoRBJz2e94qPLEDNkXOA1SeZINHs" target="_blank" rel="noopener noreferrer">Написать в&nbsp;МАКС</a>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SCREEN 3: PROJECTS + CONSTRUCTIVE + REVIEWS CAROUSEL ===== -->
+    <section class="sec sec--paper" id="projects">
+      <div class="wrap">
+        <div class="sec-head sec-head--wide">
+          <p class="eyebrow">Типовые проекты и&nbsp;конструктив</p>
+          <h2 class="sec-h2">Популярные дома для&nbsp;круглогодичного проживания</h2>
+          <p class="sec-sub">Любой проект можно подставить в&nbsp;расчёт выше одним нажатием и&nbsp;подобрать под&nbsp;него комплектацию и&nbsp;фундамент.</p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="proj-card" data-reveal style="--stagger: 0ms;">
+            <div class="proj-media">
+              <span class="proj-tag">45 дней · 1 этаж</span>
+              <img src="assets/house-3.webp" alt="Одноэтажный каркасный дом Сканди 72 с террасой" loading="lazy" width="1280" height="720">
+            </div>
+            <div class="proj-body">
+              <div class="proj-head">
+                <h3 class="proj-title">Сканди 72</h3>
+                <span class="proj-area">72 м²</span>
+              </div>
+              <p class="proj-specs">Кухня-гостиная 28 м², две спальни, котельная и&nbsp;крытая терраса 14 м². Удобный дом в&nbsp;один этаж.</p>
+              <div class="proj-foot">
+                <div class="proj-price">
+                  от 2,74 млн ₽
+                  <small>тёплый контур</small>
+                </div>
+                <button type="button" class="proj-btn" data-proj-type="Одноэтажный" data-proj-area="72" data-proj-pack="Тёплый контур">Подставить в&nbsp;расчёт</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="proj-card" data-reveal style="--stagger: 90ms;">
+            <div class="proj-media">
+              <span class="proj-tag">55 дней · Барнхаус</span>
+              <img src="assets/house-2.webp" alt="Каркасный барнхаус 84 с панорамными окнами" loading="lazy" width="1280" height="853">
+            </div>
+            <div class="proj-body">
+              <div class="proj-head">
+                <h3 class="proj-title">Барн 84</h3>
+                <span class="proj-area">84 м²</span>
+              </div>
+              <p class="proj-specs">Второй свет, панорамное остекление в&nbsp;пол, две спальни и&nbsp;просторная терраса вдоль фасада.</p>
+              <div class="proj-foot">
+                <div class="proj-price">
+                  от 3,20 млн ₽
+                  <small>тёплый контур</small>
+                </div>
+                <button type="button" class="proj-btn" data-proj-type="Барнхаус" data-proj-area="84" data-proj-pack="Тёплый контур">Подставить в&nbsp;расчёт</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="proj-card" data-reveal style="--stagger: 180ms;">
+            <div class="proj-media">
+              <span class="proj-tag">72 дня · 2 этажа</span>
+              <img src="assets/house-1.webp" alt="Двухэтажный каркасный дом Хвойный 124" loading="lazy" width="920" height="920">
+            </div>
+            <div class="proj-body">
+              <div class="proj-head">
+                <h3 class="proj-title">Хвойный 124</h3>
+                <span class="proj-area">124 м²</span>
+              </div>
+              <p class="proj-specs">Три спальни, кабинет, два санузла и&nbsp;тёплый гараж или&nbsp;мастерская для&nbsp;постоянного переезда.</p>
+              <div class="proj-foot">
+                <div class="proj-price">
+                  от 4,98 млн ₽
+                  <small>тёплый контур</small>
+                </div>
+                <button type="button" class="proj-btn" data-proj-type="Двухэтажный" data-proj-area="124" data-proj-pack="Тёплый контур">Подставить в&nbsp;расчёт</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="spec-band-shell">
+          <div class="spec-band">
+            <div class="spec-band__top">
+              <h3 class="spec-band__title">Строим из&nbsp;сухой строганой доски камерной сушки</h3>
+              <span class="spec-band__code">Конструктив по&nbsp;СП 31-105</span>
+            </div>
+            <div class="spec-grid">
+              <div class="spec-item">
+                <h3>Каркас 12-14% влажности</h3>
+                <p>Собираем на&nbsp;ершёный гвоздь без чёрных саморезов. Стены не&nbsp;ведёт после первой зимы.</p>
+              </div>
+              <div class="spec-item">
+                <h3>Утепление 200 мм</h3>
+                <p>Базальтовая вата в&nbsp;перекрёстном слое перекрывает стойки и&nbsp;убирает мостики холода.</p>
+              </div>
+              <div class="spec-item">
+                <h3>Герметичный контур</h3>
+                <p>Пароизоляция 200 мкм с&nbsp;проклейкой всех стыков лентой и&nbsp;вентилируемый фасад.</p>
+              </div>
+              <div class="spec-item">
+                <h3>Тёплое остекление</h3>
+                <p>Двухкамерные стеклопакеты 70 мм с&nbsp;энергосберегающим покрытием и&nbsp;тёплым монтажом.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SCREEN 4: STAGES & PAYMENT SCHEDULE ===== -->
+    <section class="sec sec--stages" id="stages">
+      <div class="wrap">
+        <div class="sec-head sec-head--wide">
+          <p class="eyebrow">Порядок работы и&nbsp;оплата по&nbsp;графику</p>
+          <h2 class="sec-h2">Вся стройка в&nbsp;четыре этапа</h2>
+          <p class="sec-sub">Без 100% предоплаты. Смета и&nbsp;график платежей закрепляются в&nbsp;договоре до&nbsp;заезда бригады на&nbsp;участок.</p>
+        </div>
+
+        <div class="stages-grid">
+          <div class="stage-shell" data-reveal style="--stagger: 0ms;">
+            <article class="stage-card">
+              <div class="stage-top">
+                <span class="stage-num">01</span>
+                <span class="stage-pay">Аванс</span>
+              </div>
+              <h3 class="stage-title">Участок и&nbsp;привязка</h3>
+              <p class="stage-desc">Выезжаем на&nbsp;участок, проверяем подъезд и&nbsp;грунт, привязываем дом по&nbsp;сторонам света и&nbsp;фиксируем итоговую смету в&nbsp;договоре.</p>
+              <span class="stage-days">Срок этапа: 1-2 дня</span>
+            </article>
+          </div>
+
+          <div class="stage-shell">
+            <article class="stage-card">
+              <div class="stage-top">
+                <span class="stage-num">02</span>
+                <span class="stage-pay">Частичная оплата</span>
+              </div>
+              <h3 class="stage-title">Фундамент и&nbsp;обвязка</h3>
+              <p class="stage-desc">Монтируем сваи или&nbsp;плиту, собираем обвязку и&nbsp;завозим сухую строганую доску. Оплата после приёмки фундамента на&nbsp;месте.</p>
+              <span class="stage-days">Срок этапа: 7-10 дней</span>
+            </article>
+          </div>
+
+          <div class="stage-shell">
+            <article class="stage-card">
+              <div class="stage-top">
+                <span class="stage-num">03</span>
+                <span class="stage-pay">Частичная оплата</span>
+              </div>
+              <h3 class="stage-title">Каркас, кровля и&nbsp;контур</h3>
+              <p class="stage-desc">Собираем силовой каркас, монтируем кровлю, утепление 200 мм, плёнки и&nbsp;окна. Присылаем фотоотчёты скрытых работ каждые 3 дня.</p>
+              <span class="stage-days">Срок этапа: 25-45 дней</span>
+            </article>
+          </div>
+
+          <div class="stage-shell">
+            <article class="stage-card">
+              <div class="stage-top">
+                <span class="stage-num">04</span>
+                <span class="stage-pay">Окончательная оплата</span>
+              </div>
+              <h3 class="stage-title">Фасад, приёмка и&nbsp;ключи</h3>
+              <p class="stage-desc">Завершаем фасад и&nbsp;выбранную отделку, убираем участок, проверяем дом по&nbsp;чек-листу и&nbsp;выдаём гарантию 5 лет.</p>
+              <span class="stage-days">Срок этапа: 10-18 дней</span>
+            </article>
+          </div>
+        </div>
+
+        <div class="stages-foot">
+          <p>График и&nbsp;доли платежей можно адаптировать под&nbsp;ипотеку через эскроу или&nbsp;поэтапную оплату.</p>
+          <div class="stages-foot__btns">
+            <a href="https://t.me/Svroum?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%20%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8%20%D0%B8%20%D0%BF%D0%BE%D1%8D%D1%82%D0%B0%D0%BF%D0%BD%D0%BE%D0%B9%20%D0%BE%D0%BF%D0%BB%D0%B0%D1%82%D1%8B." target="_blank" rel="noopener noreferrer">Обсудить график в&nbsp;Telegram</a>
+            <a class="btn-max" href="https://max.ru/u/f9LHodD0cOJInPJlHs_Dh9kNa5gY2xaQoRBJz2e94qPLEDNkXOA1SeZINHs" target="_blank" rel="noopener noreferrer">Обсудить график в&nbsp;МАКС</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== SCREEN 5: SPLIT SCREEN (REVIEWS + FINAL CTA + FOOTER) ===== -->
+  <div class="screen5-wrap" id="screen5">
+    <section class="sec--reviews" id="reviews">
+      <div class="wrap">
+        <div class="reviews-block">
+          <div class="reviews-head">
+            <div class="reviews-head__left">
+              <h3>Отзывы заказчиков</h3>
+              <p class="reviews-head__note">Образец блока для&nbsp;демо-сайта - при&nbsp;запуске подставляем реальные отзывы вашей компании</p>
+            </div>
+            <div class="reviews-nav">
+              <button type="button" class="rev-arrow" id="rev-prev" aria-label="Предыдущий отзыв">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>
+              </button>
+              <button type="button" class="rev-arrow" id="rev-next" aria-label="Следующий отзыв">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="reviews-viewport" id="reviews-viewport">
+            <div class="reviews-track" id="reviews-track">
+              <article class="rev-card">
+                <div>
+                  <div class="rev-meta"><span>Барн 84 · 54 дня</span><span>Пример отзыва</span></div>
+                  <p class="rev-text" style="margin-top: 12px;">«Больше всего боялись, что по&nbsp;ходу стройки смета вырастет. В&nbsp;договоре расписали каждый этап, и&nbsp;итоговая сумма сошлась до&nbsp;рубля. Зиму пережили спокойно, дома тепло.»</p>
+                </div>
+                <div class="rev-author">
+                  <strong>Алексей и&nbsp;Марина</strong>
+                  <span>Истринский район · переехали в&nbsp;ноябре</span>
+                </div>
+              </article>
+
+              <article class="rev-card">
+                <div>
+                  <div class="rev-meta"><span>Сканди 72 · 46 дней</span><span>Пример отзыва</span></div>
+                  <p class="rev-text" style="margin-top: 12px;">«Строили для&nbsp;родителей без второго этажа. Удобно, что каждые три дня присылали фото узлов и&nbsp;утепления в&nbsp;Telegram - не&nbsp;приходилось ездить на&nbsp;участок каждый день.»</p>
+                </div>
+                <div class="rev-author">
+                  <strong>Дмитрий К.</strong>
+                  <span>Дмитровский район · тёплый контур</span>
+                </div>
+              </article>
+
+              <article class="rev-card">
+                <div>
+                  <div class="rev-meta"><span>Хвойный 124 · 71 день</span><span>Пример отзыва</span></div>
+                  <p class="rev-text" style="margin-top: 12px;">«Приглашали стороннего технадзора на&nbsp;приёмку каркаса и&nbsp;пароизоляции. Замечаний по&nbsp;узлам и&nbsp;влажности доски не&nbsp;было, все стыки проклеены аккуратно.»</p>
+                </div>
+                <div class="rev-author">
+                  <strong>Сергей В.</strong>
+                  <span>Одинцовский район · под&nbsp;чистовую</span>
+                </div>
+              </article>
+
+              <article class="rev-card">
+                <div>
+                  <div class="rev-meta"><span>Барн 96 · 60 дней</span><span>Пример отзыва</span></div>
+                  <p class="rev-text" style="margin-top: 12px;">«Понравилась оплата по&nbsp;графику: сначала принимали фундамент, потом каркас, потом кровлю и&nbsp;окна. Участок после бригады остался чистым, без гор обрезков.»</p>
+                </div>
+                <div class="rev-author">
+                  <strong>Елена Т.</strong>
+                  <span>Чеховский район · под&nbsp;ключ</span>
+                </div>
+              </article>
+
+              <article class="rev-card">
+                <div>
+                  <div class="rev-meta"><span>Сканди 64 · 44 дня</span><span>Пример отзыва</span></div>
+                  <p class="rev-text" style="margin-top: 12px;">«Сразу на&nbsp;берегу прямо сказали, что скважина и&nbsp;септик идут отдельно, и&nbsp;помогли посчитать общий бюджет. Заехали к&nbsp;майским праздникам, как и&nbsp;договаривались.»</p>
+                </div>
+                <div class="rev-author">
+                  <strong>Игорь и&nbsp;Ольга</strong>
+                  <span>Серпуховский район · под&nbsp;чистовую</span>
+                </div>
+              </article>
+
+              <article class="rev-card">
+                <div>
+                  <div class="rev-meta"><span>Хвойный 112 · 66 дней</span><span>Пример отзыва</span></div>
+                  <p class="rev-text" style="margin-top: 12px;">«Проверяли дом тепловизором в&nbsp;январе при&nbsp;-22°C. Углы и&nbsp;примыкания окон сухие, счёт за&nbsp;отопление оказался ниже, чем за&nbsp;трёшку в&nbsp;городе.»</p>
+                </div>
+                <div class="rev-author">
+                  <strong>Андрей Н.</strong>
+                  <span>Пушкинский район · под&nbsp;ключ</span>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="reviews-dots" id="reviews-dots" aria-label="Переключение слайдов отзывов"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FINAL CTA ===== -->
+    <section class="sec--final" id="final">
+      <div class="wrap">
+        <div class="final-box">
+          <h2 class="sec-h2">Пришлите размеры участка или&nbsp;понравившийся проект</h2>
+          <p class="sec-sub">Подготовим предварительную смету и&nbsp;срок сборки за&nbsp;один день. Без навязчивых звонков и&nbsp;скрытых доплат.</p>
+          <div class="final-actions">
+            <a class="btn-primary" id="final-tg-btn" href="https://t.me/Svroum" target="_blank" rel="noopener noreferrer">
+              <span>Отправить расчёт в&nbsp;Telegram</span>
+              <span class="btn-circle" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </span>
+            </a>
+            <a class="btn-ghost" href="https://max.ru/u/f9LHodD0cOJInPJlHs_Dh9kNa5gY2xaQoRBJz2e94qPLEDNkXOA1SeZINHs" target="_blank" rel="noopener noreferrer">
+              <span>Написать в&nbsp;МАКС</span>
+              <span class="btn-circle" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-row">
+        <div>
+          <span class="footer-brand" id="footer-brand">Хвойный Каркас</span>
+          <span id="footer-city">Москва и&nbsp;Московская область</span>
+        </div>
+        <div class="footer-demo" id="footer-demo">
+          Образец сайта-визитки для&nbsp;строительных компаний · <a href="https://t.me/Svroum?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%82%D0%B0%D0%BA%D0%BE%D0%B9%20%D0%B6%D0%B5%20%D1%81%D0%B0%D0%B9%D1%82-%D0%B2%D0%B8%D0%B7%D0%B8%D1%82%D0%BA%D1%83%20%D0%B4%D0%BB%D1%8F%20%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D1%81%D1%82%D0%B2%D0%B0%20%D0%BA%D0%B0%D1%80%D0%BA%D0%B0%D1%81%D0%BD%D1%8B%D1%85%20%D0%B4%D0%BE%D0%BC%D0%BE%D0%B2." target="_blank" rel="noopener noreferrer">Заказать такой&nbsp;же сайт</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  </div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const name = params.get("name");
+      const city = params.get("city");
+      const demo = params.get("demo");
+      let brandName = "Хвойный Каркас";
+      if (name && name.trim()) {
+        brandName = name.trim();
+        document.getElementById("brand-name").textContent = brandName;
+        document.getElementById("footer-brand").textContent = brandName;
+        document.title = brandName + " - тёплые каркасные дома за 45-75 дней";
+      }
+      if (city && city.trim()) {
+        document.getElementById("brand-city").textContent = city.trim();
+        document.getElementById("footer-city").textContent = city.trim();
+      }
+      if (demo === "0") {
+        const ribbon = document.getElementById("demo-ribbon");
+        const fDemo = document.getElementById("footer-demo");
+        if (ribbon) ribbon.style.display = "none";
+        if (fDemo) fDemo.style.display = "none";
+      }
+
+      const STORAGE_KEY = "karkas_calc_v1";
+      const state = {
+        type: "Барнхаус",
+        mult: 1.05,
+        daysBase: 55,
+        area: 84,
+        pack: "Тёплый контур",
+        rate: 38000,
+        desc: "Каркас, утепление 200 мм, кровля, окна, фасад",
+        found: "Винтовые сваи",
+        foundAdd: 0
+      };
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        if (saved && typeof saved.area === "number") {
+          Object.assign(state, saved);
+        }
+      } catch (e) {}
+
+      const rangeEl = document.getElementById("calc-area-range");
+      const areaValEl = document.getElementById("calc-area-val");
+      const priceEl = document.getElementById("sheet-price");
+      const summaryEl = document.getElementById("sheet-summary");
+      const packEl = document.getElementById("sheet-pack");
+      const descEl = document.getElementById("sheet-desc");
+      const foundEl = document.getElementById("sheet-found");
+      const tgBtn = document.getElementById("sheet-tg-btn");
+      const copyBtn = document.getElementById("sheet-copy-btn");
+
+      function fmtRub(n) {
+        return (Math.round(n / 10000) * 10000).toLocaleString("ru-RU");
+      }
+
+      function buildMessage(minStr, maxStr, days) {
+        return [
+          "Здравствуйте! Сделал предварительный расчёт на сайте (" + brandName + "):",
+          "- Формат: " + state.type + ", " + state.area + " м²",
+          "- Комплектация: " + state.pack,
+          "- Фундамент: " + state.found,
+          "- Ориентир сметы: " + minStr + " - " + maxStr + " ₽ (срок ~" + days + " дней)",
+          "Подскажите, когда удобно обсудить привязку к участку?"
+        ].join("\n");
+      }
+
+      function syncButtons() {
+        document.querySelectorAll("#calc-type .opt-btn").forEach(b => {
+          b.classList.toggle("is-active", b.dataset.type === state.type);
+        });
+        document.querySelectorAll("#calc-pack .opt-btn").forEach(b => {
+          b.classList.toggle("is-active", b.dataset.pack === state.pack);
+        });
+        document.querySelectorAll("#calc-found .opt-btn").forEach(b => {
+          b.classList.toggle("is-active", b.dataset.found === state.found);
+        });
+        document.querySelectorAll("#calc-presets .preset-btn").forEach(b => {
+          b.classList.toggle("is-active", Number(b.dataset.area) === state.area);
+        });
+        rangeEl.value = String(state.area);
+      }
+
+      let lastMessage = "";
+      let animMin = null;
+      let animMax = null;
+      let priceRaf = 0;
+
+      function updateSliderFill() {
+        const pct = ((state.area - 50) / (160 - 50)) * 100;
+        rangeEl.style.setProperty("--range-pct", pct.toFixed(1) + "%");
+      }
+
+      function animatePrice(targetMin, targetMax) {
+        if (animMin === null || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          animMin = targetMin;
+          animMax = targetMax;
+          priceEl.textContent = fmtRub(targetMin) + " - " + fmtRub(targetMax) + " ₽";
+          return;
+        }
+        cancelAnimationFrame(priceRaf);
+        const startMin = animMin;
+        const startMax = animMax;
+        const startTime = performance.now();
+        const duration = 260;
+
+        function tick(now) {
+          const t = Math.min(1, (now - startTime) / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          const curMin = startMin + (targetMin - startMin) * eased;
+          const curMax = startMax + (targetMax - startMax) * eased;
+          priceEl.textContent = fmtRub(curMin) + " - " + fmtRub(curMax) + " ₽";
+          if (t < 1) {
+            priceRaf = requestAnimationFrame(tick);
+          } else {
+            animMin = targetMin;
+            animMax = targetMax;
+            priceEl.textContent = fmtRub(targetMin) + " - " + fmtRub(targetMax) + " ₽";
+          }
+        }
+        priceRaf = requestAnimationFrame(tick);
+      }
+
+      function renderCalc() {
+        const base = state.area * state.rate * state.mult + state.foundAdd;
+        const minVal = base * 0.95;
+        const maxVal = base * 1.05;
+        const minStr = fmtRub(minVal);
+        const maxStr = fmtRub(maxVal);
+        const extraDays = Math.round((state.area - 70) / 10) * 2 + (state.rate > 45000 ? 10 : 0);
+        const days = Math.max(40, Math.min(95, state.daysBase + extraDays));
+
+        areaValEl.textContent = state.area + " м²";
+        updateSliderFill();
+        animatePrice(minVal, maxVal);
+        summaryEl.textContent = state.type + " · " + state.area + " м² · сборка ~" + days + " дней";
+        packEl.textContent = state.pack;
+        descEl.textContent = state.desc;
+        foundEl.textContent = state.found;
+
+        // Live architectural cost structure bar
+        const foundCost = (state.area * 4200) + state.foundAdd;
+        const frameCost = state.area * 33800 * state.mult;
+        const finishCost = Math.max(0, state.area * (state.rate - 38000) * state.mult);
+        const total = foundCost + frameCost + finishCost;
+        const pFound = Math.round((foundCost / total) * 100);
+        const pFinish = Math.round((finishCost / total) * 100);
+        const pFrame = Math.max(10, 100 - pFound - pFinish);
+
+        const segF = document.getElementById("seg-found");
+        const segK = document.getElementById("seg-frame");
+        const segO = document.getElementById("seg-finish");
+        const legend = document.getElementById("cost-legend");
+        if (segF && segK && segO && legend) {
+          segF.style.width = pFound + "%";
+          segK.style.width = pFrame + "%";
+          segO.style.width = pFinish + "%";
+          legend.innerHTML =
+            '<span><i class="cost-dot" style="background:#4E8B75"></i>Фундамент ' + pFound + '%</span>' +
+            '<span><i class="cost-dot" style="background:#E29443"></i>Каркас и&nbsp;контур ' + pFrame + '%</span>' +
+            (pFinish > 0 ? '<span><i class="cost-dot" style="background:#E9DEC9"></i>Отделка и&nbsp;сети ' + pFinish + '%</span>' : '');
+        }
+
+        const previewTextEl = document.getElementById("sheet-tg-preview-text");
+        if (previewTextEl) {
+          previewTextEl.textContent = state.type + " · " + state.area + " м² · " + state.pack + " · " + state.found + " · " + minStr + " - " + maxStr + " ₽ (~" + days + " дней)";
+        }
+
+        priceEl.classList.remove("is-updated");
+        void priceEl.offsetWidth;
+        priceEl.classList.add("is-updated");
+        clearTimeout(priceEl._t);
+        priceEl._t = setTimeout(() => priceEl.classList.remove("is-updated"), 260);
+
+        lastMessage = buildMessage(minStr, maxStr, days);
+        const tgUrl = "https://t.me/Svroum?text=" + encodeURIComponent(lastMessage);
+        tgBtn.href = tgUrl;
+        const finalTgBtn = document.getElementById("final-tg-btn");
+        if (finalTgBtn) finalTgBtn.href = tgUrl;
+        syncButtons();
+
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      document.querySelectorAll("#calc-type .opt-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.type = btn.dataset.type;
+          state.mult = parseFloat(btn.dataset.mult);
+          state.daysBase = parseInt(btn.dataset.days, 10);
+          renderCalc();
+        });
+      });
+
+      document.querySelectorAll("#calc-pack .opt-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.pack = btn.dataset.pack;
+          state.rate = parseInt(btn.dataset.rate, 10);
+          state.desc = btn.dataset.desc;
+          renderCalc();
+        });
+      });
+
+      document.querySelectorAll("#calc-found .opt-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.found = btn.dataset.found;
+          state.foundAdd = parseInt(btn.dataset.add, 10);
+          renderCalc();
+        });
+      });
+
+      document.querySelectorAll("#calc-presets .preset-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.area = parseInt(btn.dataset.area, 10);
+          renderCalc();
+        });
+      });
+
+      rangeEl.addEventListener("input", () => {
+        state.area = parseInt(rangeEl.value, 10);
+        renderCalc();
+      });
+
+      copyBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(lastMessage);
+          copyBtn.textContent = "Смета скопирована";
+          setTimeout(() => { copyBtn.textContent = "Скопировать смету"; }, 2200);
+        } catch (e) {
+          copyBtn.textContent = "Готово для отправки";
+        }
+      });
+
+      window.applyProjectToCalc = function (type, area, pack) {
+        const typeBtn = document.querySelector('#calc-type .opt-btn[data-type="' + type + '"]');
+        if (typeBtn) {
+          state.type = typeBtn.dataset.type;
+          state.mult = parseFloat(typeBtn.dataset.mult);
+          state.daysBase = parseInt(typeBtn.dataset.days, 10);
+        }
+        if (area) state.area = area;
+        if (pack) {
+          const packBtn = document.querySelector('#calc-pack .opt-btn[data-pack="' + pack + '"]');
+          if (packBtn) {
+            state.pack = packBtn.dataset.pack;
+            state.rate = parseInt(packBtn.dataset.rate, 10);
+            state.desc = packBtn.dataset.desc;
+          }
+        }
+        renderCalc();
+        document.getElementById("calc").scrollIntoView({ behavior: "smooth" });
+      };
+
+      document.querySelectorAll(".proj-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          window.applyProjectToCalc(
+            btn.dataset.projType,
+            parseInt(btn.dataset.projArea, 10),
+            btn.dataset.projPack
+          );
+        });
+      });
+
+      // Reviews carousel
+      const revTrack = document.getElementById("reviews-track");
+      const revCards = revTrack ? [...revTrack.querySelectorAll(".rev-card")] : [];
+      const revDotsWrap = document.getElementById("reviews-dots");
+      const revPrev = document.getElementById("rev-prev");
+      const revNext = document.getElementById("rev-next");
+      let revIndex = 0;
+
+      function getPerView() {
+        if (window.innerWidth <= 680) return 1;
+        if (window.innerWidth <= 1080) return 2;
+        return 3;
+      }
+
+      function renderCarousel() {
+        if (!revTrack || !revCards.length) return;
+        const perView = getPerView();
+        const maxIdx = Math.max(0, revCards.length - perView);
+        if (revIndex > maxIdx) revIndex = maxIdx;
+        if (revIndex < 0) revIndex = 0;
+
+        const cardW = revCards[0].getBoundingClientRect().width;
+        const gap = 20;
+        revTrack.style.transform = "translateX(" + (-(revIndex * (cardW + gap))) + "px)";
+
+        const stepsCount = maxIdx + 1;
+        if (revDotsWrap.childElementCount !== stepsCount) {
+          revDotsWrap.innerHTML = "";
+          for (let i = 0; i < stepsCount; i++) {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "rev-dot";
+            b.setAttribute("aria-label", "Отзыв " + (i + 1));
+            b.innerHTML = "<span></span>";
+            b.addEventListener("click", () => { revIndex = i; renderCarousel(); });
+            revDotsWrap.appendChild(b);
+          }
+        }
+        [...revDotsWrap.children].forEach((dot, i) => {
+          dot.classList.toggle("is-active", i === revIndex);
+        });
+      }
+
+      if (revPrev && revNext) {
+        revPrev.addEventListener("click", () => {
+          const maxIdx = Math.max(0, revCards.length - getPerView());
+          revIndex = revIndex <= 0 ? maxIdx : revIndex - 1;
+          renderCarousel();
+        });
+        revNext.addEventListener("click", () => {
+          const maxIdx = Math.max(0, revCards.length - getPerView());
+          revIndex = revIndex >= maxIdx ? 0 : revIndex + 1;
+          renderCarousel();
+        });
+
+        // Native touch/pointer swipe on reviews carousel
+        const revViewport = document.getElementById("reviews-viewport");
+        if (revViewport) {
+          let startX = 0;
+          let tracking = false;
+          revViewport.addEventListener("pointerdown", (e) => {
+            startX = e.clientX;
+            tracking = true;
+          });
+          revViewport.addEventListener("pointerup", (e) => {
+            if (!tracking) return;
+            tracking = false;
+            const dx = e.clientX - startX;
+            if (Math.abs(dx) > 40) {
+              const maxIdx = Math.max(0, revCards.length - getPerView());
+              if (dx < 0) revIndex = revIndex >= maxIdx ? 0 : revIndex + 1;
+              else revIndex = revIndex <= 0 ? maxIdx : revIndex - 1;
+              renderCarousel();
+            }
+          });
+          revViewport.addEventListener("pointercancel", () => { tracking = false; });
+        }
+
+        window.addEventListener("resize", renderCarousel);
+        renderCarousel();
+      }
+
+      // GPU-safe scroll reveal via IntersectionObserver
+      const revealEls = document.querySelectorAll("[data-reveal]");
+      if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealEls.forEach((el) => io.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add("is-visible"));
+      }
+
+      renderCalc();
+    })();
+  </script>
+</body>
+</html>
