@@ -8,7 +8,7 @@
   </url>
   <url>
     <loc>https://srumyantsev.ru/guides/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -434,7 +434,7 @@
   </url>
   <url>
     <loc>https://srumyantsev.ru/chto-nelzya-zagruzhat-v-neyroset/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -461,7 +461,7 @@
   </url>
   <url>
     <loc>https://srumyantsev.ru/kak-razobrat-dogovor-s-pomoshchyu-neyroseti/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -774,21 +774,21 @@
   </url>
   <url>
     <loc>https://srumyantsev.ru/kak-polzovatsya-kimi/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://srumyantsev.ru/kak-polzovatsya-kimi/hero.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://srumyantsev.ru/kak-polzovatsya-qwen/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://srumyantsev.ru/kak-polzovatsya-qwen/hero.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://srumyantsev.ru/kak-polzovatsya-perplexity/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://srumyantsev.ru/kak-polzovatsya-perplexity/hero.webp</image:loc></image:image>
@@ -802,18 +802,53 @@
   </url>
   <url>
     <loc>https://srumyantsev.ru/guides/neuroseti/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://srumyantsev.ru/guides/poisk-i-istochniki/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://srumyantsev.ru/antisboy/</loc>
     <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://srumyantsev.ru/kak-polzovatsya-glm/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://srumyantsev.ru/kak-polzovatsya-glm/hero.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://srumyantsev.ru/kak-polzovatsya-notebooklm/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://srumyantsev.ru/kak-polzovatsya-notebooklm/hero.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://srumyantsev.ru/kak-perenesti-chat-iz-kimi-v-chatgpt/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://srumyantsev.ru/kak-perenesti-chat-iz-kimi-v-chatgpt/hero.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://srumyantsev.ru/kak-proverit-dogovor-arendy-kvartiry-s-ii/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://srumyantsev.ru/kak-proverit-dogovor-arendy-kvartiry-s-ii/hero.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://srumyantsev.ru/kak-proverit-podlinnost-prilozheniya-neyroseti/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://srumyantsev.ru/kak-proverit-podlinnost-prilozheniya-neyroseti/hero.webp</image:loc></image:image>
   </url>
 </urlset>
