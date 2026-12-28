@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Хвойный Каркас - тёплые каркасные дома за 45-75 дней</title>
   <meta name="description" content="Построим тёплый каркасный дом за 45-75 дней. Фиксируем цену и комплектацию в договоре до начала работ. Оцените смету дома за 1 минуту без звонков.">
   <meta name="robots" content="index,follow,max-image-preview:large">
@@ -74,6 +74,13 @@
     button, .btn-primary, .btn-ghost, .sheet-util-btn, .stages-foot a {
       user-select: none;
       -webkit-user-select: none;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--accent-hover);
+      outline-offset: 3px;
     }
 
     /* Scroll entry choreography */
@@ -749,38 +756,43 @@
       color: var(--ink-3);
     }
 
-    /* Range slider + presets on light paper */
+    /* Range slider + presets on light paper with 1:1 live fill track */
     .range-input {
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
       height: 8px;
       border-radius: 999px;
-      background: rgba(22, 29, 26, 0.15);
+      background: linear-gradient(90deg, #18231F 0%, #D98434 var(--range-pct, 31%), rgba(22, 29, 26, 0.14) var(--range-pct, 31%));
       outline: none;
-      margin: 6px 0 14px;
+      margin: 8px 0 14px;
       cursor: pointer;
     }
 
     .range-input::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 24px;
-      height: 24px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
       background: #18231F;
       border: 3px solid var(--accent-hover);
-      box-shadow: 0 4px 12px rgba(15, 22, 20, 0.28);
+      box-shadow: 0 4px 14px rgba(15, 22, 20, 0.34);
       cursor: pointer;
+      transition: transform 140ms var(--ease-out);
+    }
+
+    .range-input:active::-webkit-slider-thumb {
+      transform: scale(1.12);
     }
 
     .range-input::-moz-range-thumb {
-      width: 24px;
-      height: 24px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
       background: #18231F;
       border: 3px solid var(--accent-hover);
-      box-shadow: 0 4px 12px rgba(15, 22, 20, 0.28);
+      box-shadow: 0 4px 14px rgba(15, 22, 20, 0.34);
       cursor: pointer;
     }
 
@@ -791,7 +803,7 @@
     }
 
     .preset-btn {
-      min-height: 44px;
+      min-height: 48px;
       padding: 8px 10px;
       border-radius: 10px;
       background: var(--paper-soft);
@@ -801,7 +813,11 @@
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
-      transition: border-color 0.18s var(--ease), color 0.18s var(--ease), background 0.18s var(--ease);
+      transition: border-color 0.18s var(--ease), color 0.18s var(--ease), background 0.18s var(--ease), transform 100ms var(--ease-out);
+    }
+
+    .preset-btn:active {
+      transform: scale(0.97);
     }
 
     .preset-btn:hover {
@@ -870,6 +886,71 @@
     .sheet-price.is-updated {
       color: var(--accent-hover);
       transform: translateY(-1px);
+    }
+
+    /* Signature Detail: live architectural cost breakdown bar */
+    .cost-bar-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cost-bar {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      display: flex;
+      gap: 2px;
+    }
+
+    .cost-seg {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 360ms var(--ease);
+    }
+
+    .cost-seg--found { background: #4E8B75; }
+    .cost-seg--frame { background: #E29443; }
+    .cost-seg--finish { background: #E9DEC9; }
+
+    .cost-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      color: var(--ink-3);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cost-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cost-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .sheet-deliverables {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--ink-3);
+    }
+
+    .sheet-deliverables span {
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: var(--ink-2);
     }
 
     .sheet-tg-preview {
@@ -1517,7 +1598,7 @@
     .site-footer {
       background: var(--bg);
       border-top: 1px solid var(--line);
-      padding: 18px 0 22px;
+      padding: 18px 0 calc(22px + env(safe-area-inset-bottom, 0px));
       font-size: 14px;
       color: var(--ink-3);
     }
@@ -1923,8 +2004,20 @@
                   <span>Без привязки к&nbsp;вашим контактным данным</span>
                 </div>
 
-                <p class="sheet-price" id="sheet-price" style="margin-top: 20px;">3 180 000 - 3 520 000 ₽</p>
-                <p class="sheet-summary" id="sheet-summary" style="margin-top: 8px;">Барнхаус · 84 м² · сборка ~55 дней</p>
+                <p class="sheet-price" id="sheet-price" style="margin-top: 18px;">3 180 000 - 3 520 000 ₽</p>
+                <p class="sheet-summary" id="sheet-summary" style="margin-top: 8px;">Барнхаус · 84 м² · сборка ~57 дней</p>
+
+                <div class="cost-bar-wrap" style="margin-top: 16px;" aria-label="Структура стоимости дома">
+                  <div class="cost-bar">
+                    <div class="cost-seg cost-seg--found" id="seg-found" style="width: 14%;"></div>
+                    <div class="cost-seg cost-seg--frame" id="seg-frame" style="width: 86%;"></div>
+                    <div class="cost-seg cost-seg--finish" id="seg-finish" style="width: 0%;"></div>
+                  </div>
+                  <div class="cost-legend" id="cost-legend">
+                    <span><i class="cost-dot" style="background:#4E8B75"></i>Фундамент 14%</span>
+                    <span><i class="cost-dot" style="background:#E29443"></i>Каркас и&nbsp;контур 86%</span>
+                  </div>
+                </div>
               </div>
 
               <ul class="sheet-list">
@@ -1949,6 +2042,12 @@
               <p class="sheet-note">
                 Отдельно рассчитываются: участок, скважина, септик, забор и&nbsp;подвод сетей от&nbsp;границы участка. Точную смету фиксируем после привязки дома к&nbsp;участку.
               </p>
+
+              <div class="sheet-deliverables" aria-label="Что вы получите после расчёта">
+                <span>На&nbsp;руки: планировка</span>
+                <span>Ведомость материалов</span>
+                <span>График платежей</span>
+              </div>
 
               <div class="sheet-tg-preview">
                 <span class="sheet-tg-preview__label">Текст заявки в&nbsp;Telegram</span>
@@ -2376,20 +2475,84 @@
       }
 
       let lastMessage = "";
+      let animMin = null;
+      let animMax = null;
+      let priceRaf = 0;
+
+      function updateSliderFill() {
+        const pct = ((state.area - 50) / (160 - 50)) * 100;
+        rangeEl.style.setProperty("--range-pct", pct.toFixed(1) + "%");
+      }
+
+      function animatePrice(targetMin, targetMax) {
+        if (animMin === null || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          animMin = targetMin;
+          animMax = targetMax;
+          priceEl.textContent = fmtRub(targetMin) + " - " + fmtRub(targetMax) + " ₽";
+          return;
+        }
+        cancelAnimationFrame(priceRaf);
+        const startMin = animMin;
+        const startMax = animMax;
+        const startTime = performance.now();
+        const duration = 260;
+
+        function tick(now) {
+          const t = Math.min(1, (now - startTime) / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          const curMin = startMin + (targetMin - startMin) * eased;
+          const curMax = startMax + (targetMax - startMax) * eased;
+          priceEl.textContent = fmtRub(curMin) + " - " + fmtRub(curMax) + " ₽";
+          if (t < 1) {
+            priceRaf = requestAnimationFrame(tick);
+          } else {
+            animMin = targetMin;
+            animMax = targetMax;
+            priceEl.textContent = fmtRub(targetMin) + " - " + fmtRub(targetMax) + " ₽";
+          }
+        }
+        priceRaf = requestAnimationFrame(tick);
+      }
 
       function renderCalc() {
         const base = state.area * state.rate * state.mult + state.foundAdd;
-        const minStr = fmtRub(base * 0.95);
-        const maxStr = fmtRub(base * 1.05);
+        const minVal = base * 0.95;
+        const maxVal = base * 1.05;
+        const minStr = fmtRub(minVal);
+        const maxStr = fmtRub(maxVal);
         const extraDays = Math.round((state.area - 70) / 10) * 2 + (state.rate > 45000 ? 10 : 0);
         const days = Math.max(40, Math.min(95, state.daysBase + extraDays));
 
         areaValEl.textContent = state.area + " м²";
-        priceEl.textContent = minStr + " - " + maxStr + " ₽";
+        updateSliderFill();
+        animatePrice(minVal, maxVal);
         summaryEl.textContent = state.type + " · " + state.area + " м² · сборка ~" + days + " дней";
         packEl.textContent = state.pack;
         descEl.textContent = state.desc;
         foundEl.textContent = state.found;
+
+        // Live architectural cost structure bar
+        const foundCost = (state.area * 4200) + state.foundAdd;
+        const frameCost = state.area * 33800 * state.mult;
+        const finishCost = Math.max(0, state.area * (state.rate - 38000) * state.mult);
+        const total = foundCost + frameCost + finishCost;
+        const pFound = Math.round((foundCost / total) * 100);
+        const pFinish = Math.round((finishCost / total) * 100);
+        const pFrame = Math.max(10, 100 - pFound - pFinish);
+
+        const segF = document.getElementById("seg-found");
+        const segK = document.getElementById("seg-frame");
+        const segO = document.getElementById("seg-finish");
+        const legend = document.getElementById("cost-legend");
+        if (segF && segK && segO && legend) {
+          segF.style.width = pFound + "%";
+          segK.style.width = pFrame + "%";
+          segO.style.width = pFinish + "%";
+          legend.innerHTML =
+            '<span><i class="cost-dot" style="background:#4E8B75"></i>Фундамент ' + pFound + '%</span>' +
+            '<span><i class="cost-dot" style="background:#E29443"></i>Каркас и&nbsp;контур ' + pFrame + '%</span>' +
+            (pFinish > 0 ? '<span><i class="cost-dot" style="background:#E9DEC9"></i>Отделка и&nbsp;сети ' + pFinish + '%</span>' : '');
+        }
 
         const previewTextEl = document.getElementById("sheet-tg-preview-text");
         if (previewTextEl) {
