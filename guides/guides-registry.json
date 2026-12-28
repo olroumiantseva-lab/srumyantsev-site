@@ -1295,5 +1295,100 @@
       "/kakuyu-neyroset-vybrat-2026/"
     ],
     "HUBS": []
+  },
+  {
+    "originalOrder": 80,
+    "duration": "23 минуты",
+    "title": "Алиса AI: как пользоваться нейросетью Яндекса",
+    "description": "Как открыть чат с Алисой AI, пользоваться нейросетью на русском, искать сведения, разбирать файлы и проверять ответы Яндекса.",
+    "url": "/kak-polzovatsya-alisoy-ai/",
+    "cta": "Начать с Алисы",
+    "LEVEL": 0,
+    "TYPE": "practical",
+    "CATEGORY": "Начать с ИИ",
+    "RELATED_GUIDES": [
+      "/kak-polzovatsya-gigachat/",
+      "/kakuyu-neyroset-vybrat-2026/",
+      "/kak-polzovatsya-perplexity/"
+    ],
+    "HUBS": [
+      "models"
+    ]
+  },
+  {
+    "originalOrder": 81,
+    "duration": "23 минуты",
+    "title": "ГигаЧат от Сбера: что умеет нейросеть и как начать",
+    "description": "Как пользоваться GigaChat (ГигаЧат) на русском: регистрация, модели Сбера, документы, изображения, поиск и примеры запросов.",
+    "url": "/kak-polzovatsya-gigachat/",
+    "cta": "Начать с ГигаЧата",
+    "LEVEL": 0,
+    "TYPE": "practical",
+    "CATEGORY": "Начать с ИИ",
+    "RELATED_GUIDES": [
+      "/kak-polzovatsya-alisoy-ai/",
+      "/kakuyu-neyroset-vybrat-2026/",
+      "/dlinnye-dokumenty-dogovor-otchet-kniga/"
+    ],
+    "HUBS": [
+      "models"
+    ]
+  },
+  {
+    "originalOrder": 82,
+    "duration": "23 минуты",
+    "title": "Google Gemini: как пользоваться нейросетью на русском",
+    "description": "Как открыть Gemini на русском, проверить доступность в России и за рубежом, выбрать модель, работать с файлами и сервисами Google.",
+    "url": "/kak-polzovatsya-gemini/",
+    "cta": "Начать с Gemini",
+    "LEVEL": 0,
+    "TYPE": "practical",
+    "CATEGORY": "Начать с ИИ",
+    "RELATED_GUIDES": [
+      "/kak-polzovatsya-notebooklm/",
+      "/kak-polzovatsya-claude/",
+      "/kakuyu-neyroset-vybrat-2026/"
+    ],
+    "HUBS": [
+      "models"
+    ]
+  },
+  {
+    "originalOrder": 83,
+    "duration": "23 минуты",
+    "title": "Claude (Клод): как пользоваться нейросетью на русском",
+    "description": "Как пользоваться Claude AI на русском: история Anthropic, Sonnet, Opus, Haiku, документы, проекты и артефакты, доступность в России.",
+    "url": "/kak-polzovatsya-claude/",
+    "cta": "Начать с Claude",
+    "LEVEL": 0,
+    "TYPE": "practical",
+    "CATEGORY": "Начать с ИИ",
+    "RELATED_GUIDES": [
+      "/kak-polzovatsya-gemini/",
+      "/dlinnye-dokumenty-dogovor-otchet-kniga/",
+      "/kakuyu-neyroset-vybrat-2026/"
+    ],
+    "HUBS": [
+      "models"
+    ]
+  },
+  {
+    "originalOrder": 84,
+    "duration": "23 минуты",
+    "title": "Голосовой режим ChatGPT: как включить живой разговор",
+    "description": "Как включить ChatGPT Voice (Live), говорить по-русски, отличать голосовой разговор от диктовки и проверять текст после разговора.",
+    "url": "/golosovoy-rezhim-chatgpt/",
+    "cta": "Включить Voice",
+    "LEVEL": 0,
+    "TYPE": "practical",
+    "CATEGORY": "Начать с ИИ",
+    "RELATED_GUIDES": [
+      "/kak-polzovatsya-ii-s-telefona-golosom-i-fotografiey/",
+      "/kak-razgovarivat-s-ii-chtoby-poluchat-luchshie-otvety/",
+      "/kak-polzovatsya-alisoy-ai/"
+    ],
+    "HUBS": [
+      "models"
+    ]
   }
 ]

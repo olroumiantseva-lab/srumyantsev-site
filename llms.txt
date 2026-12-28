@@ -45,6 +45,12 @@
 - [Что нельзя загружать в нейросеть](https://srumyantsev.ru/chto-nelzya-zagruzhat-v-neyroset/)
 - [Как понять анализы и заключение врача](https://srumyantsev.ru/kak-ponyat-analizy-i-zaklyuchenie-vracha/)
 
+- [Алиса AI: как пользоваться нейросетью Яндекса](https://srumyantsev.ru/kak-polzovatsya-alisoy-ai/)
+- [ГигаЧат от Сбера: что умеет нейросеть и как начать](https://srumyantsev.ru/kak-polzovatsya-gigachat/)
+- [Google Gemini: как пользоваться нейросетью на русском](https://srumyantsev.ru/kak-polzovatsya-gemini/)
+- [Claude (Клод): как пользоваться нейросетью на русском](https://srumyantsev.ru/kak-polzovatsya-claude/)
+- [Голосовой режим ChatGPT: как включить живой разговор](https://srumyantsev.ru/golosovoy-rezhim-chatgpt/)
+
 ## Карта сайта и юридическая информация
 - [Sitemap XML](https://srumyantsev.ru/sitemap.xml)
 - [Политика конфиденциальности](https://srumyantsev.ru/tools/document/privacy/)
