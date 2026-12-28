@@ -51,6 +51,9 @@
 - [Claude (Клод): как пользоваться нейросетью на русском](https://srumyantsev.ru/kak-polzovatsya-claude/)
 - [Голосовой режим ChatGPT: как включить живой разговор](https://srumyantsev.ru/golosovoy-rezhim-chatgpt/)
 
+- [Gemini в России: как проверить аккаунт, доступ и оплату](https://srumyantsev.ru/kak-polzovatsya-gemini-v-rossii/)
+- [Верификация Claude (KYC): как проходит проверка и что известно о России](https://srumyantsev.ru/kak-proyti-verifikatsiyu-claude/)
+
 ## Карта сайта и юридическая информация
 - [Sitemap XML](https://srumyantsev.ru/sitemap.xml)
 - [Политика конфиденциальности](https://srumyantsev.ru/tools/document/privacy/)

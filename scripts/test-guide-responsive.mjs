@@ -8,7 +8,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const root=path.resolve(import.meta.dirname,'..');
 const registry=JSON.parse(fs.readFileSync(path.join(root,'guides/guides-registry.json'),'utf8'));
 const urls=registry.map(r=>r.url);
-const newUrls=["/kak-polzovatsya-alisoy-ai/","/kak-polzovatsya-gigachat/","/kak-polzovatsya-gemini/","/kak-polzovatsya-claude/","/golosovoy-rezhim-chatgpt/"];
+const newUrls=["/kak-polzovatsya-alisoy-ai/","/kak-polzovatsya-gigachat/","/kak-polzovatsya-gemini/","/kak-polzovatsya-claude/","/golosovoy-rezhim-chatgpt/","/kak-polzovatsya-gemini-v-rossii/","/kak-proyti-verifikatsiyu-claude/"];
 const batch2Urls=["/kak-polzovatsya-glm/", "/kak-polzovatsya-notebooklm/", "/kak-perenesti-chat-iz-kimi-v-chatgpt/", "/kak-proverit-dogovor-arendy-kvartiry-s-ii/", "/kak-proverit-podlinnost-prilozheniya-neyroseti/"];
 const batch1Urls=['/kak-polzovatsya-deepseek/','/kak-polzovatsya-kimi/','/kak-polzovatsya-qwen/','/kak-polzovatsya-perplexity/','/kak-nayti-istoriyu-chatov-deepseek/','/guides/neuroseti/','/guides/poisk-i-istochniki/','/guides/'];
 const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.woff2':'font/woff2'};
