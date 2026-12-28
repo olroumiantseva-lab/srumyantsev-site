@@ -8,7 +8,8 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const root=path.resolve(import.meta.dirname,'..');
 const registry=JSON.parse(fs.readFileSync(path.join(root,'guides/guides-registry.json'),'utf8'));
 const urls=registry.map(r=>r.url);
-const newUrls=["/kak-polzovatsya-glm/", "/kak-polzovatsya-notebooklm/", "/kak-perenesti-chat-iz-kimi-v-chatgpt/", "/kak-proverit-dogovor-arendy-kvartiry-s-ii/", "/kak-proverit-podlinnost-prilozheniya-neyroseti/"];
+const newUrls=["/kak-polzovatsya-alisoy-ai/","/kak-polzovatsya-gigachat/","/kak-polzovatsya-gemini/","/kak-polzovatsya-claude/","/golosovoy-rezhim-chatgpt/","/kak-polzovatsya-gemini-v-rossii/","/kak-proyti-verifikatsiyu-claude/"];
+const batch2Urls=["/kak-polzovatsya-glm/", "/kak-polzovatsya-notebooklm/", "/kak-perenesti-chat-iz-kimi-v-chatgpt/", "/kak-proverit-dogovor-arendy-kvartiry-s-ii/", "/kak-proverit-podlinnost-prilozheniya-neyroseti/"];
 const batch1Urls=['/kak-polzovatsya-deepseek/','/kak-polzovatsya-kimi/','/kak-polzovatsya-qwen/','/kak-polzovatsya-perplexity/','/kak-nayti-istoriyu-chatov-deepseek/','/guides/neuroseti/','/guides/poisk-i-istochniki/','/guides/'];
 const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.woff2':'font/woff2'};
 const server=http.createServer((req,res)=>{
@@ -31,7 +32,7 @@ try{
  const page=await ctx.newPage();
  for(const width of widths){
   await page.setViewportSize({width,height:width<600?800:width<=1280?900:1080});
-  const candidates=(width===360||width===1440)?[...new Set([...newUrls,...batch1Urls,...urls])]: [...newUrls,...batch1Urls];
+  const candidates=(width===360||width===1440)?[...new Set([...newUrls,...batch2Urls,...batch1Urls,...urls])]: [...newUrls,...batch2Urls,...batch1Urls];
   for(const u of candidates){
    await page.goto(base+u,{waitUntil:'load'});
    assert.equal(await page.locator('h1').count(),1,`${u} ${width}: H1`);
@@ -72,7 +73,7 @@ try{
     return bad;
    });
    assert.deepEqual(issues,[],`${u} ${width}px`);
-   if(newUrls.includes(u)||batch1Urls.slice(0,5).includes(u)){
+   if(newUrls.includes(u)||batch2Urls.includes(u)||batch1Urls.slice(0,5).includes(u)){
     assert.equal(await page.locator('#praktika .prompt-box').count(),3,`${u} three prompts`);
     for(const i of [1,2,3]){
      assert.equal(await page.locator(`#praktika a[href="#prompt-${i}"]`).count(),1,`${u} table prompt link ${i}`);

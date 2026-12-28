@@ -164,7 +164,7 @@
   </url>
   <url>
     <loc>https://srumyantsev.ru/kak-polzovatsya-ii-s-telefona-golosom-i-fotografiey/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -173,7 +173,7 @@
   </url>
   <url>
     <loc>https://srumyantsev.ru/kakuyu-neyroset-vybrat-2026/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -850,5 +850,54 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://srumyantsev.ru/kak-proverit-podlinnost-prilozheniya-neyroseti/hero.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://srumyantsev.ru/kak-polzovatsya-alisoy-ai/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://srumyantsev.ru/kak-polzovatsya-alisoy-ai/hero.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://srumyantsev.ru/kak-polzovatsya-gigachat/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://srumyantsev.ru/kak-polzovatsya-gigachat/hero.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://srumyantsev.ru/kak-polzovatsya-gemini/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://srumyantsev.ru/kak-polzovatsya-gemini/hero.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://srumyantsev.ru/kak-polzovatsya-claude/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://srumyantsev.ru/kak-polzovatsya-claude/hero.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://srumyantsev.ru/golosovoy-rezhim-chatgpt/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://srumyantsev.ru/golosovoy-rezhim-chatgpt/hero.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://srumyantsev.ru/kak-polzovatsya-gemini-v-rossii/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://srumyantsev.ru/kak-polzovatsya-gemini-v-rossii/hero.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://srumyantsev.ru/kak-proyti-verifikatsiyu-claude/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://srumyantsev.ru/kak-proyti-verifikatsiyu-claude/hero.webp</image:loc></image:image>
   </url>
 </urlset>
