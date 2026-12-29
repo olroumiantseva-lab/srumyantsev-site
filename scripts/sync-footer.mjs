@@ -62,7 +62,6 @@ const footerHtml = `
       <a href="/guides/">Гайды</a>
       <a href="/#services">Сервисы</a>
       <a href="/praktikumy/">Практикумы</a>
-      <a href="/cases/">Кейсы</a>
       <a href="/#author">Об авторе</a>
       <a href="/tools/document/privacy/">Политика ПД</a>
       <a href="/tools/document/offer/">Оферта</a>
