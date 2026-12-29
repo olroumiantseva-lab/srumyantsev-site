@@ -732,22 +732,26 @@
       transform: scale(0.985);
     }
 
-    /* ================= SERVICES ================= */
+    #services {
+      padding: 96px 0;
+    }
     .cards-3 {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
+      gap: 22px;
+      align-items: stretch;
     }
 
     .srv-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 26px;
+      background: #161B23;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      border-radius: 22px;
+      padding: 32px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 18px;
+      gap: 26px;
       transition: transform 0.25s var(--ease), border-color 0.25s var(--ease);
     }
 
@@ -756,23 +760,31 @@
       border-color: rgba(229, 169, 26, 0.45);
     }
 
-    .srv-num {
+    .srv-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
       font-family: var(--font-mono);
       font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 10px;
+      margin-bottom: 14px;
     }
 
     .srv-card h3 {
-      margin: 0 0 10px;
+      margin: 0 0 12px;
       font-family: var(--font-display);
-      font-size: 19px;
-      line-height: 1.28;
+      font-size: 20px;
+      line-height: 1.26;
+      color: #FFFFFF;
     }
 
     .srv-desc {
-      margin: 0 0 16px;
-      font-size: 14px;
+      margin: 0 0 18px;
+      font-size: 16px;
+      line-height: 1.52;
       color: var(--ink-3);
     }
 
@@ -782,8 +794,9 @@
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      font-size: 14px;
+      gap: 10px;
+      font-size: 15.5px;
+      line-height: 1.45;
       color: var(--ink-2);
     }
 
@@ -804,42 +817,52 @@
     }
 
     .srv-foot {
-      padding-top: 16px;
+      padding-top: 22px;
       border-top: 1px solid var(--line);
       display: flex;
-      align-items: flex-end;
+      align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
     }
 
     .srv-price {
       font-family: var(--font-mono);
-      font-size: 20px;
+      font-variant-numeric: tabular-nums;
+      font-size: 30px;
       font-weight: 600;
       color: #FFFFFF;
+      line-height: 1.1;
+      white-space: nowrap;
     }
 
     .srv-note {
-      font-size: 12px;
+      margin-top: 6px;
+      font-size: 13.5px;
       color: var(--ink-3);
     }
 
     .srv-pick {
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: 1px solid rgba(229, 169, 26, 0.4);
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(229, 169, 26, 0.45);
       background: rgba(229, 169, 26, 0.12);
       color: var(--accent-hover);
-      font-size: 13px;
+      font-family: "Manrope", sans-serif;
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s var(--ease);
+      transition: transform 0.12s var(--ease), background 0.2s var(--ease), color 0.2s var(--ease);
       white-space: nowrap;
     }
 
     .srv-pick:hover {
       background: var(--accent);
       color: var(--accent-ink);
+    }
+
+    .srv-pick:active {
+      transform: scale(0.985);
     }
 
     /* ================= OPEN DIAGNOSTICS ================= */
@@ -1337,17 +1360,20 @@
 
     <section id="services" class="sec-dark">
       <div class="wrap">
-        <div class="sec-head" data-reveal>
-          <div class="eyebrow">Услуги и ориентиры цен</div>
-          <h2>Частые работы в&nbsp;боксе</h2>
-          <p>Суммы ориентировочные для&nbsp;легкового авто. Точную смету называем после осмотра и&nbsp;не&nbsp;меняем её на&nbsp;выдаче.</p>
+        <div class="sec-head full" data-reveal>
+          <div class="eyebrow">Услуги и цены</div>
+          <h2>Ориентировочные цены на&nbsp;базовые работы</h2>
+          <p>Точную смету называем после осмотра автомобиля.</p>
         </div>
 
         <div class="cards-3">
           <article class="srv-card" data-reveal>
             <div>
-              <div class="srv-num">01 · РЕГЛАМЕНТ</div>
-              <h3>Плановое ТО и&nbsp;замена масла</h3>
+              <div class="srv-tag">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg>
+                Регламент
+              </div>
+              <h3>Плановое&nbsp;ТО<br>и&nbsp;замена масла</h3>
               <p class="srv-desc">Обслуживание по&nbsp;регламенту, чтобы сохранить ресурс двигателя и&nbsp;коробки.</p>
               <ul class="srv-list">
                 <li>Замена масла и масляного фильтра</li>
@@ -1366,9 +1392,12 @@
 
           <article class="srv-card" data-reveal style="--stagger: 80ms">
             <div>
-              <div class="srv-num">02 · ПОДВЕСКА</div>
-              <h3>Диагностика и&nbsp;ремонт ходовой</h3>
-              <p class="srv-desc">Убираем стуки, увод руля и&nbsp;вибрацию, чтобы машина ровно держала дорогу.</p>
+              <div class="srv-tag">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                Подвеска
+              </div>
+              <h3>Диагностика<br>и&nbsp;ремонт ходовой</h3>
+              <p class="srv-desc">Убираем стуки, вибрацию и&nbsp;когда машину ведёт в&nbsp;сторону.</p>
               <ul class="srv-list">
                 <li>Проверка подвески и тормозов на подъёмнике</li>
                 <li>Замена стоек, шаровых и сайлентблоков</li>
@@ -1386,8 +1415,11 @@
 
           <article class="srv-card" data-reveal style="--stagger: 160ms">
             <div>
-              <div class="srv-num">03 · ЭЛЕКТРИКА</div>
-              <h3>Компьютерная диагностика</h3>
+              <div class="srv-tag">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
+                Электрика
+              </div>
+              <h3>Компьютерная диагностика и&nbsp;электрика</h3>
               <p class="srv-desc">Когда загорелся Check Engine, плавают обороты или&nbsp;машина не&nbsp;заводится.</p>
               <ul class="srv-list">
                 <li>Чтение ошибок сканером и проверка датчиков</li>
