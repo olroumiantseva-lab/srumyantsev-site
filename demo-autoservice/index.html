@@ -392,19 +392,19 @@
     }
 
     .sec-head h2 {
-      margin: 0 0 12px;
+      margin: 0 0 14px;
       font-family: var(--font-display);
-      font-size: clamp(24px, 3vw, 38px);
-      line-height: 1.16;
-      letter-spacing: -0.02em;
+      font-size: clamp(26px, 3.2vw, 42px);
+      line-height: 1.14;
+      letter-spacing: -0.025em;
     }
 
     .sec-head p {
       margin: 0;
-      font-size: 17px;
-      line-height: 1.55;
+      font-size: 18px;
+      line-height: 1.56;
       color: var(--ink-2);
-      max-width: 680px;
+      max-width: 900px;
     }
 
     .sec-paper .sec-head p {
@@ -459,24 +459,29 @@
     }
 
     .opt-btn {
+      min-height: 58px;
       text-align: left;
-      padding: 13px 14px;
+      padding: 13px 15px;
       border-radius: 12px;
       border: 1px solid var(--paper-line);
       background: var(--paper);
       color: var(--paper-ink);
       font-family: "Manrope", sans-serif;
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 700;
       line-height: 1.3;
       cursor: pointer;
-      transition: all 0.18s var(--ease);
+      transition: transform 0.12s var(--ease), background 0.18s var(--ease), border-color 0.18s var(--ease);
+    }
+
+    .opt-btn:active {
+      transform: scale(0.985);
     }
 
     .opt-btn small {
       display: block;
       margin-top: 3px;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 500;
       color: var(--paper-muted);
     }
@@ -497,24 +502,31 @@
     }
 
     .extras-row {
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
     }
 
     .extra-pill {
+      min-height: 50px;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
       padding: 10px 14px;
-      border-radius: 999px;
+      border-radius: 12px;
       border: 1px solid var(--paper-line);
       background: var(--paper);
       color: var(--paper-ink);
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 700;
+      text-align: left;
+      line-height: 1.28;
       cursor: pointer;
-      transition: all 0.18s var(--ease);
+      transition: transform 0.12s var(--ease), background 0.18s var(--ease), border-color 0.18s var(--ease);
+    }
+
+    .extra-pill:active {
+      transform: scale(0.985);
     }
 
     .extra-pill.active {
@@ -530,6 +542,7 @@
       border: 2px solid var(--paper-muted);
       display: inline-block;
       position: relative;
+      flex-shrink: 0;
     }
 
     .extra-pill.active .extra-dot {
@@ -541,8 +554,8 @@
       background: #12171E;
       color: var(--ink);
       border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 20px 44px rgba(13, 16, 20, 0.16);
-      gap: 20px;
+      box-shadow: 0 20px 44px rgba(13, 16, 20, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+      gap: 18px;
     }
 
     .sheet-top {
@@ -556,15 +569,17 @@
 
     .sheet-kicker {
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      font-size: 11.5px;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.07em;
       color: var(--ink-3);
       margin-bottom: 6px;
     }
 
     .sheet-price {
       font-family: var(--font-display);
+      font-variant-numeric: tabular-nums;
       font-size: clamp(24px, 2.5vw, 34px);
       font-weight: 700;
       color: var(--accent);
@@ -574,6 +589,7 @@
     .sheet-time {
       text-align: right;
       font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
       font-size: 13px;
       color: var(--ink-2);
       background: rgba(255, 255, 255, 0.06);
@@ -614,6 +630,7 @@
       font-size: 12px;
       color: var(--ink-3);
       font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
     }
 
     .bar-legend span {
@@ -630,17 +647,16 @@
     }
 
     .handout-box {
-      padding: 14px 16px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      padding: 14px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.10);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
     }
 
     .handout-title {
-      font-size: 12px;
+      font-size: 11.5px;
       font-family: var(--font-mono);
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.07em;
       color: var(--accent);
       margin-bottom: 8px;
     }
@@ -648,8 +664,8 @@
     .handout-list {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px 16px;
-      font-size: 13px;
+      gap: 8px 18px;
+      font-size: 13.5px;
       color: var(--ink-2);
     }
 
@@ -657,35 +673,63 @@
       padding: 14px 16px;
       border-radius: 12px;
       background: #0A0D11;
-      border: 1px solid rgba(255, 255, 255, 0.10);
       font-family: var(--font-mono);
       font-size: 12px;
-      line-height: 1.5;
+      line-height: 1.52;
       color: var(--ink-2);
       white-space: pre-line;
     }
 
     .sheet-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sheet-actions .btn-primary {
+      width: 100%;
+      min-height: 54px;
+      font-size: 16px;
+      padding: 7px 9px 7px 24px;
+      justify-content: space-between;
+    }
+
+    .sheet-actions .btn-arrow {
+      width: 38px;
+      height: 38px;
+    }
+
+    .sheet-sub-actions {
       display: grid;
       grid-template-columns: 1fr auto;
       gap: 10px;
     }
 
     .util-btn {
-      padding: 15px 18px;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(255, 255, 255, 0.06);
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      background: rgba(255, 255, 255, 0.05);
       color: var(--ink);
       font-family: "Manrope", sans-serif;
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      transition: background 0.2s var(--ease);
+      transition: transform 0.12s var(--ease), background 0.2s var(--ease), border-color 0.2s var(--ease);
     }
 
     .util-btn:hover {
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.11);
+      border-color: rgba(255, 255, 255, 0.34);
+    }
+
+    .util-btn:active {
+      transform: scale(0.985);
     }
 
     /* ================= SERVICES ================= */
@@ -1110,10 +1154,14 @@
       .calc-controls, .calc-sheet {
         padding: 20px;
       }
-      .opt-row, .opt-row.cols-3 {
+      .opt-row, .opt-row.cols-3, .extras-row {
         grid-template-columns: 1fr;
       }
-      .sheet-actions {
+      .sheet-kicker {
+        font-size: 10.5px;
+        letter-spacing: 0.03em;
+      }
+      .sheet-sub-actions {
         grid-template-columns: 1fr;
       }
       .final-box {
@@ -1186,9 +1234,9 @@
     <section id="calc" class="sec-paper">
       <div class="wrap">
         <div class="sec-head full" data-reveal>
-          <div class="eyebrow">Расчёт без звонка</div>
-          <h2>Прикиньте смету за&nbsp;30&nbsp;секунд</h2>
-          <p>Выберите задачу, класс авто и&nbsp;вариант по&nbsp;запчастям. Увидите ориентир стоимости, время в&nbsp;боксе и&nbsp;готовый текст заявки для&nbsp;Telegram.</p>
+          <div class="eyebrow">Оцените стоимость работ</div>
+          <h2>Получите примерную смету за&nbsp;30&nbsp;секунд</h2>
+          <p>Выберите задачу, класс авто и&nbsp;вариант по&nbsp;запчастям. Сразу покажем ориентировочную стоимость работы, время в&nbsp;боксе и&nbsp;готовый текст заявки для&nbsp;записи через Telegram или&nbsp;МАКС.</p>
         </div>
 
         <div class="calc-grid">
@@ -1223,7 +1271,7 @@
             <div>
               <div class="calc-group-title">4. Удобство на время ремонта</div>
               <div class="extras-row" id="extraOpts">
-                <button type="button" class="extra-pill active" data-extra="photo"><span class="extra-dot"></span>Фото узла в Telegram до ремонта</button>
+                <button type="button" class="extra-pill active" data-extra="photo"><span class="extra-dot"></span>Фото узла в мессенджер до ремонта</button>
                 <button type="button" class="extra-pill" data-extra="taxi"><span class="extra-dot"></span>Вызвать такси до дома или офиса</button>
               </div>
             </div>
@@ -1232,7 +1280,7 @@
           <div class="calc-sheet" data-reveal style="--stagger: 90ms">
             <div class="sheet-top">
               <div>
-                <div class="sheet-kicker">Ориентир по работам</div>
+                <div class="sheet-kicker" id="sheetDate">Ориентир по работам</div>
                 <div class="sheet-price" id="priceRange">1 200 - 2 800 ₽</div>
               </div>
               <div class="sheet-time" id="boxTime">40-60 мин</div>
@@ -1240,13 +1288,13 @@
 
             <div class="bar-wrap">
               <div class="bar-track" aria-hidden="true">
-                <div class="bar-seg bar-diag" id="barDiag" style="width: 22%"></div>
-                <div class="bar-seg bar-work" id="barWork" style="width: 58%"></div>
+                <div class="bar-seg bar-diag" id="barDiag" style="width: 20%"></div>
+                <div class="bar-seg bar-work" id="barWork" style="width: 60%"></div>
                 <div class="bar-seg bar-parts" id="barParts" style="width: 20%"></div>
               </div>
               <div class="bar-legend" id="barLegend">
-                <span><i style="background:#3B82F6"></i>Осмотр 22%</span>
-                <span><i style="background:#E5A91A"></i>Работы 58%</span>
+                <span><i style="background:#3B82F6"></i>Осмотр 20%</span>
+                <span><i style="background:#E5A91A"></i>Работы 60%</span>
                 <span><i style="background:#22A06B"></i>Подбор 20%</span>
               </div>
             </div>
@@ -1261,13 +1309,26 @@
             </div>
 
             <div>
-              <div class="sheet-kicker">Текст заявки для мастера в Telegram</div>
+              <div class="sheet-kicker">Текст заявки для мастера в Telegram или МАКС</div>
               <div class="tg-preview" id="tgPreview"></div>
             </div>
 
             <div class="sheet-actions">
-              <a id="tgBtn" href="https://t.me/Svroum" target="_blank" rel="noopener" class="btn-primary magnetic">Отправить расчёт в Telegram</a>
-              <button type="button" id="copyBtn" class="util-btn">Скопировать</button>
+              <a id="tgBtn" href="https://t.me/Svroum" target="_blank" rel="noopener" class="btn-primary magnetic">
+                <span>Отправить расчёт в Telegram</span>
+                <span class="btn-arrow" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </span>
+              </a>
+              <div class="sheet-sub-actions">
+                <a id="maxBtn" href="https://max.ru/u/f9LHodD0cOJInPJlHs_Dh9kNa5gY2xaQoRBJz2e94qPLEDNkXOA1SeZINHs" target="_blank" rel="noopener" class="util-btn">
+                  Отправить расчёт в МАКС
+                </a>
+                <button type="button" id="copyBtn" class="util-btn">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                  Скопировать
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -1492,9 +1553,18 @@
       const barLegend = document.getElementById('barLegend');
       const previewEl = document.getElementById('tgPreview');
       const tgBtn = document.getElementById('tgBtn');
+      const maxBtn = document.getElementById('maxBtn');
       const finalTgBtn = document.getElementById('finalTgBtn');
       const copyBtn = document.getElementById('copyBtn');
       const toast = document.getElementById('toast');
+      const sheetDate = document.getElementById('sheetDate');
+
+      if (sheetDate) {
+        const d = new Date();
+        const dd = String(d.getDate()).padStart(2, '0');
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        sheetDate.textContent = 'Смета от ' + dd + '.' + mm + '.' + d.getFullYear();
+      }
 
       let lastMin = 1200;
       let lastMax = 2800;
@@ -1528,7 +1598,7 @@
         const c = CAR_MULT[state.car];
         const partsTxt = state.parts === 'service' ? 'Подберёт сервис (склад в Калуге)' : 'Привезу свои';
         const extras = [];
-        if (state.photo) extras.push('фото узла в Telegram');
+        if (state.photo) extras.push('фото узла в мессенджер');
         if (state.taxi) extras.push('такси на время ремонта');
         const lines = [
           'Здравствуйте! Расчёт с сайта АвтоСервис 40:',
@@ -1626,6 +1696,14 @@
           navigator.clipboard.writeText(previewEl.textContent).catch(() => {});
         }
       });
+
+      if (maxBtn) {
+        maxBtn.addEventListener('click', () => {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(previewEl.textContent).then(() => showToast('Смета скопирована - вставьте её в чат МАКС')).catch(() => {});
+          }
+        });
+      }
 
       // Scroll reveal
       const reveals = document.querySelectorAll('[data-reveal]');
