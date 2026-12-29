@@ -153,6 +153,7 @@
 
     /* ================= DOUBLE-BEZEL SURFACES ================= */
     .bezel-dark {
+      position: relative;
       padding: 6px;
       border-radius: 26px;
       background: rgba(255, 255, 255, 0.035);
@@ -160,7 +161,25 @@
       box-shadow: 0 22px 48px rgba(0, 0, 0, 0.28);
     }
 
+    @media (hover: hover) and (pointer: fine) {
+      .bezel-dark::before {
+        content: "";
+        position: absolute;
+        inset: -1px;
+        border-radius: inherit;
+        pointer-events: none;
+        opacity: 0;
+        background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(240, 154, 107, 0.22), transparent 60%);
+        transition: opacity 0.28s var(--ease);
+      }
+      .bezel-dark:hover::before {
+        opacity: 1;
+      }
+    }
+
     .bezel-dark-inner {
+      position: relative;
+      z-index: 1;
       border-radius: 20px;
       background: var(--surface-dark);
       border: 1px solid rgba(255, 255, 255, 0.08);
@@ -814,26 +833,100 @@
     .bar-fit { background: var(--olive); }
 
     .bar-legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 16px;
-      font-size: 12px;
-      color: var(--ink-3);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
     }
 
-    .bar-legend span {
+    .bar-item {
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .bar-item-top {
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      font-size: 11px;
+      color: var(--ink-3);
+      line-height: 1.2;
     }
 
-    .bar-legend i {
-      width: 8px;
-      height: 8px;
+    .bar-item-top i {
+      width: 7px;
+      height: 7px;
       border-radius: 2px;
+      flex-shrink: 0;
       display: inline-block;
+    }
+
+    .bar-item-sum {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .sheet-tear {
+      position: relative;
+      margin: 2px -28px;
+      height: 18px;
+      display: flex;
+      align-items: center;
+    }
+
+    .sheet-tear::before {
+      content: "";
+      width: 100%;
+      border-top: 1px dashed rgba(255, 255, 255, 0.18);
+    }
+
+    .sheet-tear-notch {
+      position: absolute;
+      top: 50%;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--paper);
+      border: 1px solid rgba(25, 22, 19, 0.08);
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .sheet-tear-notch--l { left: -9px; }
+    .sheet-tear-notch--r { right: -9px; }
+
+    .handout-list.is-updating {
+      opacity: 0.45;
+      filter: blur(1.5px);
+      transition: opacity 0.14s var(--ease-out), filter 0.14s var(--ease-out);
+    }
+
+    .handout-list {
+      transition: opacity 0.22s var(--ease), filter 0.22s var(--ease);
+    }
+
+    .util-btn .btn-lbl {
+      display: inline-block;
+      transition: opacity 0.16s var(--ease), filter 0.16s var(--ease);
+    }
+
+    .util-btn.is-swapping .btn-lbl {
+      opacity: 0.4;
+      filter: blur(2px);
+    }
+
+    .util-btn.is-copied {
+      border-color: rgba(78, 122, 91, 0.7);
+      background: rgba(78, 122, 91, 0.18);
+      color: #D6F0DD;
     }
 
     .handout-box {
@@ -1246,6 +1339,125 @@
       max-width: 540px;
     }
 
+    /* ================= FAQ (SMOOTH GRID ACCORDION) ================= */
+    .faq-block {
+      margin-top: 56px;
+      padding-top: 44px;
+      border-top: 1px solid var(--paper-line);
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .faq-lead h3 {
+      margin: 0 0 10px;
+      font-family: var(--font-display);
+      font-size: clamp(20px, 2.2vw, 28px);
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      color: var(--paper-ink);
+    }
+
+    .faq-lead p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--paper-muted);
+      max-width: 340px;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .faq-item {
+      border-radius: 16px;
+      background: var(--paper-card);
+      border: 1px solid var(--paper-line);
+      box-shadow: 0 6px 18px rgba(25, 22, 19, 0.035);
+      overflow: hidden;
+      transition: border-color 0.2s var(--ease);
+    }
+
+    .faq-item.is-open {
+      border-color: rgba(212, 106, 52, 0.45);
+    }
+
+    .faq-q {
+      width: 100%;
+      min-height: 56px;
+      padding: 16px 20px;
+      border: none;
+      background: transparent;
+      color: var(--paper-ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      font-weight: 700;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      transition: transform 0.12s var(--ease-out), color 0.18s var(--ease);
+    }
+
+    .faq-q:active {
+      transform: scale(0.992);
+    }
+
+    .faq-plus {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--paper-soft);
+      color: var(--paper-ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.26s var(--ease), background-color 0.2s var(--ease), color 0.2s var(--ease);
+    }
+
+    .faq-plus svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      fill: none;
+    }
+
+    .faq-item.is-open .faq-plus {
+      transform: rotate(45deg);
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .faq-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s var(--ease);
+    }
+
+    .faq-item.is-open .faq-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .faq-panel-inner {
+      overflow: hidden;
+    }
+
+    .faq-a {
+      margin: 0;
+      padding: 0 20px 18px;
+      font-size: 15px;
+      line-height: 1.56;
+      color: var(--paper-muted);
+      max-width: 600px;
+    }
+
     /* ================= FINAL ================= */
     .final-inner {
       padding: 40px;
@@ -1353,6 +1565,7 @@
       .works-bento,
       .work-bezel--featured .work-card,
       .steps-split,
+      .faq-block,
       .final-inner {
         grid-template-columns: 1fr;
       }
@@ -1450,6 +1663,30 @@
       }
       .calc-controls-inner, .calc-sheet-inner {
         padding: 20px;
+      }
+      .sheet-tear {
+        margin: 2px -20px;
+      }
+      .bar-legend {
+        grid-template-columns: 1fr;
+      }
+      .bar-item {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .faq-block {
+        margin-top: 40px;
+        padding-top: 32px;
+        gap: 20px;
+      }
+      .faq-q {
+        padding: 14px 16px;
+        font-size: 15px;
+      }
+      .faq-a {
+        padding: 0 16px 16px;
+        font-size: 14px;
       }
       .opt-row {
         grid-template-columns: 1fr;
@@ -1659,6 +1896,11 @@
                 <ul class="handout-list" id="handoutList"></ul>
               </div>
 
+              <div class="sheet-tear" aria-hidden="true">
+                <span class="sheet-tear-notch sheet-tear-notch--l"></span>
+                <span class="sheet-tear-notch sheet-tear-notch--r"></span>
+              </div>
+
               <div>
                 <div class="sheet-kicker">Готовый текст заявки для технолога</div>
                 <div class="tg-preview" id="tgPreview"></div>
@@ -1671,7 +1913,7 @@
                     <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                   </span>
                 </a>
-                <button type="button" id="copyBtn" class="util-btn">Скопировать</button>
+                <button type="button" id="copyBtn" class="util-btn"><span class="btn-lbl">Скопировать</span></button>
               </div>
             </div>
           </div>
@@ -1845,6 +2087,58 @@
               <div class="step-content">
                 <h3>Доставка и&nbsp;монтаж</h3>
                 <p>Собираем кухню за&nbsp;1-2&nbsp;дня, регулируем зазоры фасадов, вырезаем отверстия под&nbsp;технику и&nbsp;выносим упаковку.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-block" data-reveal>
+          <div class="faq-lead">
+            <div class="eyebrow">Частые вопросы до замера</div>
+            <h3>Коротко о&nbsp;цене, стенах и&nbsp;шкафах</h3>
+            <p>Три вещи, которые заказчики уточняют чаще всего перед выездом технолога.</p>
+          </div>
+
+          <div class="faq-list" id="faqList">
+            <div class="faq-item is-open">
+              <button type="button" class="faq-q" aria-expanded="true">
+                <span>Почему цена не&nbsp;вырастет после замера?</span>
+                <span class="faq-plus" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                </span>
+              </button>
+              <div class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p class="faq-a">На&nbsp;замере технолог фиксирует точные размеры стен, выбранные фасады и&nbsp;фурнитуру в&nbsp;спецификации к&nbsp;договору. Если вы&nbsp;не&nbsp;меняете материалы и&nbsp;состав шкафов, итоговая сумма остаётся прежней.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-q" aria-expanded="false">
+                <span>Что если стены в&nbsp;новостройке неровные?</span>
+                <span class="faq-plus" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                </span>
+              </button>
+              <div class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p class="faq-a">При&nbsp;проектировании закладываем технологические доборные планки и&nbsp;регулируемые опоры. На&nbsp;монтаже мастера подгоняют кухню по&nbsp;уровню без щелей у&nbsp;стен и&nbsp;потолка.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-q" aria-expanded="false">
+                <span>Можно&nbsp;ли заказать только шкаф в&nbsp;прихожую?</span>
+                <span class="faq-plus" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                </span>
+              </button>
+              <div class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p class="faq-a">Да, делаем встроенные шкафы и&nbsp;гардеробные отдельно от&nbsp;кухни. Срок изготовления шкафа обычно от&nbsp;14&nbsp;дней, сборка занимает 1&nbsp;день.</p>
+                </div>
               </div>
             </div>
           </div>
@@ -2051,15 +2345,29 @@
         timeEl.textContent = s.days;
 
         const [b1, b2, b3] = f.bar;
+        const midP = (minP + maxP) / 2;
+        const s1 = fmt(midP * (b1 / 100));
+        const s2 = fmt(midP * (b2 / 100));
+        const s3 = fmt(midP * (b3 / 100));
         barBody.style.width = b1 + '%';
         barFacade.style.width = b2 + '%';
         barFit.style.width = b3 + '%';
         barLegend.innerHTML =
-          '<span><i style="background:#C9A66B"></i>Корпус Egger ' + b1 + '%</span>' +
-          '<span><i style="background:#D46A34"></i>Фасады ' + b2 + '%</span>' +
-          '<span><i style="background:#4E7A5B"></i>Фурнитура и монтаж ' + b3 + '%</span>';
+          '<div class="bar-item"><span class="bar-item-top"><i style="background:#C9A66B"></i>Корпус ' + b1 + '%</span><span class="bar-item-sum">~' + numStr(s1) + '\u00A0₽</span></div>' +
+          '<div class="bar-item"><span class="bar-item-top"><i style="background:#D46A34"></i>Фасады ' + b2 + '%</span><span class="bar-item-sum">~' + numStr(s2) + '\u00A0₽</span></div>' +
+          '<div class="bar-item"><span class="bar-item-top"><i style="background:#4E7A5B"></i>Монтаж ' + b3 + '%</span><span class="bar-item-sum">~' + numStr(s3) + '\u00A0₽</span></div>';
 
-        renderHandout(f);
+        if (render._init && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          handoutList.classList.add('is-updating');
+          clearTimeout(render._ht);
+          render._ht = setTimeout(() => {
+            renderHandout(f);
+            handoutList.classList.remove('is-updating');
+          }, 90);
+        } else {
+          renderHandout(f);
+          render._init = true;
+        }
 
         const text = buildText(minP, maxP);
         previewEl.textContent = text;
@@ -2120,9 +2428,48 @@
 
       copyBtn.addEventListener('click', () => {
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(previewEl.textContent).then(() => showToast('Смета скопирована в буфер'));
+          navigator.clipboard.writeText(previewEl.textContent).then(() => {
+            showToast('Смета скопирована в буфер');
+            const lbl = copyBtn.querySelector('.btn-lbl');
+            if (!lbl) return;
+            copyBtn.classList.add('is-swapping');
+            clearTimeout(copyBtn._t1);
+            clearTimeout(copyBtn._t2);
+            copyBtn._t1 = setTimeout(() => {
+              lbl.textContent = 'Скопировано';
+              copyBtn.classList.remove('is-swapping');
+              copyBtn.classList.add('is-copied');
+            }, 110);
+            copyBtn._t2 = setTimeout(() => {
+              copyBtn.classList.add('is-swapping');
+              setTimeout(() => {
+                lbl.textContent = 'Скопировать';
+                copyBtn.classList.remove('is-swapping', 'is-copied');
+              }, 110);
+            }, 1900);
+          });
         }
       });
+
+      // FAQ accordion
+      const faqList = document.getElementById('faqList');
+      if (faqList) {
+        faqList.addEventListener('click', (e) => {
+          const btn = e.target.closest('.faq-q');
+          if (!btn) return;
+          const item = btn.closest('.faq-item');
+          const wasOpen = item.classList.contains('is-open');
+          faqList.querySelectorAll('.faq-item').forEach((el) => {
+            el.classList.remove('is-open');
+            const q = el.querySelector('.faq-q');
+            if (q) q.setAttribute('aria-expanded', 'false');
+          });
+          if (!wasOpen) {
+            item.classList.add('is-open');
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+      }
 
       tgBtn.addEventListener('click', () => {
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -2171,6 +2518,14 @@
           });
           el.addEventListener('mouseleave', () => {
             el.style.transform = '';
+          });
+        });
+
+        document.querySelectorAll('.bezel-dark').forEach((card) => {
+          card.addEventListener('mousemove', (e) => {
+            const r = card.getBoundingClientRect();
+            card.style.setProperty('--mx', (e.clientX - r.left).toFixed(0) + 'px');
+            card.style.setProperty('--my', (e.clientY - r.top).toFixed(0) + 'px');
           });
         });
       }
