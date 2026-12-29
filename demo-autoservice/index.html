@@ -997,30 +997,37 @@
     }
 
     /* ================= FAQ & FINAL ================= */
+    #faq {
+      padding: 96px 0 64px;
+    }
+
     .faq-list {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-      margin-bottom: 44px;
+      gap: 18px;
+      margin-bottom: 48px;
+      align-items: start;
     }
 
     .faq-item {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 20px 22px;
+      background: #161B23;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      padding: 22px 24px;
     }
 
     .faq-item summary {
       cursor: pointer;
       list-style: none;
-      font-size: 16px;
+      font-size: 16.5px;
       font-weight: 700;
+      line-height: 1.35;
       color: #FFFFFF;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
     }
 
     .faq-item summary::-webkit-details-marker {
@@ -1040,64 +1047,88 @@
     }
 
     .faq-item p {
-      margin: 12px 0 0;
-      font-size: 14px;
-      color: var(--ink-3);
-      line-height: 1.58;
+      margin: 14px 0 0;
+      font-size: 15.5px;
+      color: var(--ink-2);
+      line-height: 1.56;
     }
 
     .final-box {
       border-radius: 24px;
-      padding: 36px;
+      padding: 40px;
       background: linear-gradient(135deg, #171E27 0%, #10141A 100%);
       border: 1px solid rgba(229, 169, 26, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 28px;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 34px;
       align-items: center;
     }
 
     .final-box h2 {
-      margin: 0 0 12px;
+      margin: 0 0 14px;
       font-family: var(--font-display);
-      font-size: clamp(22px, 2.5vw, 32px);
+      font-size: clamp(24px, 2.5vw, 32px);
       line-height: 1.2;
+      color: #FFFFFF;
     }
 
     .final-box p {
-      margin: 0 0 22px;
+      margin: 0 0 26px;
       color: var(--ink-2);
-      font-size: 16px;
+      font-size: 16.5px;
+      line-height: 1.56;
     }
 
     .final-cta {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 12px;
     }
 
+    .final-cta .btn-primary {
+      min-height: 56px;
+      font-size: 16px;
+      padding: 7px 9px 7px 26px;
+      gap: 14px;
+    }
+
+    .final-cta .btn-arrow {
+      width: 40px;
+      height: 40px;
+    }
+
+    .final-cta .btn-ghost {
+      min-height: 52px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-family: "Manrope", sans-serif;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
     .contact-card {
-      padding: 22px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--line);
+      padding: 6px 0 6px 30px;
+      border-left: 1px solid var(--line);
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      font-size: 14px;
+      gap: 18px;
+      font-size: 15px;
     }
 
     .contact-row span {
       display: block;
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 11.5px;
       text-transform: uppercase;
+      letter-spacing: 0.06em;
       color: var(--ink-3);
-      margin-bottom: 3px;
+      margin-bottom: 4px;
     }
 
     .contact-row strong {
-      font-size: 15px;
+      font-size: 16px;
       color: #FFFFFF;
     }
 
@@ -1233,6 +1264,11 @@
       }
       .final-box {
         padding: 24px;
+      }
+      .contact-card {
+        padding: 20px 0 0;
+        border-left: none;
+        border-top: 1px solid var(--line);
       }
       .final-cta a {
         width: 100%;
@@ -1539,7 +1575,7 @@
 
     <section id="faq" class="sec-dark">
       <div class="wrap">
-        <div class="sec-head" data-reveal>
+        <div class="sec-head full" data-reveal>
           <div class="eyebrow">Ответы на сомнения</div>
           <h2>Частые вопросы перед заездом</h2>
         </div>
@@ -1547,9 +1583,9 @@
         <div class="faq-list" data-reveal>
           <details class="faq-item" open>
             <summary>Озвучат одну цену, а на выдаче счёт вырастет вдвое?</summary>
-            <p>Нет. После диагностики вы получаете список работ и точную сумму. Если при разборе всплывает скрытый дефект, мастер звонит или шлёт фото и ждёт вашего «да». Без согласования ничего не крутим.</p>
+            <p>Нет. После диагностики вы получаете список работ и точную сумму. Если при разборе всплывает скрытый дефект, мастер звонит или шлёт фото и ждёт вашего «да». Без согласования ничего не делаем.</p>
           </details>
-          <details class="faq-item">
+          <details class="faq-item" open>
             <summary>Можно приехать со своими запчастями?</summary>
             <p>Да, ставим ваши детали. Если запчасти заказываем мы через партнёрские склады в Калуге, даём гарантию не только на работу, но и на саму деталь.</p>
           </details>
@@ -1559,17 +1595,23 @@
           </details>
           <details class="faq-item">
             <summary>Откуда я знаю, что деталь реально поменяли?</summary>
-            <p>Вы можете зайти в ремзону и посмотреть на машину на подъёмнике. Если оставили авто и уехали по делам, отправим фото или короткое видео в Telegram.</p>
+            <p>Вы можете зайти в ремзону и посмотреть на машину на подъёмнике. Если оставили авто и уехали по делам, отправим фото или короткое видео в Telegram или МАКС.</p>
           </details>
         </div>
 
         <div class="final-box" data-reveal>
           <div>
             <div class="eyebrow">Без анкет и навязчивых звонков</div>
-            <h2>Пришлите марку авто и&nbsp;что беспокоит</h2>
-            <p>Мастер-приёмщик посмотрит расчёт, сориентирует по&nbsp;цене и&nbsp;подберёт свободное окно. Заявку можно отправить в&nbsp;Telegram прямо с&nbsp;этой страницы.</p>
+            <h2>Пришлите марку авто<br>и&nbsp;что беспокоит</h2>
+            <p>Мастер-приёмщик посмотрит расчёт, сориентирует по&nbsp;цене и&nbsp;подберёт свободное окно. Заявку можно отправить в&nbsp;Telegram или&nbsp;МАКС прямо с&nbsp;этой страницы.</p>
             <div class="final-cta">
-              <a id="finalTgBtn" href="https://t.me/Svroum" target="_blank" rel="noopener" class="btn-primary magnetic">Написать в Telegram</a>
+              <a id="finalTgBtn" href="https://t.me/Svroum" target="_blank" rel="noopener" class="btn-primary magnetic">
+                <span>Написать в Telegram</span>
+                <span class="btn-arrow" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </span>
+              </a>
+              <a id="finalMaxBtn" href="https://max.ru/u/f9LHodD0cOJInPJlHs_Dh9kNa5gY2xaQoRBJz2e94qPLEDNkXOA1SeZINHs" target="_blank" rel="noopener" class="btn-ghost">Написать в МАКС</a>
               <a href="tel:+74842000000" class="btn-ghost">+7 (4842) 00-00-00</a>
             </div>
           </div>
@@ -1581,7 +1623,7 @@
             </div>
             <div class="contact-row">
               <span>Ориентир</span>
-              <strong>Рядом с Грабцевским шоссе</strong>
+              <strong>Рядом с гипермаркетом ЛИНИЯ</strong>
             </div>
             <div class="contact-row">
               <span>График работы</span>
@@ -1780,8 +1822,16 @@
         }
       });
 
+      const finalMaxBtn = document.getElementById('finalMaxBtn');
       if (maxBtn) {
         maxBtn.addEventListener('click', () => {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(previewEl.textContent).then(() => showToast('Смета скопирована - вставьте её в чат МАКС')).catch(() => {});
+          }
+        });
+      }
+      if (finalMaxBtn) {
+        finalMaxBtn.addEventListener('click', () => {
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(previewEl.textContent).then(() => showToast('Смета скопирована - вставьте её в чат МАКС')).catch(() => {});
           }
