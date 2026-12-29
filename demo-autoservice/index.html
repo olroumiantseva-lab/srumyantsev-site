@@ -658,8 +658,28 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 16px;
-      padding-bottom: 18px;
-      border-bottom: 1px dashed rgba(255, 255, 255, 0.18);
+      padding-bottom: 20px;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.20);
+    }
+
+    .sheet-top::before,
+    .sheet-top::after {
+      content: "";
+      position: absolute;
+      bottom: -8px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--paper);
+      pointer-events: none;
+    }
+
+    .sheet-top::before {
+      left: -35px;
+    }
+
+    .sheet-top::after {
+      right: -35px;
     }
 
     .sheet-kicker {
@@ -765,10 +785,21 @@
 
     .handout-list {
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px 18px;
+      flex-direction: column;
+      gap: 7px;
       font-size: 13.5px;
       color: var(--ink-2);
+    }
+
+    .handout-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .handout-row svg {
+      color: var(--accent);
+      flex-shrink: 0;
     }
 
     .tg-preview {
@@ -949,11 +980,11 @@
     }
 
     .srv-pick {
-      min-height: 44px;
+      min-height: 48px;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 10px 16px;
+      padding: 11px 18px;
       border-radius: 999px;
       border: 1px solid rgba(229, 169, 26, 0.45);
       background: rgba(229, 169, 26, 0.12);
@@ -962,12 +993,12 @@
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 100ms var(--ease-out), background-color 180ms var(--ease-out), color 180ms var(--ease-out);
+      transition: transform 100ms var(--ease), background-color 180ms var(--ease), color 180ms var(--ease);
       white-space: nowrap;
     }
 
     .srv-pick:active {
-      transform: scale(0.975);
+      transform: scale(0.985);
     }
 
     @media (hover: hover) and (pointer: fine) {
@@ -1133,6 +1164,7 @@
     }
 
     .faq-item summary {
+      min-height: 48px;
       cursor: pointer;
       list-style: none;
       font-size: 16.5px;
@@ -1143,6 +1175,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 14px;
+      transition: color 180ms var(--ease);
     }
 
     .faq-item summary::-webkit-details-marker {
@@ -1152,20 +1185,28 @@
     .faq-item summary::after {
       content: "+";
       font-family: var(--font-mono);
-      font-size: 20px;
+      font-size: 22px;
+      line-height: 1;
       color: var(--accent);
       flex-shrink: 0;
+      transition: transform 240ms var(--ease);
     }
 
     .faq-item[open] summary::after {
-      content: "-";
+      transform: rotate(45deg);
     }
 
     .faq-item p {
-      margin: 14px 0 0;
+      margin: 12px 0 0;
       font-size: 15.5px;
       color: var(--ink-2);
       line-height: 1.56;
+      animation: faqReveal 220ms var(--ease);
+    }
+
+    @keyframes faqReveal {
+      from { opacity: 0; transform: translateY(-4px); }
+      to   { opacity: 1; transform: translateY(0); }
     }
 
     .final-box {
@@ -1360,6 +1401,10 @@
       .calc-controls, .calc-sheet {
         padding: 18px;
       }
+      .sheet-top::before,
+      .sheet-top::after {
+        display: none;
+      }
       .sheet-price {
         font-size: 22px;
       }
@@ -1534,11 +1579,7 @@
 
               <div class="handout-box">
                 <div class="handout-title">Что получите на руки</div>
-                <div class="handout-list">
-                  <span>Заказ-наряд с точной суммой</span>
-                  <span>Гарантия 6 месяцев</span>
-                  <span>Старые детали отдаём вам</span>
-                </div>
+                <div class="handout-list" id="handoutList"></div>
               </div>
 
               <div>
@@ -1797,10 +1838,22 @@
   <script>
     (function () {
       const DATA = {
-        to:      { label: 'Плановое ТО', min: 1200, max: 2800, time: '40-60 мин', bar: [20, 60, 20] },
-        chassis: { label: 'Ходовая и тормоза', min: 1800, max: 5400, time: '1.5-3 ч', bar: [18, 62, 20] },
-        diag:    { label: 'Компьютерная диагностика', min: 1500, max: 3200, time: '40-60 мин', bar: [55, 35, 10] },
-        brakes:  { label: 'Замена дисков и колодок', min: 2200, max: 4600, time: '1-2 ч', bar: [15, 65, 20] }
+        to: {
+          label: 'Плановое ТО', min: 1200, max: 2800, time: '40-60 мин', bar: [20, 60, 20],
+          handout: ['Лист осмотра жидкостей, ремней и колодок', 'Заказ-наряд с точной суммой и гарантией 6 мес.', 'Старые фильтры и остаток масла отдаём на руки']
+        },
+        chassis: {
+          label: 'Ходовая и тормоза', min: 1800, max: 5400, time: '1.5-3 ч', bar: [18, 62, 20],
+          handout: ['Фото изношенных узлов до начала ремонта', 'Заказ-наряд с точной суммой и гарантией 6 мес.', 'Снятые детали подвески отдаём вам']
+        },
+        diag: {
+          label: 'Компьютерная диагностика', min: 1500, max: 3200, time: '40-60 мин', bar: [55, 35, 10],
+          handout: ['Расшифровка кодов ошибок и проверка датчиков', 'Точная смета устранения неисправности', 'Гарантия 6 мес. на ремонт электрики']
+        },
+        brakes: {
+          label: 'Замена дисков и колодок', min: 2200, max: 4600, time: '1-2 ч', bar: [15, 65, 20],
+          handout: ['Проверка суппортов и тормозных магистралей', 'Заказ-наряд с точной суммой и гарантией 6 мес.', 'Снятые диски и колодки отдаём вам']
+        }
       };
 
       const CAR_MULT = {
@@ -1826,6 +1879,7 @@
       const barWork = document.getElementById('barWork');
       const barParts = document.getElementById('barParts');
       const barLegend = document.getElementById('barLegend');
+      const handoutList = document.getElementById('handoutList');
       const previewEl = document.getElementById('tgPreview');
       const tgBtn = document.getElementById('tgBtn');
       const maxBtn = document.getElementById('maxBtn');
@@ -1916,6 +1970,11 @@
           '<span><i style="background:#E5A91A"></i>Работы ' + b2 + '%</span>' +
           (b3 > 0 ? '<span><i style="background:#22A06B"></i>Подбор ' + b3 + '%</span>' : '');
 
+        if (handoutList && t.handout) {
+          const checkSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+          handoutList.innerHTML = t.handout.map((item) => '<div class="handout-row">' + checkSvg + '<span>' + item + '</span></div>').join('');
+        }
+
         const text = buildText(minP, maxP);
         previewEl.textContent = text;
         const url = 'https://t.me/Svroum?text=' + encodeURIComponent(text);
@@ -1967,9 +2026,16 @@
         });
       });
 
+      const copyDefaultHtml = copyBtn.innerHTML;
+      let copyResetTimer = null;
       copyBtn.addEventListener('click', () => {
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(previewEl.textContent).then(() => showToast('Смета скопирована в буфер'));
+          navigator.clipboard.writeText(previewEl.textContent).then(() => {
+            showToast('Смета скопирована в буфер');
+            copyBtn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#E5A91A" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Скопировано';
+            clearTimeout(copyResetTimer);
+            copyResetTimer = setTimeout(() => { copyBtn.innerHTML = copyDefaultHtml; }, 1800);
+          });
         }
       });
 
