@@ -10,28 +10,34 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #141210;
-      --bg-alt: #1C1916;
-      --card: #221E1A;
+      --bg-alt: #1A1714;
+      --surface-dark: #1D1916;
+      --surface-dark-2: #24201C;
       --paper: #FAF7F2;
-      --paper-soft: #F1EBE2;
+      --paper-soft: #F2ECE3;
+      --paper-card: #FFFFFF;
       --ink: #FAF7F2;
-      --ink-2: rgba(250, 247, 242, 0.88);
+      --ink-2: rgba(250, 247, 242, 0.86);
       --ink-3: rgba(220, 212, 202, 0.72);
-      --paper-ink: #1B1815;
+      --paper-ink: #191613;
       --paper-muted: #5C554E;
       --accent: #D46A34;
       --accent-hover: #E57C46;
+      --accent-soft: #F09A6B;
       --accent-ink: #FFFFFF;
       --olive: #4E7A5B;
       --sand: #C9A66B;
-      --line: rgba(255, 255, 255, 0.12);
-      --paper-line: rgba(27, 24, 21, 0.12);
+      --line: rgba(255, 255, 255, 0.11);
+      --line-strong: rgba(255, 255, 255, 0.18);
+      --paper-line: rgba(25, 22, 19, 0.10);
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
       --font-display: "Unbounded", system-ui, sans-serif;
+      --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
       --font-mono: "JetBrains Mono", ui-monospace, monospace;
       --max: 1320px;
     }
@@ -43,6 +49,7 @@
     html {
       scroll-behavior: smooth;
       -webkit-tap-highlight-color: transparent;
+      -webkit-text-size-adjust: 100%;
       overscroll-behavior-y: none;
     }
 
@@ -50,7 +57,7 @@
       margin: 0;
       background: var(--bg);
       color: var(--ink);
-      font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-family: var(--font-body);
       font-size: 16px;
       line-height: 1.56;
       -webkit-font-smoothing: antialiased;
@@ -67,38 +74,17 @@
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
-    a, button {
-      touch-action: manipulation;
-    }
-
-    button, .btn-primary, .btn-ghost, .opt-btn, .util-btn {
-      user-select: none;
-      -webkit-user-select: none;
-    }
-
-    a:focus-visible, button:focus-visible, input:focus-visible {
-      outline: 2px solid var(--accent-hover);
-      outline-offset: 3px;
-    }
-
-    [data-reveal] {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
-      transition-delay: var(--stagger, 0ms);
-    }
-
-    [data-reveal].is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      [data-reveal] {
-        opacity: 1 !important;
-        transform: none !important;
-        transition: none !important;
-      }
+    .read-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      z-index: 50;
+      background: linear-gradient(90deg, var(--accent), var(--accent-soft));
+      transform: scaleX(0);
+      transform-origin: left center;
+      pointer-events: none;
     }
 
     a {
@@ -111,23 +97,191 @@
       max-width: 100%;
     }
 
+    a, button, input[type="range"] {
+      touch-action: manipulation;
+    }
+
+    button, .btn-primary, .btn-ghost, .opt-btn, .extra-pill, .util-btn, .work-pick {
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--accent-soft);
+      outline-offset: 3px;
+    }
+
+    .num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+      transition-delay: var(--stagger, 0ms);
+    }
+
+    [data-reveal].is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      [data-reveal] {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
     .wrap {
       width: 100%;
       max-width: var(--max);
       margin: 0 auto;
-      padding: 0 28px;
+      padding: 0 32px;
+    }
+
+    /* ================= DOUBLE-BEZEL SURFACES ================= */
+    .bezel-dark {
+      padding: 6px;
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.28);
+    }
+
+    .bezel-dark-inner {
+      border-radius: 20px;
+      background: var(--surface-dark);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    }
+
+    .bezel-light {
+      padding: 6px;
+      border-radius: 26px;
+      background: rgba(25, 22, 19, 0.035);
+      border: 1px solid rgba(25, 22, 19, 0.08);
+      box-shadow: 0 16px 40px rgba(25, 22, 19, 0.05);
+    }
+
+    .bezel-light-inner {
+      border-radius: 20px;
+      background: var(--paper-card);
+      border: 1px solid rgba(25, 22, 19, 0.07);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    /* ================= BUTTONS (BUTTON-IN-BUTTON) ================= */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 54px;
+      padding: 7px 8px 7px 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.24),
+        0 14px 32px rgba(212, 106, 52, 0.34);
+      transition: transform 0.16s var(--ease-out), background-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.985);
+      transition-duration: 100ms;
+    }
+
+    .btn-icon-circle {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: rgba(20, 18, 16, 0.24);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.22s var(--ease), background-color 0.22s var(--ease);
+    }
+
+    .btn-icon-circle svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 54px;
+      padding: 0 24px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.16s var(--ease-out), background-color 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+
+    .btn-ghost:active {
+      transform: scale(0.985);
+      transition-duration: 100ms;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .btn-primary:hover {
+        background-color: var(--accent-hover);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.28),
+          0 18px 38px rgba(212, 106, 52, 0.44);
+      }
+      .btn-primary:hover .btn-icon-circle {
+        background-color: rgba(20, 18, 16, 0.36);
+        transform: translate(2px, -1px) scale(1.04);
+      }
+      .btn-ghost:hover {
+        background-color: rgba(255, 255, 255, 0.11);
+        border-color: rgba(255, 255, 255, 0.36);
+      }
     }
 
     /* ================= HERO ================= */
     .hero {
       position: relative;
       min-height: 100svh;
-      min-height: clamp(660px, 100svh, 920px);
+      min-height: clamp(640px, 100svh, 900px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       padding-top: max(22px, env(safe-area-inset-top));
-      padding-bottom: 34px;
+      padding-bottom: 32px;
       background-color: var(--bg);
       overflow: hidden;
     }
@@ -142,7 +296,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: 62% 45%;
+      object-position: 64% 46%;
     }
 
     .hero-bg::after {
@@ -150,13 +304,17 @@
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(96deg, rgba(16, 14, 12, 0.90) 0%, rgba(16, 14, 12, 0.66) 48%, rgba(16, 14, 12, 0.24) 100%),
-        linear-gradient(180deg, rgba(16, 14, 12, 0.58) 0%, rgba(16, 14, 12, 0.12) 40%, rgba(16, 14, 12, 0.86) 100%);
+        linear-gradient(96deg, rgba(16, 14, 12, 0.92) 0%, rgba(16, 14, 12, 0.70) 48%, rgba(16, 14, 12, 0.26) 100%),
+        linear-gradient(180deg, rgba(16, 14, 12, 0.62) 0%, rgba(16, 14, 12, 0.12) 42%, rgba(16, 14, 12, 0.90) 100%);
     }
 
     .hero > .wrap {
       position: relative;
       z-index: 2;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
     .topbar {
@@ -165,54 +323,61 @@
       justify-content: space-between;
       gap: 20px;
       padding-bottom: 18px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.13);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #FFFFFF;
+      white-space: nowrap;
+    }
+
+    .brand-sep {
+      color: rgba(255, 255, 255, 0.28);
+      font-size: 13px;
+    }
+
+    .brand-city {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-3);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 28px;
       font-size: 14px;
       font-weight: 600;
       color: var(--ink-2);
     }
 
     .nav-links a {
-      transition: color 0.2s var(--ease);
+      padding: 6px 0;
+      transition: color 0.18s var(--ease);
     }
 
-    .nav-links a:hover {
-      color: var(--accent-hover);
-    }
-
-    .brand-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 9px 15px;
-      border-radius: 999px;
-      background: rgba(20, 18, 16, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--ink);
-    }
-
-    .brand-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 10px rgba(212, 106, 52, 0.8);
+    @media (hover: hover) and (pointer: fine) {
+      .nav-links a:hover {
+        color: var(--accent-soft);
+      }
     }
 
     .hero-main {
-      padding: 46px 0 36px;
+      padding: 36px 0 28px;
       max-width: 720px;
     }
 
@@ -225,108 +390,94 @@
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: #F09A6B;
-      margin-bottom: 18px;
+      color: var(--accent-soft);
+      margin-bottom: 16px;
     }
 
     .hero h1 {
-      margin: 0 0 20px;
+      margin: 0 0 18px;
       font-family: var(--font-display);
-      font-size: clamp(28px, 4.1vw, 50px);
+      font-size: clamp(26px, 3.9vw, 48px);
       line-height: 1.12;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.03em;
       font-weight: 700;
       color: #FFFFFF;
+      text-wrap: balance;
     }
 
     .hero h1 span {
-      color: #F09A6B;
+      color: var(--accent-soft);
     }
 
     .hero-lead {
-      margin: 0 0 30px;
-      max-width: 580px;
-      font-size: clamp(16px, 1.35vw, 19px);
-      line-height: 1.55;
+      margin: 0 0 28px;
+      max-width: 560px;
+      font-size: clamp(16px, 1.3vw, 18px);
+      line-height: 1.56;
       color: var(--ink-2);
     }
 
-    .btn-primary {
-      display: inline-flex;
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 17px 30px;
-      border-radius: 14px;
-      border: none;
-      background: var(--accent);
-      color: var(--accent-ink);
-      font-family: "Manrope", sans-serif;
-      font-size: 16px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 14px 34px rgba(212, 106, 52, 0.34);
-      transition: transform 0.22s var(--ease), background 0.22s var(--ease), box-shadow 0.22s var(--ease);
+      gap: 16px;
     }
 
-    .btn-primary:hover {
-      background: var(--accent-hover);
-      transform: translateY(-2px);
-      box-shadow: 0 18px 38px rgba(212, 106, 52, 0.42);
+    .hero-note {
+      font-size: 13px;
+      color: var(--ink-3);
+      max-width: 240px;
+      line-height: 1.4;
     }
 
-    .btn-ghost {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 15px 24px;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--ink);
-      font-family: "Manrope", sans-serif;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.2s var(--ease), border-color 0.2s var(--ease);
+    .hero-facts-shell {
+      padding: 5px;
+      border-radius: 20px;
+      background: rgba(20, 18, 16, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.12);
     }
 
-    .btn-ghost:hover {
-      background: rgba(255, 255, 255, 0.11);
-      border-color: rgba(255, 255, 255, 0.36);
-    }
-
-    .hero-stats {
+    .hero-facts {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      padding-top: 20px;
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 15px;
+      background: rgba(28, 24, 21, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      overflow: hidden;
     }
 
-    .stat-item {
-      padding: 14px 18px;
-      border-radius: 12px;
-      background: rgba(20, 18, 16, 0.66);
-      border: 1px solid rgba(255, 255, 255, 0.11);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+    .fact-cell {
+      padding: 16px 22px;
+      position: relative;
     }
 
-    .stat-val {
+    .fact-cell + .fact-cell::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 16px;
+      bottom: 16px;
+      width: 1px;
+      background: rgba(255, 255, 255, 0.10);
+    }
+
+    .fact-val {
       font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
       font-size: 20px;
       font-weight: 600;
       color: #FFFFFF;
       line-height: 1.2;
     }
 
-    .stat-val strong {
-      color: #F09A6B;
+    .fact-val strong {
+      color: var(--accent-soft);
+      font-weight: 600;
     }
 
-    .stat-lbl {
+    .fact-lbl {
       margin-top: 4px;
       font-size: 13px;
       color: var(--ink-3);
@@ -335,7 +486,7 @@
 
     /* ================= SECTIONS ================= */
     section {
-      padding: 78px 0;
+      padding: 96px 0;
     }
 
     .sec-paper {
@@ -349,28 +500,25 @@
     }
 
     .sec-head {
-      margin-bottom: 34px;
-      max-width: 780px;
-    }
-
-    .sec-head.full {
-      max-width: none;
+      margin-bottom: 40px;
+      max-width: 760px;
     }
 
     .sec-head h2 {
       margin: 0 0 12px;
       font-family: var(--font-display);
-      font-size: clamp(24px, 3vw, 38px);
-      line-height: 1.16;
-      letter-spacing: -0.02em;
+      font-size: clamp(24px, 2.9vw, 38px);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      text-wrap: balance;
     }
 
     .sec-head p {
       margin: 0;
       font-size: 17px;
-      line-height: 1.55;
+      line-height: 1.56;
       color: var(--ink-2);
-      max-width: 680px;
+      max-width: 640px;
     }
 
     .sec-paper .sec-head p {
@@ -381,27 +529,21 @@
       color: #A64B1C;
     }
 
-    /* ================= CALCULATOR (50/50 EQUAL) ================= */
+    /* ================= CALCULATOR (ASYMMETRIC 1.05 / 0.95) ================= */
     .calc-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: 1.05fr 0.95fr;
       gap: 24px;
       align-items: stretch;
     }
 
-    .calc-controls, .calc-sheet {
-      border-radius: 22px;
+    .calc-controls-inner {
       padding: 30px;
+      height: 100%;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-    }
-
-    .calc-controls {
-      background: #FFFFFF;
-      border: 1px solid var(--paper-line);
-      box-shadow: 0 12px 32px rgba(27, 24, 21, 0.05);
-      gap: 22px;
+      gap: 24px;
     }
 
     .calc-group-title {
@@ -422,17 +564,18 @@
 
     .opt-btn {
       text-align: left;
-      padding: 13px 14px;
-      border-radius: 12px;
+      min-height: 60px;
+      padding: 12px 14px;
+      border-radius: 14px;
       border: 1px solid var(--paper-line);
       background: var(--paper);
       color: var(--paper-ink);
-      font-family: "Manrope", sans-serif;
+      font-family: var(--font-body);
       font-size: 14px;
       font-weight: 700;
-      line-height: 1.3;
+      line-height: 1.28;
       cursor: pointer;
-      transition: all 0.18s var(--ease);
+      transition: transform 0.14s var(--ease-out), background-color 0.18s var(--ease), border-color 0.18s var(--ease), color 0.18s var(--ease), box-shadow 0.18s var(--ease);
     }
 
     .opt-btn small {
@@ -443,31 +586,38 @@
       color: var(--paper-muted);
     }
 
-    .opt-btn:hover {
-      border-color: var(--accent);
+    .opt-btn:active {
+      transform: scale(0.98);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .opt-btn:hover {
+        border-color: var(--accent);
+      }
     }
 
     .opt-btn.active {
-      background: #1B1815;
+      background: #191613;
       color: #FFFFFF;
-      border-color: #1B1815;
-      box-shadow: 0 8px 20px rgba(27, 24, 21, 0.15);
+      border-color: #191613;
+      box-shadow: 0 8px 20px rgba(25, 22, 19, 0.16);
     }
 
     .opt-btn.active small {
-      color: #F09A6B;
+      color: var(--accent-soft);
     }
 
     .range-header {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .range-val {
       font-family: var(--font-mono);
-      font-size: 20px;
+      font-variant-numeric: tabular-nums;
+      font-size: 22px;
       font-weight: 600;
       color: var(--paper-ink);
     }
@@ -476,7 +626,7 @@
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
-      height: 8px;
+      height: 10px;
       border-radius: 999px;
       background: linear-gradient(90deg, var(--accent) 0%, var(--accent) 30%, #E4DDD3 30%, #E4DDD3 100%);
       outline: none;
@@ -486,13 +636,18 @@
     .range-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 22px;
-      height: 22px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
-      background: #1B1815;
+      background: #191613;
       border: 3px solid var(--accent);
-      box-shadow: 0 4px 12px rgba(27, 24, 21, 0.25);
+      box-shadow: 0 4px 14px rgba(25, 22, 19, 0.28);
       cursor: pointer;
+      transition: transform 0.14s var(--ease-out);
+    }
+
+    .range-slider:active::-webkit-slider-thumb {
+      transform: scale(1.1);
     }
 
     .range-ticks {
@@ -500,6 +655,7 @@
       justify-content: space-between;
       margin-top: 8px;
       font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
       font-size: 11px;
       color: var(--paper-muted);
     }
@@ -513,50 +669,90 @@
     .extra-pill {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 10px 14px;
+      gap: 10px;
+      min-height: 48px;
+      padding: 10px 16px;
       border-radius: 999px;
       border: 1px solid var(--paper-line);
       background: var(--paper);
       color: var(--paper-ink);
-      font-size: 13px;
+      font-family: var(--font-body);
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.18s var(--ease);
+      transition: transform 0.14s var(--ease-out), background-color 0.18s var(--ease), border-color 0.18s var(--ease);
+    }
+
+    .extra-pill:active {
+      transform: scale(0.98);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .extra-pill:hover {
+        border-color: var(--accent);
+      }
     }
 
     .extra-pill.active {
       background: rgba(212, 106, 52, 0.14);
       border-color: var(--accent);
-      color: #1B1815;
+      color: #191613;
     }
 
     .extra-dot {
-      width: 14px;
-      height: 14px;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
       border-radius: 50%;
       border: 2px solid var(--paper-muted);
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .extra-pill.active .extra-dot {
       border-color: var(--accent);
       background: var(--accent);
+      box-shadow: inset 0 0 0 3px #FAF7F2;
     }
 
-    .calc-sheet {
+    /* Engineering Estimate Sheet */
+    .calc-sheet-inner {
+      padding: 28px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
       background: #171412;
       color: var(--ink);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 20px 44px rgba(20, 18, 16, 0.16);
-      gap: 20px;
+    }
+
+    .sheet-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+    }
+
+    .sheet-code {
+      color: var(--accent-soft);
+      font-weight: 600;
     }
 
     .sheet-top {
       display: flex;
-      align-items: flex-start;
+      align-items: flex-end;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       padding-bottom: 18px;
       border-bottom: 1px dashed rgba(255, 255, 255, 0.16);
     }
@@ -571,20 +767,24 @@
     }
 
     .sheet-price {
-      font-family: var(--font-display);
-      font-size: clamp(22px, 2.3vw, 31px);
-      font-weight: 700;
-      color: #F09A6B;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(20px, 2.2vw, 30px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--accent-soft);
       line-height: 1.15;
+      white-space: nowrap;
     }
 
     .sheet-time {
-      text-align: right;
       font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
       font-size: 13px;
       color: var(--ink-2);
-      background: rgba(255, 255, 255, 0.06);
-      padding: 8px 12px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      padding: 7px 12px;
       border-radius: 10px;
       white-space: nowrap;
     }
@@ -606,20 +806,21 @@
 
     .bar-seg {
       height: 100%;
-      transition: width 0.35s var(--ease);
+      transition: width 0.32s var(--ease);
     }
 
-    .bar-body { background: #C9A66B; }
-    .bar-facade { background: #D46A34; }
-    .bar-fit { background: #4E7A5B; }
+    .bar-body { background: var(--sand); }
+    .bar-facade { background: var(--accent); }
+    .bar-fit { background: var(--olive); }
 
     .bar-legend {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 8px 16px;
       font-size: 12px;
       color: var(--ink-3);
       font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
     }
 
     .bar-legend span {
@@ -636,27 +837,47 @@
     }
 
     .handout-box {
-      padding: 14px 16px;
-      border-radius: 12px;
+      padding: 15px 16px;
+      border-radius: 14px;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.09);
     }
 
     .handout-title {
-      font-size: 12px;
+      font-size: 11px;
       font-family: var(--font-mono);
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #F09A6B;
-      margin-bottom: 8px;
+      letter-spacing: 0.07em;
+      color: var(--accent-soft);
+      margin-bottom: 10px;
     }
 
     .handout-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 16px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 14px;
       font-size: 13px;
+      line-height: 1.4;
       color: var(--ink-2);
+    }
+
+    .handout-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+    }
+
+    .handout-list svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      stroke: var(--accent-soft);
+      stroke-width: 1.75;
+      fill: none;
     }
 
     .tg-preview {
@@ -666,54 +887,71 @@
       border: 1px solid rgba(255, 255, 255, 0.10);
       font-family: var(--font-mono);
       font-size: 12px;
-      line-height: 1.5;
+      line-height: 1.52;
       color: var(--ink-2);
       white-space: pre-line;
+      user-select: text;
+      -webkit-user-select: text;
     }
 
     .sheet-actions {
       display: grid;
       grid-template-columns: 1fr auto;
       gap: 10px;
+      align-items: stretch;
     }
 
     .util-btn {
-      padding: 15px 18px;
-      border-radius: 14px;
+      min-height: 54px;
+      padding: 0 20px;
+      border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.18);
       background: rgba(255, 255, 255, 0.06);
       color: var(--ink);
-      font-family: "Manrope", sans-serif;
+      font-family: var(--font-body);
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      transition: background 0.2s var(--ease);
+      transition: transform 0.14s var(--ease-out), background-color 0.2s var(--ease), border-color 0.2s var(--ease);
     }
 
-    .util-btn:hover {
-      background: rgba(255, 255, 255, 0.12);
+    .util-btn:active {
+      transform: scale(0.98);
     }
 
-    /* ================= WORKS ================= */
-    .cards-3 {
+    @media (hover: hover) and (pointer: fine) {
+      .util-btn:hover {
+        background-color: rgba(255, 255, 255, 0.12);
+        border-color: rgba(255, 255, 255, 0.30);
+      }
+    }
+
+    /* ================= WORKS (ASYMMETRIC BENTO 1 + 2) ================= */
+    .works-bento {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 22px;
     }
 
+    .work-bezel {
+      display: flex;
+      transition: transform 0.28s var(--ease), border-color 0.28s var(--ease);
+    }
+
+    .work-bezel--featured {
+      grid-column: 1 / -1;
+    }
+
     .work-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 20px;
+      width: 100%;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.25s var(--ease), border-color 0.25s var(--ease);
     }
 
-    .work-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(212, 106, 52, 0.5);
+    .work-bezel--featured .work-card {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
     }
 
     .work-photo {
@@ -723,46 +961,97 @@
       background: #1C1916;
     }
 
+    .work-bezel--featured .work-photo {
+      aspect-ratio: auto;
+      min-height: 360px;
+      max-height: 410px;
+    }
+
     .work-photo img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.45s var(--ease);
-    }
-
-    .work-card:hover .work-photo img {
-      transform: scale(1.04);
+      transition: transform 0.55s var(--ease);
     }
 
     .work-tag {
       position: absolute;
-      left: 14px;
-      top: 14px;
-      padding: 6px 11px;
+      left: 16px;
+      top: 16px;
+      padding: 6px 12px;
       border-radius: 999px;
-      background: rgba(20, 18, 16, 0.8);
+      background: rgba(20, 18, 16, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       color: #FFFFFF;
       font-family: var(--font-mono);
-      font-size: 11px;
-      backdrop-filter: blur(8px);
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
     }
 
     .work-body {
-      padding: 22px;
+      padding: 26px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 12px;
       flex: 1;
     }
 
-    .work-title {
-      font-family: var(--font-display);
-      font-size: 17px;
-      line-height: 1.3;
+    .work-bezel--featured .work-body {
+      padding: 32px;
+      justify-content: space-between;
     }
 
-    .work-meta {
+    .work-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-soft);
+    }
+
+    .work-title {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+
+    .work-bezel--featured .work-title {
+      font-size: clamp(22px, 2.2vw, 28px);
+    }
+
+    .work-specs {
+      margin: 4px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
       font-size: 14px;
+      color: var(--ink-3);
+    }
+
+    .work-specs li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .work-specs strong {
+      color: var(--ink-2);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .work-note {
+      margin: 14px 0 0;
+      font-size: 14px;
+      line-height: 1.5;
       color: var(--ink-3);
     }
 
@@ -773,112 +1062,234 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 14px;
     }
 
     .work-price {
       font-family: var(--font-mono);
-      font-size: 17px;
+      font-variant-numeric: tabular-nums;
+      font-size: 22px;
       font-weight: 600;
-      color: #F09A6B;
+      color: var(--accent-soft);
+      white-space: nowrap;
     }
 
     .work-pick {
-      padding: 9px 13px;
-      border-radius: 10px;
-      border: 1px solid rgba(212, 106, 52, 0.45);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 106, 52, 0.50);
       background: rgba(212, 106, 52, 0.14);
-      color: #F5B28C;
-      font-size: 13px;
+      color: #F6BC9B;
+      font-family: var(--font-body);
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s var(--ease);
+      white-space: nowrap;
+      transition: transform 0.14s var(--ease-out), background-color 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease);
     }
 
-    .work-pick:hover {
-      background: var(--accent);
-      color: #FFFFFF;
+    .work-pick:active {
+      transform: scale(0.98);
     }
 
-    /* ================= STEPS ================= */
-    .steps-4 {
+    @media (hover: hover) and (pointer: fine) {
+      .work-bezel:hover {
+        transform: translateY(-4px);
+        border-color: rgba(212, 106, 52, 0.40);
+      }
+      .work-bezel:hover .work-photo img {
+        transform: scale(1.035);
+      }
+      .work-pick:hover {
+        background-color: var(--accent);
+        border-color: var(--accent);
+        color: #FFFFFF;
+      }
+    }
+
+    /* ================= STEPS (EDITORIAL SPLIT TIMELINE) ================= */
+    .steps-split {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 18px;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 32px;
+      align-items: start;
     }
 
-    .step-card {
-      background: #FFFFFF;
-      border: 1px solid var(--paper-line);
-      border-top: 3px solid var(--accent);
-      border-radius: 18px;
-      padding: 24px 22px;
+    @media (min-width: 1025px) {
+      .steps-aside {
+        position: sticky;
+        top: 32px;
+      }
+    }
+
+    .steps-aside-inner {
+      padding: 30px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      box-shadow: 0 10px 24px rgba(27, 24, 21, 0.04);
+      gap: 20px;
     }
 
-    .step-n {
+    .steps-aside h3 {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      color: var(--paper-ink);
+    }
+
+    .steps-aside p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--paper-muted);
+      line-height: 1.56;
+    }
+
+    .aside-points {
+      margin: 0;
+      padding: 18px 0 0;
+      border-top: 1px solid var(--paper-line);
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .aside-points li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--paper-ink);
+      line-height: 1.45;
+    }
+
+    .aside-icon {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      background: rgba(212, 106, 52, 0.12);
+      color: #A64B1C;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .aside-icon svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      fill: none;
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .step-row {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 20px;
+      padding: 24px 0;
+      border-top: 1px solid var(--paper-line);
+    }
+
+    .step-row:last-child {
+      border-bottom: 1px solid var(--paper-line);
+    }
+
+    .step-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .step-stage {
       font-family: var(--font-mono);
-      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
       font-weight: 600;
       color: #A64B1C;
+      letter-spacing: 0.04em;
     }
 
-    .step-card h3 {
-      margin: 0;
-      font-family: var(--font-display);
-      font-size: 16px;
-      line-height: 1.3;
-    }
-
-    .step-card p {
-      margin: 0;
-      font-size: 14px;
+    .step-dur {
+      font-family: var(--font-mono);
+      font-size: 12px;
       color: var(--paper-muted);
-      line-height: 1.5;
+    }
+
+    .step-content h3 {
+      margin: 0 0 6px;
+      font-family: var(--font-body);
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--paper-ink);
+    }
+
+    .step-content p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--paper-muted);
+      line-height: 1.55;
+      max-width: 540px;
     }
 
     /* ================= FINAL ================= */
-    .final-box {
-      border-radius: 24px;
-      padding: 38px;
-      background: linear-gradient(135deg, #211D19 0%, #141210 100%);
-      border: 1px solid rgba(212, 106, 52, 0.3);
+    .final-inner {
+      padding: 40px;
+      background:
+        radial-gradient(620px 260px at 14% 0%, rgba(212, 106, 52, 0.16), transparent 65%),
+        linear-gradient(145deg, #211D19 0%, #151210 100%);
       display: grid;
       grid-template-columns: 1.2fr 0.8fr;
-      gap: 28px;
+      gap: 32px;
       align-items: center;
     }
 
-    .final-box h2 {
+    .final-inner h2 {
       margin: 0 0 12px;
       font-family: var(--font-display);
       font-size: clamp(22px, 2.5vw, 32px);
-      line-height: 1.2;
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      text-wrap: balance;
     }
 
-    .final-box p {
-      margin: 0 0 22px;
+    .final-inner p {
+      margin: 0 0 26px;
       color: var(--ink-2);
       font-size: 16px;
+      max-width: 520px;
     }
 
     .final-cta {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
+      align-items: center;
     }
 
     .contact-card {
-      padding: 22px;
+      padding: 24px;
       border-radius: 16px;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--line);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
       font-size: 14px;
     }
 
@@ -887,6 +1298,7 @@
       font-family: var(--font-mono);
       font-size: 11px;
       text-transform: uppercase;
+      letter-spacing: 0.06em;
       color: var(--ink-3);
       margin-bottom: 3px;
     }
@@ -894,6 +1306,7 @@
     .contact-row strong {
       font-size: 15px;
       color: #FFFFFF;
+      font-weight: 700;
     }
 
     footer {
@@ -914,19 +1327,19 @@
     .toast {
       position: fixed;
       left: 50%;
-      bottom: 24px;
-      transform: translateX(-50%) translateY(20px);
+      bottom: max(24px, env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(18px);
       opacity: 0;
       pointer-events: none;
       background: #1B1815;
       color: #FFFFFF;
       border: 1px solid var(--accent);
-      padding: 12px 18px;
-      border-radius: 12px;
+      padding: 12px 20px;
+      border-radius: 999px;
       font-size: 14px;
       font-weight: 600;
       z-index: 60;
-      transition: all 0.25s var(--ease);
+      transition: opacity 0.22s var(--ease), transform 0.22s var(--ease);
     }
 
     .toast.show {
@@ -934,54 +1347,165 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* ================= MOBILE ================= */
-    @media (max-width: 980px) {
-      .calc-grid, .cards-3, .steps-4, .final-box {
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1024px) {
+      .calc-grid,
+      .works-bento,
+      .work-bezel--featured .work-card,
+      .steps-split,
+      .final-inner {
         grid-template-columns: 1fr;
       }
-      .hero-stats {
-        grid-template-columns: 1fr;
+      .work-bezel--featured .work-photo {
+        min-height: 260px;
+        aspect-ratio: 4 / 3;
       }
     }
 
     @media (max-width: 640px) {
       .wrap {
-        padding: 0 18px;
+        padding: 0 16px;
       }
       section {
-        padding: 56px 0;
+        padding: 64px 0;
       }
       .nav-links {
         display: none;
       }
       .topbar {
-        justify-content: flex-end;
+        padding-bottom: 14px;
+      }
+      .brand-name {
+        font-size: 12px;
+      }
+      .brand-city {
+        font-size: 11px;
       }
       .hero {
-        min-height: auto;
-        padding-bottom: 26px;
+        min-height: 100svh;
+        min-height: 0;
+        padding-top: max(16px, env(safe-area-inset-top));
+        padding-bottom: 20px;
       }
       .hero-bg::after {
         background:
-          linear-gradient(180deg, rgba(16, 14, 12, 0.56) 0%, rgba(16, 14, 12, 0.42) 34%, rgba(16, 14, 12, 0.90) 74%, rgba(16, 14, 12, 0.96) 100%);
+          linear-gradient(180deg, rgba(16, 14, 12, 0.72) 0%, rgba(16, 14, 12, 0.56) 36%, rgba(16, 14, 12, 0.92) 74%, rgba(16, 14, 12, 0.98) 100%);
       }
       .hero-main {
-        padding: 96px 0 24px;
+        padding: 28px 0 22px;
+      }
+      .eyebrow {
+        font-size: 10.5px;
+        letter-spacing: 0.05em;
+        margin-bottom: 12px;
+      }
+      .hero h1 {
+        font-size: 26px;
+        line-height: 1.14;
+        margin-bottom: 14px;
+      }
+      .hero-lead {
+        font-size: 15px;
+        margin-bottom: 20px;
+      }
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+      .hero-note {
+        max-width: none;
+        font-size: 12px;
       }
       .btn-primary {
         width: 100%;
+        padding: 7px 8px 7px 20px;
+        font-size: 15px;
       }
-      .calc-controls, .calc-sheet {
+      .hero-facts {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .fact-cell {
+        padding: 12px 10px;
+      }
+      .fact-val {
+        font-size: 14px;
+      }
+      .fact-lbl {
+        font-size: 11px;
+        line-height: 1.28;
+      }
+      .sec-head {
+        margin-bottom: 28px;
+      }
+      .sec-head p {
+        font-size: 16px;
+      }
+      .bezel-dark, .bezel-light {
+        padding: 5px;
+        border-radius: 22px;
+      }
+      .bezel-dark-inner, .bezel-light-inner {
+        border-radius: 17px;
+      }
+      .calc-controls-inner, .calc-sheet-inner {
         padding: 20px;
       }
       .opt-row {
         grid-template-columns: 1fr;
       }
+      .sheet-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .sheet-price {
+        font-size: 22px;
+      }
+      .handout-list {
+        grid-template-columns: 1fr;
+      }
       .sheet-actions {
         grid-template-columns: 1fr;
       }
-      .final-box {
-        padding: 24px;
+      .work-body, .work-bezel--featured .work-body {
+        padding: 20px;
+      }
+      .work-note {
+      margin: 14px 0 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--ink-3);
+    }
+
+    .work-foot {
+        flex-wrap: wrap;
+      }
+      .work-pick {
+        width: 100%;
+      }
+      @media (min-width: 1025px) {
+      .steps-aside {
+        position: sticky;
+        top: 32px;
+      }
+    }
+
+    .steps-aside-inner {
+        padding: 22px;
+      }
+      .step-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 20px 0;
+      }
+      .step-meta {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .final-inner {
+        padding: 24px 20px;
       }
       .final-cta a {
         width: 100%;
@@ -990,6 +1514,8 @@
   </style>
 </head>
 <body>
+  <div class="read-progress" id="readProgress" aria-hidden="true"></div>
+
   <header class="hero">
     <div class="hero-bg">
       <img src="assets/hero-kitchen.webp" alt="Современная кухня на заказ в тёплом интерьере" width="1280" height="720" fetchpriority="high">
@@ -997,37 +1523,48 @@
 
     <div class="wrap">
       <div class="topbar">
+        <div class="brand-lockup">
+          <span class="brand-name" id="brand-badge-name">Мебельная мастерская</span>
+          <span class="brand-sep" aria-hidden="true">/</span>
+          <span class="brand-city" id="brand-badge-city">Москва и МО</span>
+        </div>
         <nav class="nav-links" aria-label="Разделы сайта">
           <a href="#calc">Калькулятор</a>
           <a href="#works">Проекты</a>
           <a href="#steps">Этапы</a>
           <a href="#contacts">Контакты</a>
         </nav>
-        <div class="brand-badge">
-          <span class="brand-dot" aria-hidden="true"></span>
-          <span id="brand-badge-text">Мебельная мастерская · Москва и МО</span>
-        </div>
       </div>
 
       <div class="hero-main">
-        <div class="eyebrow" id="hero-badge">Собственное производство в МО · Рейтинг 4.9 на картах</div>
-        <h1>Кухни и&nbsp;шкафы на&nbsp;заказ по&nbsp;<span>точным размерам</span> вашей квартиры</h1>
-        <p class="hero-lead">Приезжаем с&nbsp;образцами фасадов и&nbsp;фурнитуры, считаем смету на&nbsp;месте и&nbsp;фиксируем цену в&nbsp;договоре. Без салонных наценок.</p>
-        <a href="#calc" class="btn-primary magnetic">Рассчитать стоимость за&nbsp;1&nbsp;минуту</a>
+        <div class="eyebrow" id="hero-badge">Собственное производство · Рейтинг 4.9 на картах</div>
+        <h1>Кухни и&nbsp;шкафы <span>по&nbsp;размерам</span> вашей квартиры</h1>
+        <p class="hero-lead">Приезжаем с&nbsp;образцами фасадов и&nbsp;фурнитуры, считаем смету на&nbsp;месте и&nbsp;фиксируем цену в&nbsp;договоре напрямую с&nbsp;цехом.</p>
+        <div class="hero-actions">
+          <a href="#calc" class="btn-primary magnetic">
+            <span>Рассчитать стоимость за&nbsp;1&nbsp;минуту</span>
+            <span class="btn-icon-circle" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </span>
+          </a>
+          <span class="hero-note">Без телефона и&nbsp;анкет: сразу видна вилка цены и&nbsp;срок</span>
+        </div>
       </div>
 
-      <div class="hero-stats">
-        <div class="stat-item">
-          <div class="stat-val"><strong>от 21 дня</strong></div>
-          <div class="stat-lbl">срок изготовления по&nbsp;договору</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-val">Гарантия 2 года</div>
-          <div class="stat-lbl">на&nbsp;корпус, фасады и&nbsp;сборку</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-val"><strong>0 ₽</strong></div>
-          <div class="stat-lbl">выезд замерщика при&nbsp;заказе</div>
+      <div class="hero-facts-shell">
+        <div class="hero-facts">
+          <div class="fact-cell">
+            <div class="fact-val"><strong>от&nbsp;21&nbsp;дня</strong></div>
+            <div class="fact-lbl">срок изготовления по&nbsp;договору</div>
+          </div>
+          <div class="fact-cell">
+            <div class="fact-val">2&nbsp;года</div>
+            <div class="fact-lbl">гарантия на&nbsp;корпус, фасады и&nbsp;сборку</div>
+          </div>
+          <div class="fact-cell">
+            <div class="fact-val"><strong>0&nbsp;₽</strong></div>
+            <div class="fact-lbl">выезд замерщика при&nbsp;заказе</div>
+          </div>
         </div>
       </div>
     </div>
@@ -1036,94 +1573,106 @@
   <main>
     <section id="calc" class="sec-paper">
       <div class="wrap">
-        <div class="sec-head full" data-reveal>
+        <div class="sec-head" data-reveal>
           <div class="eyebrow">Расчёт без вызова замерщика</div>
-          <h2>Прикиньте стоимость кухни за&nbsp;одну минуту</h2>
-          <p>Выберите форму, примерную длину и&nbsp;фасады. Сразу покажем ориентир бюджета, структуру сметы и&nbsp;готовый текст заявки для&nbsp;Telegram.</p>
+          <h2>Прикиньте бюджет кухни за&nbsp;одну минуту</h2>
+          <p>Выберите форму, примерную длину и&nbsp;фасады. Сразу покажем ориентир под&nbsp;ключ, структуру сметы и&nbsp;готовый текст заявки для&nbsp;Telegram.</p>
         </div>
 
         <div class="calc-grid">
-          <div class="calc-controls" data-reveal>
-            <div>
-              <div class="calc-group-title">1. Форма кухни</div>
-              <div class="opt-row" id="shapeOpts">
-                <button type="button" class="opt-btn active" data-shape="straight">Прямая<small>вдоль одной стены</small></button>
-                <button type="button" class="opt-btn" data-shape="corner">Угловая<small>Г-образная</small></button>
-                <button type="button" class="opt-btn" data-shape="ushape">П-образная<small>или с островом</small></button>
+          <div class="bezel-light" data-reveal>
+            <div class="bezel-light-inner calc-controls-inner">
+              <div>
+                <div class="calc-group-title">1. Форма кухни</div>
+                <div class="opt-row" id="shapeOpts">
+                  <button type="button" class="opt-btn active" data-shape="straight">Прямая<small>вдоль одной стены</small></button>
+                  <button type="button" class="opt-btn" data-shape="corner">Угловая<small>Г-образная</small></button>
+                  <button type="button" class="opt-btn" data-shape="ushape">П-образная<small>или с островом</small></button>
+                </div>
               </div>
-            </div>
 
-            <div>
-              <div class="range-header">
-                <div class="calc-group-title" style="margin-bottom:0">2. Примерная длина кухни</div>
-                <div class="range-val" id="lenVal">3.5 м</div>
+              <div>
+                <div class="range-header">
+                  <div class="calc-group-title" style="margin-bottom:0">2. Примерная длина кухни</div>
+                  <div class="range-val" id="lenVal">3.5&nbsp;м</div>
+                </div>
+                <input type="range" class="range-slider" id="lenRange" min="2" max="7" step="0.5" value="3.5" aria-label="Длина кухни в погонных метрах">
+                <div class="range-ticks">
+                  <span>2.0 м</span>
+                  <span>3.5 м</span>
+                  <span>5.0 м</span>
+                  <span>7.0 м</span>
+                </div>
               </div>
-              <input type="range" class="range-slider" id="lenRange" min="2" max="7" step="0.5" value="3.5" aria-label="Длина кухни в погонных метрах">
-              <div class="range-ticks">
-                <span>2.0 м</span>
-                <span>3.5 м</span>
-                <span>5.0 м</span>
-                <span>7.0 м</span>
-              </div>
-            </div>
 
-            <div>
-              <div class="calc-group-title">3. Материал фасадов</div>
-              <div class="opt-row" id="facadeOpts">
-                <button type="button" class="opt-btn" data-facade="mdf">МДФ плёнка<small>практичный базовый</small></button>
-                <button type="button" class="opt-btn active" data-facade="agt">Пластик / AGT<small>матовый софт-тач</small></button>
-                <button type="button" class="opt-btn" data-facade="enamel">Эмаль / шпон<small>премиум-покрытие</small></button>
+              <div>
+                <div class="calc-group-title">3. Материал фасадов</div>
+                <div class="opt-row" id="facadeOpts">
+                  <button type="button" class="opt-btn" data-facade="mdf">МДФ плёнка<small>практичный базовый</small></button>
+                  <button type="button" class="opt-btn active" data-facade="agt">Пластик / AGT<small>матовый софт-тач</small></button>
+                  <button type="button" class="opt-btn" data-facade="enamel">Эмаль / шпон<small>премиум-покрытие</small></button>
+                </div>
               </div>
-            </div>
 
-            <div>
-              <div class="calc-group-title">4. Дополнительные опции</div>
-              <div class="extras-row" id="extraOpts">
-                <button type="button" class="extra-pill active" data-extra="ceiling"><span class="extra-dot"></span>Верхние шкафы до потолка</button>
-                <button type="button" class="extra-pill" data-extra="stone"><span class="extra-dot"></span>Столешница компакт-плита / камень</button>
+              <div>
+                <div class="calc-group-title">4. Дополнительные опции</div>
+                <div class="extras-row" id="extraOpts">
+                  <button type="button" class="extra-pill active" data-extra="ceiling"><span class="extra-dot" aria-hidden="true"></span>Верхние шкафы до&nbsp;потолка</button>
+                  <button type="button" class="extra-pill" data-extra="stone"><span class="extra-dot" aria-hidden="true"></span>Столешница компакт-плита / камень</button>
+                </div>
               </div>
             </div>
           </div>
 
-          <div class="calc-sheet" data-reveal style="--stagger: 90ms">
-            <div class="sheet-top">
+          <div class="bezel-dark" data-reveal style="--stagger: 90ms">
+            <div class="bezel-dark-inner calc-sheet-inner">
               <div>
-                <div class="sheet-kicker">Ориентировочная смета под ключ</div>
-                <div class="sheet-price" id="priceRange">155 000 - 188 000 ₽</div>
-              </div>
-              <div class="sheet-time" id="prodTime">21-25 дней</div>
-            </div>
+                <div class="sheet-meta-bar">
+                  <span>Бланк предварительной сметы</span>
+                  <span class="sheet-code" id="sheetCode">#KM-35-AGT</span>
+                </div>
 
-            <div class="bar-wrap">
-              <div class="bar-track" aria-hidden="true">
-                <div class="bar-seg bar-body" id="barBody" style="width: 34%"></div>
-                <div class="bar-seg bar-facade" id="barFacade" style="width: 44%"></div>
-                <div class="bar-seg bar-fit" id="barFit" style="width: 22%"></div>
+                <div class="sheet-top" style="margin-top: 16px;">
+                  <div>
+                    <div class="sheet-kicker">Ориентир под ключ</div>
+                    <div class="sheet-price" id="priceRange">173&nbsp;000 - 207&nbsp;000&nbsp;₽</div>
+                  </div>
+                  <div class="sheet-time" id="prodTime">21-24 дня</div>
+                </div>
               </div>
-              <div class="bar-legend" id="barLegend">
-                <span><i style="background:#C9A66B"></i>Корпус Egger 34%</span>
-                <span><i style="background:#D46A34"></i>Фасады 44%</span>
-                <span><i style="background:#4E7A5B"></i>Фурнитура и монтаж 22%</span>
+
+              <div class="bar-wrap">
+                <div class="bar-track" aria-hidden="true">
+                  <div class="bar-seg bar-body" id="barBody" style="width: 34%"></div>
+                  <div class="bar-seg bar-facade" id="barFacade" style="width: 44%"></div>
+                  <div class="bar-seg bar-fit" id="barFit" style="width: 22%"></div>
+                </div>
+                <div class="bar-legend" id="barLegend">
+                  <span><i style="background:#C9A66B"></i>Корпус Egger 34%</span>
+                  <span><i style="background:#D46A34"></i>Фасады 44%</span>
+                  <span><i style="background:#4E7A5B"></i>Фурнитура и монтаж 22%</span>
+                </div>
               </div>
-            </div>
 
-            <div class="handout-box">
-              <div class="handout-title">Что получите на руки</div>
-              <div class="handout-list">
-                <span>3D-проект с учётом розеток</span>
-                <span>Фиксированная смета в договоре</span>
-                <span>Гарантия 2 года</span>
+              <div class="handout-box">
+                <div class="handout-title">Что входит в этот расчёт</div>
+                <ul class="handout-list" id="handoutList"></ul>
               </div>
-            </div>
 
-            <div>
-              <div class="sheet-kicker">Текст заявки для технолога в Telegram</div>
-              <div class="tg-preview" id="tgPreview"></div>
-            </div>
+              <div>
+                <div class="sheet-kicker">Готовый текст заявки для технолога</div>
+                <div class="tg-preview" id="tgPreview"></div>
+              </div>
 
-            <div class="sheet-actions">
-              <a id="tgBtn" href="https://t.me/Svroum" target="_blank" rel="noopener" class="btn-primary magnetic">Отправить расчёт в Telegram</a>
-              <button type="button" id="copyBtn" class="util-btn">Скопировать</button>
+              <div class="sheet-actions">
+                <a id="tgBtn" href="https://t.me/Svroum" target="_blank" rel="noopener" class="btn-primary magnetic">
+                  <span>Отправить в&nbsp;Telegram</span>
+                  <span class="btn-icon-circle" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  </span>
+                </a>
+                <button type="button" id="copyBtn" class="util-btn">Скопировать</button>
+              </div>
             </div>
           </div>
         </div>
@@ -1135,54 +1684,82 @@
         <div class="sec-head" data-reveal>
           <div class="eyebrow">Выполненные проекты</div>
           <h2>Примеры кухонь и&nbsp;шкафов</h2>
-          <p>Реальные габариты, материалы и&nbsp;итоговые суммы под ключ вместе с&nbsp;доставкой и&nbsp;монтажом.</p>
+          <p>Реальные габариты, материалы и&nbsp;итоговые суммы под&nbsp;ключ вместе с&nbsp;доставкой и&nbsp;монтажом.</p>
         </div>
 
-        <div class="cards-3">
-          <article class="work-card" data-reveal>
-            <div class="work-photo">
-              <img src="assets/kitchen-1.webp" alt="Угловая кухня до потолка с матовыми фасадами AGT" width="880" height="660" loading="lazy">
-              <span class="work-tag">Срок 24 дня</span>
-            </div>
-            <div class="work-body">
-              <div class="work-title">Угловая кухня до&nbsp;потолка</div>
-              <div class="work-meta">Размер 2.4 x 1.8 м · Фасады AGT матовые · Корпус ЛДСП Egger</div>
-              <div class="work-foot">
-                <span class="work-price">198 000 ₽</span>
-                <button type="button" class="work-pick" data-preset="corner,4,agt">Похожий расчёт</button>
+        <div class="works-bento">
+          <div class="bezel-dark work-bezel work-bezel--featured" data-reveal>
+            <article class="bezel-dark-inner work-card">
+              <div class="work-photo">
+                <img src="assets/kitchen-1.webp" alt="Угловая кухня до потолка с матовыми фасадами AGT" width="880" height="660">
+                <span class="work-tag">Срок 24 дня</span>
               </div>
-            </div>
-          </article>
+              <div class="work-body">
+                <div>
+                  <div class="work-kicker">Популярный формат · новостройка</div>
+                  <h3 class="work-title">Угловая кухня до&nbsp;потолка</h3>
+                  <ul class="work-specs">
+                    <li><span>Габариты</span><strong>2.4 x 1.8 м</strong></li>
+                    <li><span>Фасады</span><strong>AGT матовые софт-тач</strong></li>
+                    <li><span>Корпус</span><strong>ЛДСП Egger</strong></li>
+                  </ul>
+                  <p class="work-note">Сумма под&nbsp;ключ: с&nbsp;доставкой, сборкой, регулировкой фасадов и&nbsp;вырезами под&nbsp;технику.</p>
+                </div>
+                <div class="work-foot">
+                  <span class="work-price">198&nbsp;000&nbsp;₽</span>
+                  <button type="button" class="work-pick" data-preset="corner,4,agt">Подставить в&nbsp;расчёт</button>
+                </div>
+              </div>
+            </article>
+          </div>
 
-          <article class="work-card" data-reveal style="--stagger: 80ms">
-            <div class="work-photo">
-              <img src="assets/kitchen-2.webp" alt="Прямая кухня в новостройку с фасадами МДФ эмаль" width="880" height="660" loading="lazy">
-              <span class="work-tag">Срок 22 дня</span>
-            </div>
-            <div class="work-body">
-              <div class="work-title">Прямая кухня в&nbsp;новостройку</div>
-              <div class="work-meta">Размер 3.2 м · Фасады МДФ эмаль · Фурнитура с доводчиками</div>
-              <div class="work-foot">
-                <span class="work-price">174 000 ₽</span>
-                <button type="button" class="work-pick" data-preset="straight,3,enamel">Похожий расчёт</button>
+          <div class="bezel-dark work-bezel" data-reveal style="--stagger: 80ms">
+            <article class="bezel-dark-inner work-card">
+              <div class="work-photo">
+                <img src="assets/kitchen-2.webp" alt="Прямая кухня в новостройку с фасадами МДФ эмаль" width="880" height="660">
+                <span class="work-tag">Срок 22 дня</span>
               </div>
-            </div>
-          </article>
+              <div class="work-body">
+                <div>
+                  <div class="work-kicker">Прямая планировка</div>
+                  <h3 class="work-title">Прямая кухня в&nbsp;новостройку</h3>
+                  <ul class="work-specs">
+                    <li><span>Длина</span><strong>3.2 м</strong></li>
+                    <li><span>Фасады</span><strong>МДФ эмаль</strong></li>
+                    <li><span>Фурнитура</span><strong>С доводчиками</strong></li>
+                  </ul>
+                </div>
+                <div class="work-foot">
+                  <span class="work-price">174&nbsp;000&nbsp;₽</span>
+                  <button type="button" class="work-pick" data-preset="straight,3,enamel">Подставить в&nbsp;расчёт</button>
+                </div>
+              </div>
+            </article>
+          </div>
 
-          <article class="work-card" data-reveal style="--stagger: 160ms">
-            <div class="work-photo">
-              <img src="assets/wardrobe-3.webp" alt="Встроенный шкаф в прихожую до потолка" width="880" height="660" loading="lazy">
-              <span class="work-tag">Срок 14 дней</span>
-            </div>
-            <div class="work-body">
-              <div class="work-title">Встроенный шкаф в&nbsp;прихожую</div>
-              <div class="work-meta">Размер 2.6 x 2.7 м · ЛДСП Egger + профиль · Сборка за 1 день</div>
-              <div class="work-foot">
-                <span class="work-price">112 000 ₽</span>
-                <button type="button" class="work-pick" data-preset="straight,2.5,mdf">Похожий расчёт</button>
+          <div class="bezel-dark work-bezel" data-reveal style="--stagger: 140ms">
+            <article class="bezel-dark-inner work-card">
+              <div class="work-photo">
+                <img src="assets/wardrobe-3.webp" alt="Встроенный шкаф в прихожую до потолка" width="880" height="660">
+                <span class="work-tag">Срок 14 дней</span>
               </div>
-            </div>
-          </article>
+              <div class="work-body">
+                <div>
+                  <div class="work-kicker">Хранение в прихожей</div>
+                  <h3 class="work-title">Встроенный шкаф до&nbsp;потолка</h3>
+                  <ul class="work-specs">
+                    <li><span>Габариты</span><strong>2.6 x 2.7 м</strong></li>
+                    <li><span>Материалы</span><strong>ЛДСП Egger + профиль</strong></li>
+                    <li><span>Монтаж</span><strong>Сборка за 1 день</strong></li>
+                  </ul>
+                </div>
+                <div class="work-foot">
+                  <span class="work-price">112&nbsp;000&nbsp;₽</span>
+                  <button type="button" class="work-pick" data-preset="straight,2.5,mdf">Подставить в&nbsp;расчёт</button>
+                </div>
+              </div>
+            </article>
+          </div>
         </div>
       </div>
     </section>
@@ -1195,56 +1772,118 @@
           <p>Понятный маршрут без скрытых доплат за&nbsp;доставку, подъём и&nbsp;подгонку по&nbsp;стенам.</p>
         </div>
 
-        <div class="steps-4">
-          <div class="step-card" data-reveal>
-            <div class="step-n">01 · СТАРТ</div>
-            <h3>Предварительный расчёт</h3>
-            <p>Присылаете размеры или план квартиры в Telegram. Считаем 2 варианта по материалам под ваш бюджет.</p>
+        <div class="steps-split">
+          <div class="bezel-light steps-aside" data-reveal>
+            <div class="bezel-light-inner steps-aside-inner">
+              <div>
+                <h3>Фиксируем смету и&nbsp;сроки в&nbsp;договоре</h3>
+                <p style="margin-top: 10px;">На&nbsp;замере вы&nbsp;смотрите реальные образцы при&nbsp;свете вашей квартиры, а&nbsp;не&nbsp;под&nbsp;лампами салона.</p>
+              </div>
+
+              <ul class="aside-points">
+                <li>
+                  <span class="aside-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+                  </span>
+                  <span>Выезд замерщика с&nbsp;каталогом фасадов и&nbsp;столешниц&nbsp;- 0&nbsp;₽ при&nbsp;заказе</span>
+                </li>
+                <li>
+                  <span class="aside-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  </span>
+                  <span>Гарантия 2&nbsp;года на&nbsp;корпус, фасады и&nbsp;сборку по&nbsp;договору</span>
+                </li>
+                <li>
+                  <span class="aside-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                  </span>
+                  <span>Изготовление на&nbsp;собственном оборудовании от&nbsp;21&nbsp;дня</span>
+                </li>
+              </ul>
+            </div>
           </div>
-          <div class="step-card" data-reveal style="--stagger: 70ms">
-            <div class="step-n">02 · ВЫЕЗД</div>
-            <h3>Замер с образцами</h3>
-            <p>Технолог приезжает с каталогом фасадов и столешниц, снимает точные размеры и делает 3D-проект.</p>
-          </div>
-          <div class="step-card" data-reveal style="--stagger: 140ms">
-            <div class="step-n">03 · ЦЕХ</div>
-            <h3>Договор и производство</h3>
-            <p>Фиксируем цену и сроки в договоре. Изготавливаем мебель на своём оборудовании от 21 дня.</p>
-          </div>
-          <div class="step-card" data-reveal style="--stagger: 210ms">
-            <div class="step-n">04 · ГОТОВО</div>
-            <h3>Доставка и монтаж</h3>
-            <p>Собираем за 1-2 дня, регулируем фасады, вырезаем отверстия под технику и убираем упаковку.</p>
+
+          <div class="timeline" data-reveal style="--stagger: 90ms">
+            <div class="step-row">
+              <div class="step-meta">
+                <span class="step-stage">ШАГ 1</span>
+                <span class="step-dur">в день обращения</span>
+              </div>
+              <div class="step-content">
+                <h3>Предварительный расчёт</h3>
+                <p>Присылаете размеры или&nbsp;план квартиры в&nbsp;Telegram. Считаем 2&nbsp;варианта по&nbsp;материалам под&nbsp;ваш бюджет.</p>
+              </div>
+            </div>
+
+            <div class="step-row">
+              <div class="step-meta">
+                <span class="step-stage">ШАГ 2</span>
+                <span class="step-dur">1-2 часа на месте</span>
+              </div>
+              <div class="step-content">
+                <h3>Замер с&nbsp;образцами</h3>
+                <p>Технолог приезжает с&nbsp;каталогом фасадов и&nbsp;столешниц, снимает точные размеры стен и&nbsp;делает 3D-проект с&nbsp;розетками.</p>
+              </div>
+            </div>
+
+            <div class="step-row">
+              <div class="step-meta">
+                <span class="step-stage">ШАГ 3</span>
+                <span class="step-dur">от 21 дня</span>
+              </div>
+              <div class="step-content">
+                <h3>Договор и&nbsp;производство</h3>
+                <p>Фиксируем итоговую цену и&nbsp;дату готовности в&nbsp;договоре. Запускаем мебель в&nbsp;раскрой и&nbsp;сборку на&nbsp;своём оборудовании.</p>
+              </div>
+            </div>
+
+            <div class="step-row">
+              <div class="step-meta">
+                <span class="step-stage">ШАГ 4</span>
+                <span class="step-dur">1-2 дня</span>
+              </div>
+              <div class="step-content">
+                <h3>Доставка и&nbsp;монтаж</h3>
+                <p>Собираем кухню за&nbsp;1-2&nbsp;дня, регулируем зазоры фасадов, вырезаем отверстия под&nbsp;технику и&nbsp;выносим упаковку.</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="contacts" class="sec-dark" style="padding-top: 64px;">
+    <section id="contacts" class="sec-dark" style="padding-top: 72px;">
       <div class="wrap">
-        <div class="final-box" data-reveal>
-          <div>
-            <div class="eyebrow">Без анкет и навязчивых звонков</div>
-            <h2>Пришлите план кухни или&nbsp;размеры стен</h2>
-            <p>Подготовим два варианта сметы по&nbsp;материалам и&nbsp;подскажем, на&nbsp;чём можно сэкономить без потери качества фурнитуры.</p>
-            <div class="final-cta">
-              <a id="finalTgBtn" href="https://t.me/Svroum" target="_blank" rel="noopener" class="btn-primary magnetic">Отправить в Telegram</a>
-              <a id="footer-phone" href="tel:+79990000000" class="btn-ghost">+7 (999) 000-00-00</a>
+        <div class="bezel-dark" data-reveal>
+          <div class="bezel-dark-inner final-inner">
+            <div>
+              <div class="eyebrow">Без анкет и навязчивых звонков</div>
+              <h2>Пришлите план кухни или&nbsp;размеры стен</h2>
+              <p>Подготовим два варианта сметы по&nbsp;материалам и&nbsp;подскажем, на&nbsp;чём можно сэкономить без потери качества фурнитуры.</p>
+              <div class="final-cta">
+                <a id="finalTgBtn" href="https://t.me/Svroum" target="_blank" rel="noopener" class="btn-primary magnetic">
+                  <span>Отправить расчёт в&nbsp;Telegram</span>
+                  <span class="btn-icon-circle" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  </span>
+                </a>
+                <a id="footer-phone" href="tel:+79990000000" class="btn-ghost num">+7 (999) 000-00-00</a>
+              </div>
             </div>
-          </div>
 
-          <div class="contact-card">
-            <div class="contact-row">
-              <span>Студия (демо)</span>
-              <strong id="footer-brand">Мебельная мастерская</strong>
-            </div>
-            <div class="contact-row">
-              <span>География</span>
-              <strong id="footer-city">Москва и Московская область</strong>
-            </div>
-            <div class="contact-row">
-              <span>График работы</span>
-              <strong>Ежедневно, 09:00-20:00</strong>
+            <div class="contact-card">
+              <div class="contact-row">
+                <span>Студия (демо)</span>
+                <strong id="footer-brand">Мебельная мастерская</strong>
+              </div>
+              <div class="contact-row">
+                <span>География</span>
+                <strong id="footer-city">Москва и Московская область</strong>
+              </div>
+              <div class="contact-row">
+                <span>График работы</span>
+                <strong class="num">Ежедневно, 09:00-20:00</strong>
+              </div>
             </div>
           </div>
         </div>
@@ -1255,7 +1894,7 @@
   <footer>
     <div class="wrap foot-inner">
       <span id="foot-copy">© 2026 Мебельная мастерская</span>
-      <span>Демо-сайт: название, фото и контакты подставляются под вашу студию за 1 день</span>
+      <span>Демо-сайт: название, фото и&nbsp;контакты подставляются под&nbsp;вашу студию за&nbsp;1&nbsp;день</span>
     </div>
   </footer>
 
@@ -1270,28 +1909,30 @@
       const pRating = (params.get('rating') || '').trim();
 
       const companyName = pName || 'Мебельная мастерская';
-      const companyCity = pCity || 'Москва и Московская область';
+      const companyCity = pCity || 'Москва и МО';
+      const companyCityFull = pCity || 'Москва и Московская область';
       const companyRating = pRating || '4.9';
 
       if (pName) {
-        document.title = companyName + ' - кухни и мебель на заказ (' + companyCity + ')';
+        document.title = companyName + ' - кухни и мебель на заказ (' + companyCityFull + ')';
       }
-      document.getElementById('brand-badge-text').textContent = companyName + ' · ' + companyCity;
+      document.getElementById('brand-badge-name').textContent = companyName;
+      document.getElementById('brand-badge-city').textContent = companyCity;
       document.getElementById('hero-badge').textContent = 'Собственное производство · Рейтинг ' + companyRating + ' на картах';
       document.getElementById('footer-brand').textContent = companyName;
-      document.getElementById('footer-city').textContent = companyCity;
+      document.getElementById('footer-city').textContent = companyCityFull;
       document.getElementById('foot-copy').textContent = '© 2026 ' + companyName;
 
       const SHAPES = {
-        straight: { label: 'Прямая', mult: 1.0, days: '21-24 дня' },
-        corner:   { label: 'Угловая', mult: 1.15, days: '23-28 дней' },
-        ushape:   { label: 'П-образная', mult: 1.3, days: '26-32 дня' }
+        straight: { label: 'Прямая', mult: 1.0, days: '21-24 дня', code: 'STR' },
+        corner:   { label: 'Угловая', mult: 1.15, days: '23-28 дней', code: 'CRN' },
+        ushape:   { label: 'П-образная', mult: 1.3, days: '26-32 дня', code: 'USH' }
       };
 
       const FACADES = {
-        mdf:    { label: 'МДФ плёнка', rate: 38000, bar: [38, 36, 26] },
-        agt:    { label: 'Пластик / AGT', rate: 48000, bar: [34, 44, 22] },
-        enamel: { label: 'Эмаль / шпон', rate: 62000, bar: [28, 52, 20] }
+        mdf:    { label: 'МДФ плёнка', rate: 38000, bar: [38, 36, 26], code: 'MDF', note: 'Фасады МДФ в износостойкой плёнке' },
+        agt:    { label: 'Пластик / AGT', rate: 48000, bar: [34, 44, 22], code: 'AGT', note: 'Фасады AGT матовые софт-тач' },
+        enamel: { label: 'Эмаль / шпон', rate: 62000, bar: [28, 52, 20], code: 'ENM', note: 'Фасады МДФ в эмали или шпоне' }
       };
 
       const state = {
@@ -1303,24 +1944,28 @@
       };
 
       const fmt = (n) => Math.round(n / 1000) * 1000;
-      const numStr = (n) => fmt(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      const numStr = (n) => fmt(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0');
+      const numPlain = (n) => fmt(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 
       const lenRange = document.getElementById('lenRange');
       const lenVal = document.getElementById('lenVal');
       const priceEl = document.getElementById('priceRange');
       const timeEl = document.getElementById('prodTime');
+      const sheetCodeEl = document.getElementById('sheetCode');
       const barBody = document.getElementById('barBody');
       const barFacade = document.getElementById('barFacade');
       const barFit = document.getElementById('barFit');
       const barLegend = document.getElementById('barLegend');
+      const handoutList = document.getElementById('handoutList');
       const previewEl = document.getElementById('tgPreview');
       const tgBtn = document.getElementById('tgBtn');
       const finalTgBtn = document.getElementById('finalTgBtn');
       const copyBtn = document.getElementById('copyBtn');
       const toast = document.getElementById('toast');
+      const progressBar = document.getElementById('readProgress');
 
-      let lastMin = 155000;
-      let lastMax = 188000;
+      let lastMin = 173000;
+      let lastMax = 207000;
       let animFrame = null;
 
       function updateSliderFill() {
@@ -1331,17 +1976,23 @@
 
       function animatePrice(targetMin, targetMax) {
         if (animFrame) cancelAnimationFrame(animFrame);
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          priceEl.textContent = numStr(targetMin) + ' - ' + numStr(targetMax) + '\u00A0₽';
+          lastMin = targetMin;
+          lastMax = targetMax;
+          return;
+        }
         const startMin = lastMin;
         const startMax = lastMax;
         const t0 = performance.now();
-        const dur = 240;
+        const dur = 220;
 
         function step(now) {
           const p = Math.min(1, (now - t0) / dur);
           const ease = 1 - Math.pow(1 - p, 3);
           const curMin = startMin + (targetMin - startMin) * ease;
           const curMax = startMax + (targetMax - startMax) * ease;
-          priceEl.textContent = numStr(curMin) + ' - ' + numStr(curMax) + ' ₽';
+          priceEl.textContent = numStr(curMin) + ' - ' + numStr(curMax) + '\u00A0₽';
           if (p < 1) {
             animFrame = requestAnimationFrame(step);
           } else {
@@ -1352,6 +2003,20 @@
         animFrame = requestAnimationFrame(step);
       }
 
+      function renderHandout(f) {
+        const items = [
+          '3D-проект с\u00A0учётом розеток',
+          f.note,
+          'Фиксированная смета в\u00A0договоре',
+          'Гарантия 2\u00A0года на\u00A0корпус и\u00A0сборку'
+        ];
+        if (state.ceiling) items.push('Верхние шкафы до\u00A0потолка');
+        if (state.stone) items.push('Столешница компакт-плита / камень');
+
+        const checkSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+        handoutList.innerHTML = items.map((t) => '<li>' + checkSvg + '<span>' + t + '</span></li>').join('');
+      }
+
       function buildText(minP, maxP) {
         const s = SHAPES[state.shape];
         const f = FACADES[state.facade];
@@ -1360,9 +2025,9 @@
         if (state.stone) extras.push('столешница компакт-плита/камень');
         const lines = [
           'Здравствуйте! Расчёт кухни (' + companyName + '):',
-          '- Форма: ' + s.label + ', длина ' + state.length + ' м',
+          '- Форма: ' + s.label + ', длина ' + state.length.toFixed(1) + ' м',
           '- Фасады: ' + f.label + ' (корпус ЛДСП Egger)',
-          '- Ориентир под ключ: ' + numStr(minP) + ' - ' + numStr(maxP) + ' ₽ (' + s.days + ')'
+          '- Ориентир под ключ: ' + numPlain(minP) + ' - ' + numPlain(maxP) + ' ₽ (' + s.days + ')'
         ];
         if (extras.length) lines.push('- Опции: ' + extras.join(', '));
         lines.push('Можем посчитать 2 варианта по моим размерам?');
@@ -1379,7 +2044,8 @@
         const minP = fmt(base * 0.92);
         const maxP = fmt(base * 1.10);
 
-        lenVal.textContent = state.length.toFixed(1) + ' м';
+        lenVal.textContent = state.length.toFixed(1) + '\u00A0м';
+        sheetCodeEl.textContent = '#KM-' + Math.round(state.length * 10) + '-' + f.code;
         updateSliderFill();
         animatePrice(minP, maxP);
         timeEl.textContent = s.days;
@@ -1392,6 +2058,8 @@
           '<span><i style="background:#C9A66B"></i>Корпус Egger ' + b1 + '%</span>' +
           '<span><i style="background:#D46A34"></i>Фасады ' + b2 + '%</span>' +
           '<span><i style="background:#4E7A5B"></i>Фурнитура и монтаж ' + b3 + '%</span>';
+
+        renderHandout(f);
 
         const text = buildText(minP, maxP);
         previewEl.textContent = text;
@@ -1462,6 +2130,22 @@
         }
       });
 
+      // Scroll progress thread (GPU-safe transform via rAF)
+      let ticking = false;
+      function updateProgress() {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+        progressBar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+        ticking = false;
+      }
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateProgress);
+        }
+      }, { passive: true });
+      updateProgress();
+
       const reveals = document.querySelectorAll('[data-reveal]');
       if ('IntersectionObserver' in window) {
         const io = new IntersectionObserver((entries) => {
@@ -1477,12 +2161,12 @@
         reveals.forEach((el) => el.classList.add('is-visible'));
       }
 
-      if (window.matchMedia('(pointer: fine)').matches) {
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         document.querySelectorAll('.magnetic').forEach((el) => {
           el.addEventListener('mousemove', (e) => {
             const r = el.getBoundingClientRect();
-            const dx = (e.clientX - r.left - r.width / 2) * 0.12;
-            const dy = (e.clientY - r.top - r.height / 2) * 0.18;
+            const dx = (e.clientX - r.left - r.width / 2) * 0.08;
+            const dy = (e.clientY - r.top - r.height / 2) * 0.12;
             el.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px)';
           });
           el.addEventListener('mouseleave', () => {
