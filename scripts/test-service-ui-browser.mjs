@@ -47,7 +47,7 @@ try {
     await page.locator("#"+kind+"-start-consent").check();
     await page.locator("#"+kind+"-start-offer").check();
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth),false);
-    if(scenario==="used")await form.screenshot({path:path.join(artifacts,"service-"+kind+"-"+w+"-before.png")});
+    if(scenario==="used")await form.screenshot({path:path.join(artifacts,"service-"+kind+"-"+w+"-before.png"),style:".site-header,.back-to-top{visibility:hidden!important}"});
     const submit=page.locator(kind==="document"?"#preview-submit":"#letter-submit");
     await submit.click();
     if(scenario==="free"){await page.waitForURL("**/tools/payment/complete/**");await page.locator("#result-box").waitFor({state:"visible"});await page.screenshot({path:path.join(artifacts,"service-"+kind+"-"+w+"-free.png"),fullPage:true});}
@@ -56,7 +56,11 @@ try {
      await paid.waitFor({state:"visible"});
      assert.equal(await submit.isDisabled(),true);
      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth),false);
-     await paid.screenshot({path:path.join(artifacts,"service-"+kind+"-"+w+"-tariffs.png")});
+     await paid.evaluate(el=>el.scrollIntoView({block:"start",behavior:"instant"}));
+     const separation=await paid.evaluate(el=>el.getBoundingClientRect().top-document.querySelector(".site-header").getBoundingClientRect().bottom);
+     assert.ok(separation>=-1,"Access choices obscured by sticky header: "+separation);
+     await page.screenshot({path:path.join(artifacts,"service-"+kind+"-"+w+"-viewport.png")});
+     await paid.screenshot({path:path.join(artifacts,"service-"+kind+"-"+w+"-tariffs.png"),style:".site-header,.back-to-top{visibility:hidden!important}"});
     }
     assert.deepEqual(counts,{preview:1,claim:1,checkout:0});
     assert.deepEqual(errors,[]);
