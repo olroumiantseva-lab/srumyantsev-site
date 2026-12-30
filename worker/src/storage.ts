@@ -11,7 +11,7 @@ export class YdbStorage {
     const body = JSON.stringify(data), ts = String(Date.now());
     const key = await crypto.subtle.importKey("raw", fromHex(this.secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
     const signature = hex(await crypto.subtle.sign("HMAC", key, encoder.encode(ts + "\n" + body)));
-    const res = await fetch(this.url, { method: "POST", redirect: "error", headers: { "Content-Type": "application/json", "X-Ded-Ts": ts, "X-Ded-Signature": signature }, body, signal: AbortSignal.timeout(15000) });
+    const res = await fetch(this.url, { method: "POST", redirect: "manual", headers: { "Content-Type": "application/json", "X-Ded-Ts": ts, "X-Ded-Signature": signature }, body, signal: AbortSignal.timeout(15000) });
     if (!res.ok) throw new Error("STORAGE_UNAVAILABLE");
     const payload = await res.json() as { ok?: boolean; result: T };
     if (!payload.ok) throw new Error("STORAGE_UNAVAILABLE");
