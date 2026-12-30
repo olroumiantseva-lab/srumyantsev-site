@@ -5,8 +5,10 @@ import {
   type ProductRow,
 } from "./robokassa.ts";
 
+import type { YdbStorage } from "./storage.ts";
+
 export interface CheckoutEnv {
-  DB: D1Database;
+  DB: YdbStorage;
   APP_ENV?: string;
   ROBOKASSA_MERCHANT_LOGIN?: string;
   ROBOKASSA_PASSWORD_1?: string;
@@ -18,6 +20,7 @@ export type CreateCheckoutInput = {
   productId: string;
   runId: string | null;
   tgChatId?: string | null;
+  clientToken?: string;
 };
 
 export type CreateCheckoutResult =
@@ -58,7 +61,9 @@ export async function createCheckoutOrder(
     if (!runId) {
       return { ok: false, status: 400, error: "RUN_REQUIRED", message: "Сначала загрузите документ или опишите ситуацию." };
     }
-    const runRow = await env.DB.prepare("SELECT id FROM runs WHERE id = ?").bind(runId).first<{ id: string }>();
+    const runRow = tgChatId
+      ? await env.DB.prepare("SELECT id FROM runs WHERE id = ?").bind(runId).first<{ id: string }>()
+      : await env.DB.prepare("SELECT id FROM runs WHERE id = ? AND client_token = ?").bind(runId, input.clientToken || "").first<{ id: string }>();
     if (!runRow) {
       return { ok: false, status: 404, error: "RUN_NOT_FOUND", message: "Черновик не найден. Загрузите документ ещё раз." };
     }

@@ -1,0 +1,1 @@
+{"name":"ded-minimal-storage","version":"1.0.0","private":true,"type":"commonjs","engines":{"node":">=22"},"dependencies":{"ydb-sdk":"5.11.1"}}

@@ -1,0 +1,92 @@
+CREATE TABLE IF NOT EXISTS products (
+  id Utf8 NOT NULL,
+  name Utf8,
+  receipt_name Utf8,
+  amount_kopecks Int64,
+  currency Utf8,
+  entitlement_type Utf8,
+  duration_days Int64,
+  active Int64,
+  PRIMARY KEY (id)
+);
+
+CREATE TABLE IF NOT EXISTS runs (
+  id Utf8 NOT NULL,
+  kind Utf8,
+  client_token Utf8,
+  source_text Utf8,
+  has_images Int64,
+  user_context Utf8,
+  preview_json Utf8,
+  full_json Utf8,
+  upsell_letter_json Utf8,
+  status Utf8,
+  upsell_paid Int64,
+  created_at Utf8,
+  paid_at Utf8,
+  PRIMARY KEY (id)
+);
+
+CREATE TABLE IF NOT EXISTS orders (
+  id Int64 NOT NULL,
+  product_id Utf8,
+  run_id Utf8,
+  email Utf8,
+  amount_kopecks Int64,
+  status Utf8,
+  is_test Int64,
+  access_code Utf8,
+  tg_chat_id Utf8,
+  created_at Utf8,
+  paid_at Utf8,
+  PRIMARY KEY (id)
+);
+
+CREATE TABLE IF NOT EXISTS subscriptions (
+  id Utf8 NOT NULL,
+  order_id Int64,
+  product_id Utf8,
+  email Utf8,
+  access_code Utf8,
+  telegram_user_id Utf8,
+  status Utf8,
+  starts_at Utf8,
+  expires_at Utf8,
+  PRIMARY KEY (id)
+);
+
+CREATE TABLE IF NOT EXISTS free_trials (
+  id Int64,
+  email Utf8 NOT NULL,
+  kind Utf8 NOT NULL,
+  run_id Utf8,
+  ip_hash Utf8,
+  created_at Utf8,
+  PRIMARY KEY (email, kind)
+);
+
+CREATE TABLE IF NOT EXISTS telegram_trials (
+  telegram_user_id Utf8 NOT NULL,
+  run_id Utf8,
+  created_at Utf8,
+  PRIMARY KEY (telegram_user_id)
+);
+
+CREATE TABLE IF NOT EXISTS telegram_sessions (
+  telegram_user_id Utf8 NOT NULL,
+  mode Utf8,
+  email Utf8,
+  awaiting_state Utf8,
+  pending_json Utf8,
+  last_run_id Utf8,
+  last_update_id Int64,
+  updated_at Utf8,
+  PRIMARY KEY (telegram_user_id)
+);
+
+UPSERT INTO products (id, name, receipt_name, amount_kopecks, currency, entitlement_type, duration_days, active) VALUES
+("letter_upsell_99"u, "Подготовка проекта письма (допродажа к документу)"u, "Подготовка проекта письма"u, 9900l, "RUB"u, "upsell_letter"u, NULL, 1l),
+("doc_explain_299"u, "Разбор документа"u, "Разбор документа"u, 9900l, "RUB"u, "run_unlock"u, NULL, 1l),
+("letter_full_299"u, "Подготовка проекта письма"u, "Подготовка проекта письма"u, 9900l, "RUB"u, "run_unlock"u, NULL, 1l),
+("tg_bot_299"u, "Доступ к сервису на 30 дней"u, "Доступ к сервису на 30 дней"u, 39900l, "RUB"u, "subscription"u, 30l, 1l),
+("all_access_999"u, "Месячный абонемент сервиса «Дед, помоги» на 30 дней"u, "Месячный абонемент сервиса «Дед, помоги» на 30 дней"u, 99900l, "RUB"u, "subscription"u, 30l, 1l);
