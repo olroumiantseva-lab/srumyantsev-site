@@ -83,3 +83,6 @@ try {
   await browser.close();
   await new Promise((resolve) => server.close(resolve));
 }
+
+// Review service UI with synthetic backend and existing screenshot artifact.
+await import('./test-service-ui-browser.mjs');
