@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex,nofollow">
   <title>Результат оплаты — Дед, помоги</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/calm-design.css?v=4"><link rel="stylesheet" href="/tools/assets/document.css"><link rel="stylesheet" href="/mobile-nav.css?v=2"><link rel="stylesheet" href="/site-footer.css?v=2">
+  <link rel="stylesheet" href="/calm-design.css?v=4"><link rel="stylesheet" href="/tools/assets/document.css?v=20261230-full"><link rel="stylesheet" href="/mobile-nav.css?v=2"><link rel="stylesheet" href="/site-footer.css?v=2">
   <style>
     .result-list { padding-left: 20px; line-height: 1.6; }
     .result-list li + li { margin-top: 6px; }
@@ -109,9 +109,9 @@
 
       if (queryRunId && !orderId) {
         document.title = "Готовый результат — Дед, помоги";
-        if (statusKicker) statusKicker.textContent = mode === "free" ? "Первый бесплатный разбор" : "Доступ по абонементу";
+        if (statusKicker) statusKicker.textContent = mode === "free" ? "Первый бесплатный результат" : "Доступ по абонементу";
         statusTitle.textContent = "Открываем результат…";
-        statusText.textContent = "Секунду, подгружаем готовый разбор.";
+        statusText.textContent = "Секунду, подгружаем готовый результат.";
       }
 
       if ((!orderId && !queryRunId) || !apiUrl) {
@@ -189,7 +189,7 @@
           const data = await res.json().catch(() => ({}));
 
           if (res.ok && data.ready) {
-            statusTitle.textContent = mode === "free" ? "Первый полный разбор открыт бесплатно" : "Доступ открыт, результат готов";
+            statusTitle.textContent = mode === "free" ? "Первый полный результат открыт бесплатно" : "Доступ открыт, результат готов";
             statusText.textContent = "Ничего повторно загружать не нужно: сохраните текст или распечатайте его как PDF.";
             resultBox.classList.remove("hidden");
 
@@ -201,7 +201,7 @@
               const webBtn = data.product_id === "tg_bot_299"
                 ? ""
                 : `<a class="button ${botBtn ? "button-secondary" : ""}" href="/tools/document/">Перейти к разбору документа →</a>`;
-              resultBox.innerHTML = `<section class="result-card"><h2>Доступ активирован на 30 дней</h2><p>Ваш код доступа для входа на сайте и в Telegram-боте:</p><div class="access-code-box">${esc(data.access_code)}</div><p class="small muted">Сохраните этот код. При переходе по кнопке ниже он подставится в бота автоматически.</p><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px">${botBtn}${webBtn}</div></section>`;
+              resultBox.innerHTML = `<section class="result-card"><h2>Доступ активирован на 30 дней</h2><p>${data.product_id === 'tg_bot_299' ? 'Ваш код доступа в Telegram:' : 'Ваш код доступа на сайте и в Telegram:'}</p><div class="access-code-box">${esc(data.access_code)}</div><p class="small muted">Сохраните этот код. При переходе по кнопке ниже он подставится в бота автоматически.</p><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px">${botBtn}${webBtn}</div></section>`;
             } else if (data.kind === "letter" && data.result) {
               resultBox.innerHTML = renderLetter(data.result);
               setupExportToolbar();

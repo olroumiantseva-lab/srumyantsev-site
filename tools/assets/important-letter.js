@@ -9,26 +9,11 @@
 
   const err = document.getElementById('letter-error');
   const submit = document.getElementById('letter-submit');
-  const preview = document.getElementById('letter-preview');
   const buy = document.getElementById('letter-buy');
   const fileInput = document.getElementById('letter-file');
   let runId = '';
 
-  const q = new URLSearchParams(location.search);
-  let source = String(q.get('from') || '').trim();
-  let placement = String(q.get('placement') || '').trim();
-  try {
-    if (source) sessionStorage.setItem('ded.letter.source', source);
-    else source = sessionStorage.getItem('ded.letter.source') || '';
-    if (placement) sessionStorage.setItem('ded.letter.placement', placement);
-    else placement = sessionStorage.getItem('ded.letter.placement') || '';
-  } catch {}
-
-  const fire = (goal, params = {}) => {
-    const payload = { product: 'letter_full_299', source: source || 'direct', placement, ...params };
-    if (typeof window.dedTrack === 'function') window.dedTrack(goal, payload);
-    else if (typeof window.ym === 'function') window.ym(111385663, 'reachGoal', goal, payload);
-  };
+  const fire = (name, data = {}) => window.dedServiceTrack?.(name, {product:'letter_full_299', goal:data.tone, has_images:data.has_images});
 
   const compressImage = (file) =>
     new Promise((resolve, reject) => {
@@ -69,8 +54,27 @@
     return urls;
   };
 
+  let awaitingAccess = false;
+  const startEmail = document.getElementById('letter-start-email');
+  const startCode = document.getElementById('letter-start-code');
+  const startConsent = document.getElementById('letter-start-consent');
+  const startOffer = document.getElementById('letter-start-offer');
+  const storedCode = localStorage.getItem('ded_access_code') || '';
+  if (/^\d{6}$/.test(storedCode)) startCode.value = storedCode;
+  const validateAccess = () => {
+    const code = String(startCode.value || '').trim();
+    const email = String(startEmail.value || '').trim().toLowerCase();
+    if (!startConsent.checked) return 'Подтвердите согласие на обработку персональных данных.';
+    if (!startOffer.checked) return 'Примите условия оферты.';
+    if (code && !/^\d{6}$/.test(code)) return 'Введите 6-значный код абонемента.';
+    if (!code && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return 'Введите электронную почту или код абонемента.';
+    return '';
+  };
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (submit.disabled || awaitingAccess) return;
+    const accessError = validateAccess();
+    if (accessError) { err.textContent = accessError; err.classList.remove('hidden'); err.focus(); err.scrollIntoView({block:'center', behavior:'smooth'}); return; }
     err.classList.add('hidden');
     err.textContent = '';
 
@@ -79,16 +83,18 @@
     const goal = document.getElementById('goal').value.trim();
     const facts = document.getElementById('facts').value.trim();
     const tone = form.querySelector('[name="tone"]:checked')?.value || 'neutral';
-    const images = await collectImages();
+    submit.disabled = true;
+    const images = await collectImages().catch(() => []);
 
     if (!recipient || (situation.length < 12 && images.length === 0) || goal.length < 5) {
       err.textContent = 'Укажите, кому пишете, что произошло (или приложите фото документа) и чего хотите добиться.';
-      err.classList.remove('hidden');
+      err.classList.remove('hidden'); err.focus(); err.scrollIntoView({block:'center', behavior:'smooth'});
+      submit.disabled = false;
       return;
     }
 
     submit.disabled = true;
-    submit.textContent = 'Готовим фрагмент…';
+    submit.textContent = 'Готовим письмо…';
     fire('important_letter_free_start', { tone, has_images: images.length > 0 });
 
     try {
@@ -114,54 +120,33 @@
       localStorage.setItem('ded_active_run_id', runId);
       if (d.client_token) localStorage.setItem(`ded_client_token_${runId}`, d.client_token);
 
-      const pluralWord = (n, one, two, many) => {
-        const mod100 = n % 100;
-        const mod10 = n % 10;
-        if (mod100 >= 11 && mod100 <= 14) return many;
-        if (mod10 === 1) return one;
-        if (mod10 >= 2 && mod10 <= 4) return two;
-        return many;
-      };
-      const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-      const p = d.preview || {};
-      document.getElementById('preview-title').textContent = p.subject ? `Тема: ${p.subject}` : 'Начало письма готово';
-      document.getElementById('preview-opening').textContent = p.opening || '';
-      const missingWrap = document.getElementById('preview-missing-wrap');
-      const missingList = document.getElementById('preview-missing-list');
-      if (missingWrap && missingList) {
-        const missing = Array.isArray(p.missing_info) ? p.missing_info.filter(Boolean) : [];
-        if (missing.length) {
-          missingList.innerHTML = missing.map((item) => `<li>${esc(item)}</li>`).join('');
-          missingWrap.classList.remove('hidden');
-        } else {
-          missingList.innerHTML = '';
-          missingWrap.classList.add('hidden');
-        }
+      fire('important_letter_preview_ready', {tone});
+      buy.classList.add('hidden');
+      freeBox.classList.remove('hidden');
+      const paymentError = document.getElementById('important-letter-payment-error') || buy.querySelector('[data-payment-error]');
+      if (paymentError) paymentError.textContent = '';
+      freeEmail.value = String(startEmail.value || '').trim();
+      codeInput.value = String(startCode.value || '').trim();
+      let opened = false;
+      if (codeInput.value) {
+        codeBox.open = true;
+        opened = await openCode({preventDefault() {}});
+      } else {
+        codeBox.open = false;
+        opened = await openFree({preventDefault() {}});
       }
-      const teaserList = document.getElementById('preview-teaser-list');
-      if (teaserList) {
-        const argsCount = Number(p.arguments_count) || 3;
-        const checksCount = Number(p.checks_count) || 3;
-        const argsWord = pluralWord(argsCount, 'смысловой блок', 'смысловых блока', 'смысловых блоков');
-        const checksWord = pluralWord(checksCount, 'пункт', 'пункта', 'пунктов');
-        const keyPoints = Array.isArray(p.key_points) ? p.key_points.filter(Boolean) : [];
-        teaserList.innerHTML = [
-          `<li>Полный текст письма без канцелярита (${argsCount} ${argsWord}${keyPoints.length ? `: ${esc(keyPoints.slice(0, 2).join('; '))}` : ''})</li>`,
-          `<li>Список приложений и что проверить перед отправкой (${checksCount} ${checksWord})</li>`,
-          '<li>Пошаговая подсказка, как отправить и зафиксировать обращение</li>',
-        ].join('');
-      }
-
-      preview.classList.remove('hidden');
+      if (opened) return;
       buy.classList.remove('hidden');
-      fire('important_letter_preview_ready', { tone });
-      preview.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      awaitingAccess = true;
+      const visibleError = [freeErr, codeErr, paymentError].find(el => el && el.textContent && !el.classList.contains('hidden'));
+      if (visibleError) { visibleError.setAttribute('tabindex','-1'); visibleError.focus(); }
+      buy.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } catch (x) {
       err.textContent = x instanceof Error ? x.message : 'Не удалось подготовить письмо.';
-      err.classList.remove('hidden');
+      err.classList.remove('hidden'); err.focus(); err.scrollIntoView({block:'center', behavior:'smooth'});
     } finally {
-      submit.disabled = false;
-      submit.textContent = 'Показать бесплатный фрагмент';
+      submit.disabled = awaitingAccess;
+      submit.textContent = awaitingAccess ? 'Результат готов — выберите доступ ниже' : 'Получить полное письмо';
     }
   });
 
@@ -173,7 +158,7 @@
     pe.textContent = '';
 
     if (!runId) {
-      pe.textContent = 'Сначала подготовьте бесплатный фрагмент.';
+      pe.textContent = 'Сначала подготовьте задачу.';
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -217,34 +202,22 @@
   const savedCode = localStorage.getItem('ded_access_code') || '';
   const hasSavedCode = /^\d{6}$/.test(savedCode);
 
-  const syncLetterSubUi = () => {
-    const trialUsed = localStorage.getItem('ded_trial_used_letter') === '1';
-    if (freeBox) freeBox.classList.toggle('hidden', hasSavedCode || trialUsed);
-    if (hasSavedCode) {
-      const headerLogin = document.querySelector('a.header-action-link[href="/tools/login/"]');
-      if (headerLogin) headerLogin.textContent = 'Абонемент активен';
-      const banner = document.createElement('p');
-      banner.className = 'small';
-      banner.style.cssText = 'margin:0;padding:10px 14px;border-radius:10px;background:#eaf4ee;border:1px solid #b8d8c4;color:#11241e;font-weight:600';
-      banner.textContent = 'Код абонемента уже сохранён в этом браузере. После фрагмента сразу откройте полное письмо без оплаты.';
-      form.prepend(banner);
-    }
-  };
-  syncLetterSubUi();
+
 
   if (codeInput && hasSavedCode) {
     codeInput.value = savedCode;
     if (codeBox) codeBox.open = true;
   }
 
-  freeForm?.addEventListener('submit', async (e) => {
+  const openFree = async (e) => {
     e.preventDefault();
     if (freeErr) { freeErr.textContent = ''; freeErr.classList.add('hidden'); }
-    if (!freeForm.reportValidity()) return;
+    if (freeSubmit?.disabled) return;
+    if (!freeForm.checkValidity()) return;
     const email = String(freeEmail?.value || '').trim().toLowerCase();
     const clientToken = runId ? (localStorage.getItem(`ded_client_token_${runId}`) || '') : '';
     if (!runId || !clientToken) {
-      if (freeErr) { freeErr.textContent = 'Сначала подготовьте бесплатный фрагмент.'; freeErr.classList.remove('hidden'); }
+      if (freeErr) { freeErr.textContent = 'Сначала подготовьте задачу.'; freeErr.classList.remove('hidden'); }
       return;
     }
     if (freeSubmit) { freeSubmit.disabled = true; freeSubmit.textContent = 'Открываем полное письмо…'; }
@@ -258,31 +231,43 @@
       if (r.status === 409) {
         localStorage.setItem('ded_trial_used_letter', '1');
         if (freeBox) freeBox.classList.add('hidden');
+        if (freeSubmit) { freeSubmit.disabled = false; }
         const pe = document.getElementById('important-letter-payment-error');
         if (pe) pe.textContent = d.message || 'Бесплатное письмо для этой почты уже открывалось.';
         const payEmail = document.getElementById('important-letter-email');
-        if (payEmail && !payEmail.value) payEmail.value = email;
+        if (payEmail) payEmail.value = email;
         return;
       }
       if (!r.ok || !d.ready) throw new Error(d.message || 'Не удалось открыть бесплатное письмо.');
       localStorage.setItem('ded_trial_used_letter', '1');
       fire('important_letter_free_claim', { run_id: runId });
       location.assign(`/tools/payment/complete/?run_id=${encodeURIComponent(runId)}&mode=free`);
+      return true;
     } catch (ex) {
       if (freeErr) {
         freeErr.textContent = ex instanceof Error ? ex.message : 'Ошибка открытия бесплатного письма.';
         freeErr.classList.remove('hidden');
+        if (awaitingAccess) { freeErr.setAttribute('tabindex','-1'); freeErr.focus(); freeErr.scrollIntoView({block:'center',behavior:'smooth'}); }
       }
       if (freeSubmit) { freeSubmit.disabled = false; freeSubmit.textContent = 'Открыть 1-е полное письмо бесплатно'; }
     }
+  };
+  freeForm?.addEventListener('submit', openFree);
+  document.getElementById('letter-new-task')?.addEventListener('click', () => {
+    awaitingAccess = false;
+    buy.classList.add('hidden');
+    submit.disabled = false;
+    submit.textContent = 'Получить полное письмо';
+    if (freeSubmit) { freeSubmit.disabled = false; }
+    form.scrollIntoView({behavior:'smooth', block:'start'});
   });
-  codeForm?.addEventListener('submit', async (e) => {
+  const openCode = async (e) => {
     e.preventDefault();
     if (codeErr) { codeErr.textContent = ''; codeErr.classList.add('hidden'); }
     const code = String(codeInput?.value || '').trim();
     const clientToken = runId ? (localStorage.getItem(`ded_client_token_${runId}`) || '') : '';
     if (!runId) {
-      if (codeErr) { codeErr.textContent = 'Сначала подготовьте бесплатный фрагмент.'; codeErr.classList.remove('hidden'); }
+      if (codeErr) { codeErr.textContent = 'Сначала подготовьте задачу.'; codeErr.classList.remove('hidden'); }
       return;
     }
     if (!/^\d{6}$/.test(code)) {
@@ -290,6 +275,7 @@
       return;
     }
     const btn = codeForm.querySelector('button[type="submit"]');
+    if (btn?.disabled) return;
     if (btn) { btn.disabled = true; btn.textContent = 'Открываем…'; }
     try {
       const r = await fetch(`${apiUrl}/api/unlock-with-code`, {
@@ -301,6 +287,7 @@
       if (!r.ok || !d.ready) throw new Error(d.message || 'Не удалось открыть по коду.');
       localStorage.setItem('ded_access_code', code);
       location.assign(`/tools/payment/complete/?run_id=${encodeURIComponent(runId)}`);
+      return true;
     } catch (ex) {
       if (codeErr) {
         codeErr.textContent = ex instanceof Error ? ex.message : 'Ошибка проверки кода.';
@@ -308,5 +295,6 @@
       }
       if (btn) { btn.disabled = false; btn.textContent = 'Открыть по коду абонемента'; }
     }
-  });
+  };
+  codeForm?.addEventListener('submit', openCode);
 })();
