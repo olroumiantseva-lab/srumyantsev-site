@@ -220,3 +220,23 @@ summary { min-height: 44px; display: flex; align-items: center; justify-content:
   html { scroll-behavior: auto; }
   .button, .header-link, .header-action-link { transition: none; }
 }
+
+/* Service forms: readable spacing and wrapping at narrow widths. */
+.service-access-options { display:grid; gap:12px; margin:24px 0 16px; }
+.service-access-options .payment-consent { margin:4px 0 8px; }
+#document-preview-form, #important-letter-form, [data-payment-form],
+#important-letter-payment-form, #code-login-form { display:grid; gap:14px; min-width:0; }
+#document-preview-form .button, #important-letter-form .button,
+[data-payment-form] .button, #important-letter-payment-form .button,
+#code-login-form .button { margin:6px 0; white-space:normal; overflow-wrap:anywhere; }
+#preview-paid, #letter-buy { width:100%; max-width:none; }
+#preview-paid details, #letter-buy details { margin:20px 0; }
+#preview-paid form, #letter-buy form { display:grid; gap:12px; }
+#preview-paid .price, #letter-buy .price { margin-top:12px; }
+#preview-paid .price-note, #letter-buy .price-note { margin-bottom:16px; }
+#preview-paid .error, #letter-buy .error, #preview-error, #letter-error { scroll-margin-block:24px; }
+#preview-error:focus, #letter-error:focus { outline:2px solid currentColor; outline-offset:4px; }
+@media(max-width:480px) {
+  .service-access-options { padding:12px; }
+  #preview-paid, #letter-buy { padding:16px; }
+}
