@@ -84,3 +84,8 @@ test('telegram webhook without secret rejects; with secret session created',asyn
 });
 test('old order cannot be confirmed',async()=>assert.equal((await request('/api/robokassa/result',result('4','99.00'))).status,409));
 test('unavailable storage fails closed',async()=>{available=false;try{assert.equal((await request('/api/health')).status,500);}finally{available=true;}});
+test('redirect from storage is rejected without following or forwarding signature',async()=>{
+ const original=global.fetch;let calls=0;
+ global.fetch=async (u,o)=>{calls++;assert.equal(u,bindings.YDB_STORAGE_URL);assert.equal(o.redirect,'manual');return new Response(null,{status:302,headers:{Location:'https://synthetic.example/redirect'}});};
+ try{assert.equal((await request('/api/health')).status,500);assert.equal(calls,1);}finally{global.fetch=original;}
+});
