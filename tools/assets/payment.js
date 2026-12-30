@@ -3,10 +3,7 @@
   const forms = document.querySelectorAll("[data-payment-form]");
   if (!forms.length) return;
 
-  const track = (goal, params = {}) => {
-    if (typeof window.dedTrack === "function") window.dedTrack(goal, params);
-    else if (typeof window.ym === "function") window.ym(111385663, "reachGoal", goal, params);
-  };
+  const track = (name, data = {}) => window.dedServiceTrack?.(name, {product:data.product});
 
   forms.forEach((form) => {
     const submit = form.querySelector("[data-payment-submit]");
@@ -59,7 +56,7 @@
             email,
             product_id: productId,
             run_id: productId === "tg_bot_299" || productId === "all_access_999" ? null : runId,
-            client_token: runId ? localStorage.getItem(`ded_client_token_${runId}`) : null,
+            client_token: productId === "tg_bot_299" || productId === "all_access_999" ? null : (runId ? localStorage.getItem(`ded_client_token_${runId}`) : null),
           }),
         });
         const payload = await response.json().catch(function () {
@@ -68,7 +65,7 @@
         if (!response.ok || !payload.payment_url) {
           throw new Error(payload.message || "Не удалось создать платёж.");
         }
-        if (payload.order_id && runId) {
+        if (payload.order_id && runId && productId !== "tg_bot_299" && productId !== "all_access_999") {
           localStorage.setItem(`ded_order_run_${payload.order_id}`, runId);
         }
         track("checkout_start", { product: productId, order_id: payload.order_id });
