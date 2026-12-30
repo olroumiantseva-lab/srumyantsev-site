@@ -7,12 +7,7 @@ APP_ENV = "production"
 OPENAI_MODEL = "gpt-4.1-mini"
 ALLOWED_ORIGINS = "https://srumyantsev.ru,http://localhost:8787,http://127.0.0.1:8787,http://localhost:4173"
 
-# Создайте D1 базу командой: npx wrangler d1 create ded-pomogi-db
-# и подставьте database_id ниже перед деплоем:
-[[d1_databases]]
-binding = "DB"
-database_name = "ded-pomogi-db"
-database_id = "5e12ac0b-585d-4306-8c1f-d3a941187a3c"
+# YDB_STORAGE_URL and YDB_STORAGE_SECRET are secret bindings. No D1 fallback.
 
 # Секреты добавляются через `npx wrangler secret put <NAME>`:
 # - OPENAI_API_KEY

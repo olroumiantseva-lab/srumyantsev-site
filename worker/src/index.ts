@@ -1,3 +1,4 @@
+import { YdbStorage } from "./storage.ts";
 import {
   collectShp,
   constantTimeEqual,
@@ -11,7 +12,9 @@ import { createCheckoutOrder } from "./orders.ts";
 import { deliverTelegramOrder, handleTelegramWebhook } from "./telegram.ts";
 
 export interface Env {
-  DB: D1Database;
+  DB: YdbStorage;
+  YDB_STORAGE_URL: string;
+  YDB_STORAGE_SECRET: string;
   APP_ENV?: string;
   OPENAI_API_KEY?: string;
   OPENAI_MODEL?: string;
@@ -55,6 +58,7 @@ function jsonResponse(request: Request, env: Env, data: unknown, status = 200): 
     headers: {
       "Content-Type": "application/json; charset=utf-8",
       "Cache-Control": "no-store",
+      "Referrer-Policy": "no-referrer",
       ...corsHeaders(request, env),
     },
   });
@@ -98,33 +102,9 @@ type OrderFulfillRow = {
 };
 
 async function fulfillOrder(env: Env, order: OrderFulfillRow, ctx?: ExecutionContext): Promise<string | null> {
-  if (order.status === "succeeded") return order.access_code ?? null;
-
-  let accessCode: string | null = null;
-  if (order.entitlement_type === "subscription") {
-    accessCode = generateAccessCode();
-    const days = order.duration_days || 30;
-    await env.DB.prepare(
-      `INSERT INTO subscriptions (id, order_id, product_id, email, access_code, status, expires_at)
-       VALUES (?, ?, ?, ?, ?, 'active', datetime('now', '+' || ? || ' days'))`,
-    )
-      .bind(crypto.randomUUID(), order.id, order.product_id, order.email, accessCode, days)
-      .run();
-  } else if (order.entitlement_type === "run_unlock" && order.run_id) {
-    await env.DB.prepare("UPDATE runs SET status = 'paid', paid_at = datetime('now') WHERE id = ?")
-      .bind(order.run_id)
-      .run();
-  } else if (order.entitlement_type === "upsell_letter" && order.run_id) {
-    await env.DB.prepare("UPDATE runs SET upsell_paid = 1 WHERE id = ?")
-      .bind(order.run_id)
-      .run();
-  }
-
-  await env.DB.prepare(
-    "UPDATE orders SET status = 'succeeded', access_code = ?, paid_at = datetime('now') WHERE id = ?",
-  )
-    .bind(accessCode, order.id)
-    .run();
+  const fulfilled = await env.DB.fulfill(order.id, order.amount_kopecks, order.is_test === 1);
+  const accessCode = fulfilled.access_code;
+  if (!fulfilled.changed) return accessCode;
 
   if (order.tg_chat_id) {
     const deliver = deliverTelegramOrder(env, order, accessCode).catch((err) => {
@@ -141,7 +121,8 @@ async function fulfillOrder(env: Env, order: OrderFulfillRow, ctx?: ExecutionCon
 }
 
 export default {
-  async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+  async fetch(request: Request, bindings: Omit<Env, "DB">, ctx: ExecutionContext): Promise<Response> {
+    const env: Env = { ...bindings, DB: new YdbStorage(bindings.YDB_STORAGE_URL, bindings.YDB_STORAGE_SECRET) };
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: corsHeaders(request, env) });
     }
@@ -223,6 +204,7 @@ export default {
           email?: string;
           product_id?: string;
           run_id?: string | null;
+          client_token?: string;
         };
 
         const email = String(body.email || "").trim().toLowerCase();
@@ -233,7 +215,7 @@ export default {
           return jsonResponse(request, env, { error: "INVALID_EMAIL", message: "Проверьте адрес электронной почты для чека." }, 400);
         }
 
-        const checkout = await createCheckoutOrder(env, { email, productId, runId });
+        const checkout = await createCheckoutOrder(env, { email, productId, runId, clientToken: String(body.client_token || "") });
         if (!checkout.ok) {
           return jsonResponse(request, env, { error: checkout.error, message: checkout.message }, checkout.status);
         }
@@ -281,7 +263,7 @@ export default {
           .bind(Number(invId))
           .first<OrderFulfillRow>();
 
-        if (!order || outSum !== kopecksToOutSum(order.amount_kopecks)) {
+        if (!order || outSum !== kopecksToOutSum(order.amount_kopecks) || Boolean(order.is_test) !== isTest) {
           return textResponse("order mismatch", 409);
         }
 
@@ -308,23 +290,23 @@ export default {
 
           if (!order) return jsonResponse(request, env, { error: "ORDER_NOT_FOUND" }, 404);
 
-          if (order.status !== "succeeded") {
-            // Резервное подтверждение по подписи SuccessURL (Пароль №1), если ResultURL ещё в пути.
-            const rawOutSum = url.searchParams.get("out_sum") ?? url.searchParams.get("OutSum") ?? "";
-            const sig1 = url.searchParams.get("signature_value") ?? url.searchParams.get("SignatureValue") ?? "";
-            const normalizedSum = normalizeOutSum(rawOutSum);
-            const useTest = env.APP_ENV !== "production" && order.is_test === 1;
-            const password1 = (useTest ? env.ROBOKASSA_TEST_PASSWORD_1 : env.ROBOKASSA_PASSWORD_1)?.trim() || "";
-            if (normalizedSum && /^[0-9a-f]{64}$/i.test(sig1) && password1 && normalizedSum === kopecksToOutSum(order.amount_kopecks)) {
-              const shp = collectShp(url.searchParams);
-              if (Object.keys(shp).length === 0 && order.run_id) shp.Shp_run = order.run_id;
-              const expectedSuccess = await successSignature(rawOutSum, String(order.id), password1, shp);
-              if (constantTimeEqual(sig1, expectedSuccess)) {
-                const code = await fulfillOrder(env, order, ctx);
-                order = { ...order, status: "succeeded", access_code: code };
-              }
-            }
+          // Only a signed Robokassa ResultURL changes payment status.
+          // A signed SuccessURL is proof of possession, not confirmation of payment.
+          const rawOutSum = url.searchParams.get("out_sum") ?? url.searchParams.get("OutSum") ?? "";
+          const sig1 = url.searchParams.get("signature_value") ?? url.searchParams.get("SignatureValue") ?? "";
+          const useTest = env.APP_ENV !== "production" && order.is_test === 1;
+          const password1 = (useTest ? env.ROBOKASSA_TEST_PASSWORD_1 : env.ROBOKASSA_PASSWORD_1)?.trim() || "";
+          const shp = collectShp(url.searchParams);
+          if (Object.keys(shp).length === 0 && order.run_id) shp.Shp_run = order.run_id;
+          const signed = Boolean(password1 && /^[0-9a-f]{64}$/i.test(sig1) &&
+            normalizeOutSum(rawOutSum) === kopecksToOutSum(order.amount_kopecks) &&
+            constantTimeEqual(sig1, await successSignature(rawOutSum, String(order.id), password1, shp)));
+          let owner = false;
+          if (order.run_id && clientToken) {
+            owner = Boolean(await env.DB.prepare("SELECT id FROM runs WHERE id = ? AND client_token = ?")
+              .bind(order.run_id, clientToken).first());
           }
+          if (!signed && !owner) return jsonResponse(request, env, { error: "FORBIDDEN" }, 403);
 
           if (order.status !== "succeeded") {
             return jsonResponse(request, env, { status: order.status, ready: false });
@@ -355,7 +337,7 @@ export default {
                 upsell_paid: number;
               }>();
 
-            if (!run || (clientToken && run.client_token !== clientToken)) {
+            if (!run || (!signed && run.client_token !== clientToken)) {
               return jsonResponse(request, env, { error: "FORBIDDEN" }, 403);
             }
 
@@ -519,54 +501,14 @@ export default {
           });
         }
 
-        const existingEmail = await env.DB.prepare(
-          "SELECT id FROM free_trials WHERE email = ? AND kind = ? LIMIT 1",
-        )
-          .bind(email, run.kind)
-          .first<{ id: number }>();
-
-        if (existingEmail) {
-          return jsonResponse(
-            request,
-            env,
-            {
-              error: "TRIAL_ALREADY_USED",
-              message: "На эту почту бесплатный разбор для этого сервиса уже открывался. Оплатите разовый разбор (99 ₽) или войдите по коду абонемента.",
-            },
-            409,
-          );
-        }
-
-        const ipHash = await hashIp(request);
-        const recentIp = await env.DB.prepare(
-          "SELECT COUNT(*) AS cnt FROM free_trials WHERE ip_hash = ? AND created_at > datetime('now', '-24 hours')",
-        )
-          .bind(ipHash)
-          .first<{ cnt: number }>();
-
-        if ((recentIp?.cnt ?? 0) >= 4) {
-          return jsonResponse(
-            request,
-            env,
-            {
-              error: "TRIAL_RATE_LIMIT",
-              message: "С этого подключения сегодня уже открывали бесплатные разборы. Вы можете оплатить разовый разбор (99 ₽) или открыть по коду абонемента.",
-            },
-            429,
-          );
-        }
-
-        await env.DB.prepare(
-          "INSERT INTO free_trials (email, kind, run_id, ip_hash) VALUES (?, ?, ?, ?)",
-        )
-          .bind(email, run.kind, run.id, ipHash)
-          .run();
-
-        await env.DB.prepare(
-          "UPDATE runs SET status = 'paid', paid_at = COALESCE(paid_at, datetime('now')) WHERE id = ?",
-        )
-          .bind(run.id)
-          .run();
+        const claim = await env.DB.claimFree(email, run.kind, run.id, clientToken, await hashIp(request));
+        if (claim === "used") return jsonResponse(request, env, {
+          error: "TRIAL_ALREADY_USED", message: "Первый бесплатный разбор уже использован. Выберите разовый разбор или абонемент."
+        }, 409);
+        if (claim === "rate") return jsonResponse(request, env, {
+          error: "TRIAL_RATE_LIMIT", message: "Лимит бесплатных разборов на сегодня исчерпан."
+        }, 429);
+        if (claim !== "ok") return jsonResponse(request, env, { error: "NOT_FOUND" }, 404);
 
         return jsonResponse(request, env, {
           ready: true,
@@ -624,7 +566,7 @@ export default {
       return jsonResponse(
         request,
         env,
-        { error: "INTERNAL_ERROR", message: error instanceof Error ? error.message : "Ошибка сервера" },
+        { error: "INTERNAL_ERROR", message: "Ошибка сервера. Попробуйте позже." },
         500,
       );
     }

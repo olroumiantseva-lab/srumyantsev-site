@@ -59,6 +59,7 @@
             email,
             product_id: productId,
             run_id: productId === "tg_bot_299" || productId === "all_access_999" ? null : runId,
+            client_token: runId ? localStorage.getItem(`ded_client_token_${runId}`) : null,
           }),
         });
         const payload = await response.json().catch(function () {

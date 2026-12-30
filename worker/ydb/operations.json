@@ -1,0 +1,585 @@
+{
+  "INSERT INTO free_trials (email, kind, run_id, ip_hash) VALUES (?, ?, ?, ?)": {
+    "id": "4e5d267fcb262465f0b4",
+    "query": "INSERT INTO free_trials (email, kind, run_id, ip_hash, id, created_at) VALUES ($p0, $p1, $p2, $p3, $newid, $now);",
+    "types": [
+      "Utf8",
+      "Utf8",
+      "Utf8?",
+      "Utf8"
+    ],
+    "auto": [
+      [
+        "newid"
+      ]
+    ],
+    "guard": null,
+    "select": false
+  },
+  "INSERT INTO orders (product_id, run_id, email, amount_kopecks, status, is_test, tg_chat_id) VALUES (?, ?, ?, ?, 'pending', ?, ?)": {
+    "id": "2b7763a0e37b3c201bcc",
+    "query": "INSERT INTO orders (product_id, run_id, email, amount_kopecks, status, is_test, tg_chat_id, id, created_at) VALUES ($p0, $p1, $p2, $p3, \"pending\"u, $p4, $p5, $newid, $now);",
+    "types": [
+      "Utf8",
+      "Utf8?",
+      "Utf8",
+      "Int64",
+      "Int64",
+      "Utf8?"
+    ],
+    "auto": [
+      [
+        "newid"
+      ]
+    ],
+    "guard": null,
+    "select": false
+  },
+  "INSERT INTO runs (id, kind, client_token, source_text, has_images, user_context, preview_json, full_json, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'preview')": {
+    "id": "47b00cd7839cc3936436",
+    "query": "INSERT INTO runs (id, kind, client_token, source_text, has_images, user_context, preview_json, full_json, status, upsell_paid, created_at) VALUES ($p0, $p1, $p2, $p3, $p4, $p5, $p6, $p7, \"preview\"u, 0l, $now);",
+    "types": [
+      "Utf8",
+      "Utf8",
+      "Utf8",
+      "Utf8",
+      "Int64",
+      "Utf8",
+      "Utf8",
+      "Utf8"
+    ],
+    "auto": [],
+    "guard": null,
+    "select": false
+  },
+  "INSERT INTO runs (id, kind, client_token, source_text, has_images, user_context, preview_json, full_json, status, paid_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, NULL)": {
+    "id": "6fe37aaf97a4dc176cbf",
+    "query": "INSERT INTO runs (id, kind, client_token, source_text, has_images, user_context, preview_json, full_json, status, paid_at, upsell_paid, created_at) VALUES ($p0, $p1, $p2, $p3, $p4, $p5, $p6, $p7, $p8, NULL, 0l, $now);",
+    "types": [
+      "Utf8",
+      "Utf8",
+      "Utf8",
+      "Utf8",
+      "Int64",
+      "Utf8",
+      "Utf8",
+      "Utf8",
+      "Utf8"
+    ],
+    "auto": [],
+    "guard": null,
+    "select": false
+  },
+  "INSERT INTO runs (id, kind, client_token, source_text, has_images, user_context, preview_json, full_json, status, paid_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))": {
+    "id": "f12e1d836090da6a5666",
+    "query": "INSERT INTO runs (id, kind, client_token, source_text, has_images, user_context, preview_json, full_json, status, paid_at, upsell_paid, created_at) VALUES ($p0, $p1, $p2, $p3, $p4, $p5, $p6, $p7, $p8, $now, 0l, $now);",
+    "types": [
+      "Utf8",
+      "Utf8",
+      "Utf8",
+      "Utf8",
+      "Int64",
+      "Utf8",
+      "Utf8",
+      "Utf8",
+      "Utf8"
+    ],
+    "auto": [],
+    "guard": null,
+    "select": false
+  },
+  "INSERT INTO subscriptions (id, order_id, product_id, email, access_code, status, expires_at) VALUES (?, ?, ?, ?, ?, 'active', datetime('now', '+' || ? || ' days'))": {
+    "id": "5f9f9c5499a138c0102b",
+    "query": "INSERT INTO subscriptions (id, order_id, product_id, email, access_code, status, expires_at, starts_at) VALUES ($p0, $p1, $p2, $p3, $p4, \"active\"u, $expiry, $now);",
+    "types": [
+      "Utf8",
+      "Int64",
+      "Utf8",
+      "Utf8",
+      "Utf8?",
+      "Int64"
+    ],
+    "auto": [
+      [
+        "expiry",
+        5
+      ]
+    ],
+    "guard": null,
+    "select": false
+  },
+  "INSERT OR IGNORE INTO telegram_sessions (telegram_user_id, mode) VALUES (?, 'document')": {
+    "id": "ed365e0b73fe7ff79080",
+    "query": "INSERT INTO telegram_sessions (telegram_user_id, mode, updated_at) VALUES ($p0, \"document\"u, $now);",
+    "types": [
+      "Utf8"
+    ],
+    "auto": [],
+    "guard": "telegram_sessions",
+    "select": false
+  },
+  "INSERT OR IGNORE INTO telegram_trials (telegram_user_id, run_id) VALUES (?, ?)": {
+    "id": "c8c1b92f8f0f9e4eb36c",
+    "query": "INSERT INTO telegram_trials (telegram_user_id, run_id, created_at) VALUES ($p0, $p1, $now);",
+    "types": [
+      "Utf8",
+      "Utf8?"
+    ],
+    "auto": [],
+    "guard": "telegram_trials",
+    "select": false
+  },
+  "SELECT * FROM orders WHERE id = ?": {
+    "id": "d38d7a7c8744c802ab1c",
+    "query": "SELECT * FROM orders WHERE id = $p0;",
+    "types": [
+      "Int64"
+    ],
+    "auto": [],
+    "guard": null,
+    "select": true
+  },
+  "SELECT COUNT(*) AS cnt FROM free_trials WHERE ip_hash = ? AND created_at > datetime('now', '-24 hours')": {
+    "id": "51110786fca379769920",
+    "query": "SELECT COUNT(*) AS cnt FROM free_trials WHERE ip_hash = $p0 AND created_at > $yesterday;",
+    "types": [
+      "Utf8"
+    ],
+    "auto": [],
+    "guard": null,
+    "select": true
+  },
+  "SELECT COUNT(*) as cnt FROM products WHERE active = 1": {
+    "id": "96d9b0143a6d791991cd",
+    "query": "SELECT COUNT(*) as cnt FROM products WHERE active = 1;",
+    "types": [],
+    "auto": [],
+    "guard": null,
+    "select": true
+  },
+  "SELECT id FROM free_trials WHERE email = ? AND kind = ?": {
+    "id": "198f58301e2fb657642c",
+    "query": "SELECT id FROM free_trials WHERE email = $p0 AND kind = $p1;",
+    "types": [
+      "Utf8",
+      "Utf8"
+    ],
+    "auto": [],
+    "guard": null,
+    "select": true
+  },
+  "SELECT id FROM free_trials WHERE email = ? AND kind = ? LIMIT 1": {
+    "id": "194e1179387265bbf620",
+    "query": "SELECT id FROM free_trials WHERE email = $p0 AND kind = $p1 LIMIT 1;",
+    "types": [
+      "Utf8",
+      "Utf8"
+    ],
+    "auto": [],
+    "guard": null,
+    "select": true
+  },
+  "SELECT id FROM runs WHERE id = ?": {
+    "id": "e9e5691c36f2d49e8cf6",
+    "query": "SELECT id FROM runs WHERE id = $p0;",
+    "types": [
+      "Utf8"
+    ],
+    "auto": [],
+    "guard": null,
+    "select": true
+  },
+  "SELECT id FROM runs WHERE id = ? AND client_token = ?": {
+    "id": "20bdbfea83f7eb887b53",
+    "query": "SELECT id FROM runs WHERE id = $p0 AND client_token = $p1;",
+    "types": [
+      "Utf8",
+      "Utf8"
+    ],
+    "auto": [],
+    "guard": null,
+    "select": true
+  },
+  "SELECT id FROM subscriptions WHERE access_code = ? LIMIT 1": {
+    "id": "b3939155c7ffab641278",
+    "query": "SELECT id FROM subscriptions WHERE access_code = $p0 LIMIT 1;",
+    "types": [
+      "Utf8"
+    ],
+    "auto": [],
+    "guard": null,
+    "select": true
+  },
+  "SELECT id, kind, client_token, full_json, upsell_letter_json, status, upsell_paid FROM runs WHERE id = ?": {
+    "id": "7206672d0792346add5b",
+    "query": "SELECT id, kind, client_token, full_json, upsell_letter_json, status, upsell_paid FROM runs WHERE id = $p0;",
+    "types": [
+      "Utf8"
+    ],
+    "auto": [],
+    "guard": null,
+    "select": true
+  },
+  "SELECT id, kind, full_json FROM runs WHERE id = ?": {
+    "id": "6d6e710c1c96ac6831b2",
+    "query": "SELECT id, kind, full_json FROM runs WHERE id = $p0;",
+    "types": [
+      "Utf8"
+    ],
+    "auto": [],
+    "guard": null,
+    "select": true
+  },
+  "SELECT id, kind, full_json, status FROM runs WHERE id = ?": {
+    "id": "6cfb8d5835e70f10d9b3",
+    "query": "SELECT id, kind, full_json, status FROM runs WHERE id = $p0;",
+    "types": [
+      "Utf8"
+    ],
+    "auto": [],
+    "guard": null,
+    "select": true
+  },
+  "SELECT id, kind, full_json, upsell_letter_json, status, upsell_paid FROM runs WHERE id = ? AND client_token = ?": {
+    "id": "1e3915128f1c84ea4509",
+    "query": "SELECT id, kind, full_json, upsell_letter_json, status, upsell_paid FROM runs WHERE id = $p0 AND client_token = $p1;",
+    "types": [
+      "Utf8",
+      "Utf8"
+    ],
+    "auto": [],
+    "guard": null,
+    "select": true
+  },
+  "SELECT id, name, receipt_name, amount_kopecks, currency, entitlement_type, duration_days, active FROM products WHERE id = ? AND active = 1": {
+    "id": "ed318e7449734b493741",
+    "query": "SELECT id, name, receipt_name, amount_kopecks, currency, entitlement_type, duration_days, active FROM products WHERE id = $p0 AND active = 1;",
+    "types": [
+      "Utf8"
+    ],
+    "auto": [],
+    "guard": null,
+    "select": true
+  },
+  "SELECT id, product_id, status, expires_at FROM subscriptions WHERE access_code = ? AND status = 'active' AND expires_at > datetime('now')": {
+    "id": "1365df498679a6086cd0",
+    "query": "SELECT id, product_id, status, expires_at FROM subscriptions WHERE access_code = $p0 AND status = \"active\"u AND expires_at > $now;",
+    "types": [
+      "Utf8"
+    ],
+    "auto": [],
+    "guard": null,
+    "select": true
+  },
+  "SELECT id, product_id, telegram_user_id, expires_at FROM subscriptions WHERE access_code = ? AND status = 'active' AND expires_at > datetime('now') LIMIT 1": {
+    "id": "15b6d4ae8f5d77e77963",
+    "query": "SELECT id, product_id, telegram_user_id, expires_at FROM subscriptions WHERE access_code = $p0 AND status = \"active\"u AND expires_at > $now LIMIT 1;",
+    "types": [
+      "Utf8"
+    ],
+    "auto": [],
+    "guard": null,
+    "select": true
+  },
+  "SELECT id, product_id, telegram_user_id, expires_at FROM subscriptions WHERE order_id = ? LIMIT 1": {
+    "id": "7a360d8fff8199d05956",
+    "query": "SELECT id, product_id, telegram_user_id, expires_at FROM subscriptions WHERE order_id = $p0 LIMIT 1;",
+    "types": [
+      "Int64"
+    ],
+    "auto": [],
+    "guard": null,
+    "select": true
+  },
+  "SELECT id, product_id, telegram_user_id, expires_at FROM subscriptions WHERE telegram_user_id = ? AND product_id IN ('tg_bot_299', 'all_access_999') AND status = 'active' AND expires_at > datetime('now') ORDER BY expires_at DESC LIMIT 1": {
+    "id": "14c80ccb0043b5f8e423",
+    "query": "SELECT id, product_id, telegram_user_id, expires_at FROM subscriptions WHERE telegram_user_id = $p0 AND product_id IN (\"tg_bot_299\"u, \"all_access_999\"u) AND status = \"active\"u AND expires_at > $now ORDER BY expires_at DESC LIMIT 1;",
+    "types": [
+      "Utf8"
+    ],
+    "auto": [],
+    "guard": null,
+    "select": true
+  },
+  "SELECT id, source_text, full_json, upsell_letter_json FROM runs WHERE id = ?": {
+    "id": "413e106d795234effdb5",
+    "query": "SELECT id, source_text, full_json, upsell_letter_json FROM runs WHERE id = $p0;",
+    "types": [
+      "Utf8"
+    ],
+    "auto": [],
+    "guard": null,
+    "select": true
+  },
+  "SELECT id, source_text, full_json, upsell_paid, upsell_letter_json FROM runs WHERE id = ?": {
+    "id": "e16d8409ff84589c4c9e",
+    "query": "SELECT id, source_text, full_json, upsell_paid, upsell_letter_json FROM runs WHERE id = $p0;",
+    "types": [
+      "Utf8"
+    ],
+    "auto": [],
+    "guard": null,
+    "select": true
+  },
+  "SELECT id, source_text, full_json, upsell_paid, upsell_letter_json FROM runs WHERE id = ? AND client_token = ?": {
+    "id": "b184b2ffdc0eb110dfd6",
+    "query": "SELECT id, source_text, full_json, upsell_paid, upsell_letter_json FROM runs WHERE id = $p0 AND client_token = $p1;",
+    "types": [
+      "Utf8",
+      "Utf8"
+    ],
+    "auto": [],
+    "guard": null,
+    "select": true
+  },
+  "SELECT last_run_id FROM telegram_sessions WHERE telegram_user_id = ?": {
+    "id": "fcde0b53dc4552a40448",
+    "query": "SELECT last_run_id FROM telegram_sessions WHERE telegram_user_id = $p0;",
+    "types": [
+      "Utf8"
+    ],
+    "auto": [],
+    "guard": null,
+    "select": true
+  },
+  "SELECT o.id, o.product_id, o.run_id, o.email, o.amount_kopecks, o.status, o.is_test, o.access_code, o.tg_chat_id, p.entitlement_type, p.duration_days FROM orders o JOIN products p ON p.id = o.product_id WHERE o.id = ?": {
+    "id": "292c049900e6f53c95fc",
+    "query": "SELECT o.id AS id, o.product_id AS product_id, o.run_id AS run_id, o.email AS email, o.amount_kopecks AS amount_kopecks, o.status AS status, o.is_test AS is_test, o.access_code AS access_code, o.tg_chat_id AS tg_chat_id, p.entitlement_type AS entitlement_type, p.duration_days AS duration_days FROM orders o JOIN products p ON p.id = o.product_id WHERE o.id = $p0;",
+    "types": [
+      "Int64"
+    ],
+    "auto": [],
+    "guard": null,
+    "select": true
+  },
+  "SELECT telegram_user_id FROM telegram_sessions WHERE telegram_user_id = ?": {
+    "id": "2186ca17862177182598",
+    "query": "SELECT telegram_user_id FROM telegram_sessions WHERE telegram_user_id = $p0;",
+    "types": [
+      "Utf8"
+    ],
+    "auto": [],
+    "guard": null,
+    "select": true
+  },
+  "SELECT telegram_user_id FROM telegram_trials WHERE telegram_user_id = ?": {
+    "id": "fad79ff93ae257e713fa",
+    "query": "SELECT telegram_user_id FROM telegram_trials WHERE telegram_user_id = $p0;",
+    "types": [
+      "Utf8"
+    ],
+    "auto": [],
+    "guard": null,
+    "select": true
+  },
+  "SELECT telegram_user_id FROM telegram_trials WHERE telegram_user_id = ? LIMIT 1": {
+    "id": "a62ea9386094c08d9997",
+    "query": "SELECT telegram_user_id FROM telegram_trials WHERE telegram_user_id = $p0 LIMIT 1;",
+    "types": [
+      "Utf8"
+    ],
+    "auto": [],
+    "guard": null,
+    "select": true
+  },
+  "SELECT telegram_user_id, mode, email, awaiting_state, pending_json, last_run_id, last_update_id FROM telegram_sessions WHERE telegram_user_id = ?": {
+    "id": "acf0d13ddfff6d12e0bb",
+    "query": "SELECT telegram_user_id, mode, email, awaiting_state, pending_json, last_run_id, last_update_id FROM telegram_sessions WHERE telegram_user_id = $p0;",
+    "types": [
+      "Utf8"
+    ],
+    "auto": [],
+    "guard": null,
+    "select": true
+  },
+  "UPDATE orders SET status = 'succeeded', access_code = ?, paid_at = datetime('now') WHERE id = ?": {
+    "id": "033cfb3f8d6b06e9acc7",
+    "query": "UPDATE orders SET status = \"succeeded\"u, access_code = $p0, paid_at = $now WHERE id = $p1;",
+    "types": [
+      "Utf8?",
+      "Int64"
+    ],
+    "auto": [],
+    "guard": null,
+    "select": false
+  },
+  "UPDATE runs SET status = 'paid', paid_at = COALESCE(paid_at, datetime('now')) WHERE id = ?": {
+    "id": "9bc04c188b783453c84b",
+    "query": "UPDATE runs SET status = \"paid\"u, paid_at = COALESCE(paid_at, $now) WHERE id = $p0;",
+    "types": [
+      "Utf8"
+    ],
+    "auto": [],
+    "guard": null,
+    "select": false
+  },
+  "UPDATE runs SET status = 'paid', paid_at = datetime('now') WHERE id = ?": {
+    "id": "cfe5f53b56313ee84a86",
+    "query": "UPDATE runs SET status = \"paid\"u, paid_at = $now WHERE id = $p0;",
+    "types": [
+      "Utf8"
+    ],
+    "auto": [],
+    "guard": null,
+    "select": false
+  },
+  "UPDATE runs SET status = 'paid', upsell_paid = 1, paid_at = COALESCE(paid_at, datetime('now')) WHERE id = ?": {
+    "id": "16d5ade43241561f3f3d",
+    "query": "UPDATE runs SET status = \"paid\"u, upsell_paid = 1l, paid_at = COALESCE(paid_at, $now) WHERE id = $p0;",
+    "types": [
+      "Utf8"
+    ],
+    "auto": [],
+    "guard": null,
+    "select": false
+  },
+  "UPDATE runs SET upsell_letter_json = ? WHERE id = ?": {
+    "id": "7a25acfd7d61050a87d6",
+    "query": "UPDATE runs SET upsell_letter_json = $p0 WHERE id = $p1;",
+    "types": [
+      "Utf8",
+      "Utf8"
+    ],
+    "auto": [],
+    "guard": null,
+    "select": false
+  },
+  "UPDATE runs SET upsell_paid = 1 WHERE id = ?": {
+    "id": "53780def717a33f34a3e",
+    "query": "UPDATE runs SET upsell_paid = 1l WHERE id = $p0;",
+    "types": [
+      "Utf8"
+    ],
+    "auto": [],
+    "guard": null,
+    "select": false
+  },
+  "UPDATE runs SET upsell_paid = 1, upsell_letter_json = ? WHERE id = ?": {
+    "id": "a511de7e71d3ef70f735",
+    "query": "UPDATE runs SET upsell_paid = 1l, upsell_letter_json = $p0 WHERE id = $p1;",
+    "types": [
+      "Utf8",
+      "Utf8"
+    ],
+    "auto": [],
+    "guard": null,
+    "select": false
+  },
+  "UPDATE subscriptions SET telegram_user_id = ? WHERE id = ?": {
+    "id": "37810ab08c028a308044",
+    "query": "UPDATE subscriptions SET telegram_user_id = $p0 WHERE id = $p1;",
+    "types": [
+      "Utf8",
+      "Utf8"
+    ],
+    "auto": [],
+    "guard": null,
+    "select": false
+  },
+  "UPDATE subscriptions SET telegram_user_id = COALESCE(telegram_user_id, ?) WHERE order_id = ?": {
+    "id": "285e824afc8fd49efbc2",
+    "query": "UPDATE subscriptions SET telegram_user_id = COALESCE(telegram_user_id, $p0) WHERE order_id = $p1;",
+    "types": [
+      "Utf8",
+      "Int64"
+    ],
+    "auto": [],
+    "guard": null,
+    "select": false
+  },
+  "UPDATE telegram_sessions SET awaiting_state = 'email', pending_json = ?, updated_at = datetime('now') WHERE telegram_user_id = ?": {
+    "id": "6fd73695ecdeff29b746",
+    "query": "UPDATE telegram_sessions SET awaiting_state = \"email\"u, pending_json = $p0, updated_at = $now WHERE telegram_user_id = $p1;",
+    "types": [
+      "Utf8",
+      "Utf8"
+    ],
+    "auto": [],
+    "guard": null,
+    "select": false
+  },
+  "UPDATE telegram_sessions SET awaiting_state = 'email', updated_at = datetime('now') WHERE telegram_user_id = ?": {
+    "id": "a470506bb04c12be9fe3",
+    "query": "UPDATE telegram_sessions SET awaiting_state = \"email\"u, updated_at = $now WHERE telegram_user_id = $p0;",
+    "types": [
+      "Utf8"
+    ],
+    "auto": [],
+    "guard": null,
+    "select": false
+  },
+  "UPDATE telegram_sessions SET awaiting_state = NULL, pending_json = ?, updated_at = datetime('now') WHERE telegram_user_id = ?": {
+    "id": "1d80d307ef404d059490",
+    "query": "UPDATE telegram_sessions SET awaiting_state = NULL, pending_json = $p0, updated_at = $now WHERE telegram_user_id = $p1;",
+    "types": [
+      "Utf8",
+      "Utf8"
+    ],
+    "auto": [],
+    "guard": null,
+    "select": false
+  },
+  "UPDATE telegram_sessions SET awaiting_state = NULL, pending_json = NULL, updated_at = datetime('now') WHERE telegram_user_id = ?": {
+    "id": "92dad6b237c1dd728e42",
+    "query": "UPDATE telegram_sessions SET awaiting_state = NULL, pending_json = NULL, updated_at = $now WHERE telegram_user_id = $p0;",
+    "types": [
+      "Utf8"
+    ],
+    "auto": [],
+    "guard": null,
+    "select": false
+  },
+  "UPDATE telegram_sessions SET email = ?, awaiting_state = NULL, updated_at = datetime('now') WHERE telegram_user_id = ?": {
+    "id": "ea34b981558b7874d5a7",
+    "query": "UPDATE telegram_sessions SET email = $p0, awaiting_state = NULL, updated_at = $now WHERE telegram_user_id = $p1;",
+    "types": [
+      "Utf8",
+      "Utf8"
+    ],
+    "auto": [],
+    "guard": null,
+    "select": false
+  },
+  "UPDATE telegram_sessions SET last_run_id = ?, updated_at = datetime('now') WHERE telegram_user_id = ?": {
+    "id": "b2373e925232b89d5aec",
+    "query": "UPDATE telegram_sessions SET last_run_id = $p0, updated_at = $now WHERE telegram_user_id = $p1;",
+    "types": [
+      "Utf8",
+      "Utf8"
+    ],
+    "auto": [],
+    "guard": null,
+    "select": false
+  },
+  "UPDATE telegram_sessions SET last_update_id = ?, updated_at = datetime('now') WHERE telegram_user_id = ?": {
+    "id": "652e4463b406b81643d7",
+    "query": "UPDATE telegram_sessions SET last_update_id = $p0, updated_at = $now WHERE telegram_user_id = $p1;",
+    "types": [
+      "Int64",
+      "Utf8"
+    ],
+    "auto": [],
+    "guard": null,
+    "select": false
+  },
+  "UPDATE telegram_sessions SET mode = 'document', awaiting_state = NULL, pending_json = NULL, updated_at = datetime('now') WHERE telegram_user_id = ?": {
+    "id": "d0cdd0a496b428dac26c",
+    "query": "UPDATE telegram_sessions SET mode = \"document\"u, awaiting_state = NULL, pending_json = NULL, updated_at = $now WHERE telegram_user_id = $p0;",
+    "types": [
+      "Utf8"
+    ],
+    "auto": [],
+    "guard": null,
+    "select": false
+  },
+  "UPDATE telegram_sessions SET mode = 'letter', awaiting_state = NULL, pending_json = NULL, updated_at = datetime('now') WHERE telegram_user_id = ?": {
+    "id": "d295a357e00308d4458d",
+    "query": "UPDATE telegram_sessions SET mode = \"letter\"u, awaiting_state = NULL, pending_json = NULL, updated_at = $now WHERE telegram_user_id = $p0;",
+    "types": [
+      "Utf8"
+    ],
+    "auto": [],
+    "guard": null,
+    "select": false
+  }
+}
