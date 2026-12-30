@@ -191,7 +191,7 @@
       const r = await fetch(`${apiUrl}/api/checkout`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, product_id: 'letter_full_299', run_id: runId }),
+        body: JSON.stringify({ email, product_id: 'letter_full_299', run_id: runId, client_token: localStorage.getItem(`ded_client_token_${runId}`) }),
       });
       const d = await r.json().catch(() => ({}));
       if (!r.ok || !d.payment_url) throw new Error(d.message || 'Не удалось создать платёж.');
