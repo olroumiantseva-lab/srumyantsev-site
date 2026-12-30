@@ -240,3 +240,13 @@ summary { min-height: 44px; display: flex; align-items: center; justify-content:
   .service-access-options { padding:12px; }
   #preview-paid, #letter-buy { padding:16px; }
 }
+
+/* Keep the access choices clear of the sticky site navigation. */
+#preview-paid, #letter-buy { scroll-margin-top: 116px; }
+#document-new-task, #letter-new-task {
+  margin-top: 22px;
+  color: var(--ink);
+  background: var(--paper-2);
+  border-color: var(--border-strong);
+}
+#document-new-task:hover, #letter-new-task:hover { background:var(--surface-alt); color:var(--ink); }
