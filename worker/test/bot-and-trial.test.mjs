@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import worker from "../src/index.ts";
+import worker from "./storage-test-adapter.mjs";
 import { extractDocxText } from "../src/docx.ts";
 import { resultSignature } from "../src/robokassa.ts";
 import { processTelegramUpdate } from "../src/telegram.ts";

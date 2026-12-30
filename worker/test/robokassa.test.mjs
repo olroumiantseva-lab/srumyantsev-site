@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import worker from "../src/index.ts";
+import worker from "./storage-test-adapter.mjs";
 import {
   buildSmzReceipt,
   kopecksToOutSum,
@@ -237,6 +237,7 @@ test("End-to-end checkout -> Robokassa webhook -> instant result without email l
         email: "user@example.ru",
         product_id: "doc_explain_299",
         run_id: "run-doc-1",
+        client_token: "token-doc-1",
       }),
     }),
     env,
@@ -341,8 +342,11 @@ test("End-to-end checkout -> Robokassa webhook -> instant result without email l
   );
   assert.equal(subCb.status, 200);
 
+  const denied = await worker.fetch(new Request(`https://api.test/api/result?order_id=${subCheckout.order_id}`), env);
+  assert.equal(denied.status, 403);
+  const subSuccessSig = await successSignature("999.00", subCheckout.order_id, "test_pass_1");
   const subRes = await worker.fetch(
-    new Request(`https://api.test/api/result?order_id=${subCheckout.order_id}`),
+    new Request(`https://api.test/api/result?order_id=${subCheckout.order_id}&OutSum=999.00&SignatureValue=${subSuccessSig}`),
     env,
   );
   const subData = await subRes.json();
@@ -381,7 +385,7 @@ test("End-to-end checkout -> Robokassa webhook -> instant result without email l
   }
 });
 
-test("SuccessURL fallback verifies Password #1 signature if ResultURL has not arrived", async () => {
+test("SuccessURL verifies ownership without granting access before ResultURL", async () => {
   const db = createMockDb();
   const env = {
     DB: db,
@@ -396,7 +400,7 @@ test("SuccessURL fallback verifies Password #1 signature if ResultURL has not ar
     new Request("https://api.test/api/checkout", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email: "user@example.ru", product_id: "doc_explain_299", run_id: "run-doc-1" }),
+      body: JSON.stringify({ email: "user@example.ru", product_id: "doc_explain_299", run_id: "run-doc-1", client_token: "token-doc-1" }),
     }),
     env,
   );
@@ -411,6 +415,6 @@ test("SuccessURL fallback verifies Password #1 signature if ResultURL has not ar
   );
   assert.equal(resultRes.status, 200);
   const data = await resultRes.json();
-  assert.equal(data.ready, true);
-  assert.equal(data.status, "succeeded");
+  assert.equal(data.ready, false);
+  assert.equal(data.status, "pending");
 });
