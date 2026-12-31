@@ -1,3 +1,4 @@
+import { uploadDiagnostic } from "./upload-diagnostic.ts";
 import { YdbStorage } from "./storage.ts";
 import {
   collectShp,
@@ -122,6 +123,8 @@ async function fulfillOrder(env: Env, order: OrderFulfillRow, ctx?: ExecutionCon
 
 export default {
   async fetch(request: Request, bindings: Omit<Env, "DB">, ctx: ExecutionContext): Promise<Response> {
+    const diagnostic = await uploadDiagnostic(request);
+    if (diagnostic) return diagnostic;
     const env: Env = { ...bindings, DB: new YdbStorage(bindings.YDB_STORAGE_URL, bindings.YDB_STORAGE_SECRET) };
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: corsHeaders(request, env) });
